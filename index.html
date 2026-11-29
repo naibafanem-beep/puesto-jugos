@@ -608,6 +608,13 @@
     .ripple{display:none}
     .btn,.rb,.seg button,.tabs button,.x,button.chipc{overflow:visible}
   }
+  /* botones redondos de los tiles: siempre círculos, nunca ovalados */
+  .rb{flex:0 0 auto;box-sizing:border-box;width:42px;height:42px;min-width:42px;min-height:42px;max-width:42px;max-height:42px;padding:0;margin:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;aspect-ratio:1/1;line-height:1;text-align:center;-webkit-appearance:none;appearance:none}
+  .tctl{flex:0 0 auto;display:flex;align-items:center;gap:4px}
+  .tile .grow{min-width:0;flex:1 1 auto}
+  .tcount,span.tcount{flex:0 0 auto}
+  .tile .tcount{width:36px}
+  @media (max-width:380px){ .rb{width:38px;height:38px;min-width:38px;min-height:38px;max-width:38px;max-height:38px} .tile .tcount{width:30px} }
 </style>
 </head>
 <body>
