@@ -592,6 +592,22 @@
   dl.stats>div,dl.stats dd,dl.stats dt{min-width:0;overflow-wrap:anywhere}
   .kpi{min-width:0}.kpi b{overflow-wrap:anywhere}
   .kpis{min-width:0}
+  /* ===== iPhone / Safari ===== */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  *{-webkit-tap-highlight-color:transparent}
+  button,select,textarea,input:not([type=checkbox]):not([type=radio]):not([type=file]){-webkit-appearance:none;appearance:none}
+  button{font-family:inherit}
+  select{padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+  summary{list-style:none}summary::-webkit-details-marker{display:none}
+  input[type=date],input[type=number]{-webkit-min-logical-width:0;min-width:0}
+  input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
+  label.dateico{position:relative;flex:none;width:42px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--chip);border:1px solid var(--line);color:var(--text);cursor:pointer;overflow:hidden}
+  label.dateico input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;padding:0;margin:0;border:0;font-size:16px;cursor:pointer}
+  @supports (-webkit-touch-callout:none){
+    input,select,textarea{font-size:16px}
+    .ripple{display:none}
+    .btn,.rb,.seg button,.tabs button,.x,button.chipc{overflow:visible}
+  }
 </style>
 </head>
 <body>
@@ -615,7 +631,7 @@
     <div class="hoygrid"><div class="hoymain">
     <div class="vhead">
       <div><h2 id="hoyTit"></h2><p class="muted" id="hoySub"></p></div>
-      <div class="row" style="gap:6px"><button type="button" class="btn small" id="diaPrev" aria-label="Día anterior">‹</button><input type="date" id="dia" class="dateico" aria-label="Elegir fecha de trabajo" title="Elegir fecha"><button type="button" class="btn small" id="diaNext" aria-label="Día siguiente">›</button><button type="button" class="btn small" id="diaHoy" hidden>Hoy</button></div>
+      <div class="row" style="gap:6px"><button type="button" class="btn small" id="diaPrev" aria-label="Día anterior">‹</button><label class="dateico" title="Elegir fecha"><svg class="ic" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><input type="date" id="dia" aria-label="Elegir fecha de trabajo"></label><button type="button" class="btn small" id="diaNext" aria-label="Día siguiente">›</button><button type="button" class="btn small" id="diaHoy" hidden>Hoy</button></div>
     </div>
     <div id="hoyAlerta"></div>
     <div class="caja" id="cajaBox">
