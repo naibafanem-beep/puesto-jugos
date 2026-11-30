@@ -651,6 +651,9 @@
     #narOut th.num,#narOut td.num,#litTabla th.num,#litTabla td.num{padding-left:4px}
     svg[role=img]{width:100%;height:auto}
   }
+  .uin input[type=checkbox]{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--accent)}
+  .f.est .uin{gap:10px;flex-direction:row;align-items:center;flex-wrap:nowrap}
+  .f.est .uin em{white-space:normal;line-height:1.25}
 </style>
 </head>
 <body>
@@ -1064,6 +1067,7 @@
               <li><b>Inventario:</b> cuánto tienes de cada cosa y para cuántos días te alcanza (la barra se vacía al acercarse al final). Cada fila tiene <b>＋ Compra, − Merma y ✎ Contar</b>.</li>
               <li><b>Contar</b> corrige el inventario cuando lo que tienes no coincide con lo que dice la app.</li>
               <li><b>Naranja:</b> se cuenta en costales; la app estima cuánto queda según lo que vendes.</li>
+              <li><b>Medir por consumo:</b> para insumos difíciles de medir por producto (agua, fruta…). En Ajustes → Negocio → Insumos elige «Medir por consumo» y marca en cada producto si lo lleva. Igual que con los costales de naranja, <b>cada compra inicia un lote</b> y la app calcula cuánto gastó por litro (o por pieza) vendido hasta la siguiente compra; con eso descuenta el inventario, calcula costos y te dice cuánto comprar. Si además cuentas el inventario (al cerrar el día), la estimación se afina.</li>
               <li><b>Cuánto rinde</b> y <b>Qué comprar</b> (a la derecha) te dicen cuántos productos salen con lo que tienes y qué te conviene comprar para los próximos días.</li>
             </ul>
           </div>
@@ -1267,7 +1271,7 @@ function cleanInv(x){
   const str = (v,n) => String(v==null ? '' : v).trim().slice(0,n);
   const num = (v,fb) => { const n = +v; return Number.isFinite(n) ? n : fb; };
   const insumos = Array.isArray(x.insumos)
-    ? x.insumos.slice(0,30).map(i=>({id:str(i&&i.id,40)||uid(), nombre:str(i&&i.nombre,40)||'Insumo', min:Math.max(0,num(i&&i.min,0)), unidad:['pza','kg','L'].includes(i&&i.unidad) ? i.unidad : 'pza'}))
+    ? x.insumos.slice(0,30).map(i=>({id:str(i&&i.id,40)||uid(), nombre:str(i&&i.nombre,40)||'Insumo', min:Math.max(0,num(i&&i.min,0)), unidad:['pza','kg','L'].includes(i&&i.unidad) ? i.unidad : 'pza', modo:(i&&i.modo)==='consumo' ? 'consumo' : 'fijo', base:(i&&i.base)==='piezas' ? 'piezas' : 'litros'}))
     : d.insumos;
   const ids = new Set(insumos.map(i=>i.id));
   const productos = Array.isArray(x.productos)
@@ -1275,7 +1279,8 @@ function cleanInv(x){
         const uso = {};
         if(p && p.uso && typeof p.uso==='object') Object.keys(p.uso).forEach(k=>{ const v = num(p.uso[k],0); if(v>0 && ids.has(k)) uso[k] = v; });
         const LT = Math.max(0,num(p&&p.litros,0)), LN = (p && p.lnar!==undefined && Number.isFinite(+p.lnar) && +p.lnar>=0) ? Math.min(+p.lnar, LT) : ((p && p.naranja===false) ? 0 : LT);
-        return {id:str(p&&p.id,40)||uid(), nombre:str(p&&p.nombre,40)||'Producto', precio:Math.max(0,num(p&&p.precio,0)), litros:LT, lnar:LN, naranja:LN>0, uso};
+        const est = {}; if(p && p.est && typeof p.est==='object') Object.keys(p.est).forEach(k=>{ if(p.est[k] && ids.has(k)) est[k] = true; });
+        return {id:str(p&&p.id,40)||uid(), nombre:str(p&&p.nombre,40)||'Producto', precio:Math.max(0,num(p&&p.precio,0)), litros:LT, lnar:LN, naranja:LN>0, uso, est};
       })
     : d.productos;
   const gastos = Array.isArray(x.gastos)
@@ -1335,8 +1340,8 @@ aj.cuentas = Array.isArray(_ajSaved.cuentas) ? cleanCuentas(_ajSaved.cuentas)
   : (isFecha(aj.objFecha) ? cleanCuentas([{nombre:aj.objNombre, fecha:aj.objFecha, monto:aj.meta}]) : []);
 if(!Array.isArray(aj.dias)) aj.dias = [1,2,3,4,5,6];
 if(typeof aj.nombre!=='string') aj.nombre = 'Naranja Dulce'; aj.nombre = aj.nombre.slice(0,30);
-const saveRows = () => store(K.rows, rows);
-const saveInv = () => store(K.inv, inv);
+const saveRows = () => { store(K.rows, rows); if(typeof calcEst==='function') try{ calcEst(); }catch(_){} };
+const saveInv = () => { store(K.inv, inv); if(typeof calcEst==='function') try{ calcEst(); }catch(_){} };
 const saveCats = () => store(K.cats, CATS);
 const saveAj = () => store(K.aj, aj);
 saveInv();   // guarda también la migración, si hubo
@@ -1395,7 +1400,73 @@ function bumpSale(pid, delta, silent){
   saveRows(); refresh();
 }
 
+/* ===== Insumos «medir por consumo» =====
+   El uso por producto no se escribe: se aprende, igual que el rendimiento de un costal de naranja.
+   · Por compras (sin contar): cada compra inicia un lote que dura hasta la siguiente; uso = lo comprado ÷ lo vendido en ese lote.
+   · Por conteos (más exacto, si cuentas): consumo = conteo anterior + compras − merma − conteo nuevo, ÷ lo vendido.
+   Si hay conteos se usan; se asume que se cuentan al cerrar el día. */
+let EST = {R:{}, P:{}};
+const esConsumo = i => !!i && i.modo==='consumo';
+const llevaEst = (p,id) => !!(p && p.est && p.est[id]);
+const baseDe = (i, litros, cant) => i.base==='piezas' ? (cant||0) : (litros||0);
+function calcEst(){
+  const R = {}, P = {};
+  inv.insumos.filter(esConsumo).forEach(i=>{
+    const seq = inv.ledger.filter(l=>l.ins===i.id), idxC = [];
+    seq.forEach((l,k)=>{ if(l.tipo==='conteo') idxC.push(k); });
+    let tot = 0, bs = 0, n = 0; const rates = [];
+    for(let a=0; a+1<idxC.length; a++){
+      const ca = seq[idxC[a]], cb = seq[idxC[a+1]]; let mov = 0;
+      for(let k=idxC[a]+1; k<idxC[a+1]; k++){ const l = seq[k]; if(l.tipo==='compra' || l.tipo==='merma') mov += l.delta; }
+      const consumo = (ca.antes+ca.delta) + mov - (cb.antes+cb.delta);
+      let base = 0; rows.forEach(r=>{ if(r.prod && r.fecha>ca.fecha && r.fecha<=cb.fecha && llevaEst(prod(r.prod), i.id)) base += baseDe(i, r.litros, r.cant); });
+      if(consumo>0 && base>0 && cb.fecha>ca.fecha){ tot += consumo; bs += base; n++; rates.push(consumo/base); }
+    }
+    let metodo = 'conteos';
+    if(n===0){   /* sin conteos: como los costales, cada compra marca el inicio de un lote que dura hasta la siguiente compra */
+      metodo = 'compras';
+      const byDate = {}; seq.forEach(l=>{ if(l.tipo==='compra' && l.delta>0) byDate[l.fecha] = (byDate[l.fecha]||0) + l.delta; });
+      const ds = Object.keys(byDate).sort();
+      for(let a=0; a+1<ds.length; a++){
+        const f = ds[a], g = ds[a+1]; let base = 0, mer = 0;
+        rows.forEach(r=>{ if(r.prod && r.fecha>=f && r.fecha<g && llevaEst(prod(r.prod), i.id)) base += baseDe(i, r.litros, r.cant); });
+        seq.forEach(l=>{ if(l.tipo==='merma' && l.fecha>=f && l.fecha<g) mer += -l.delta; });
+        const consumo = byDate[f] - mer;
+        if(base>0 && consumo>0){ tot += consumo; bs += base; n++; rates.push(consumo/base); }
+      }
+    }
+    const rate = bs>0 ? tot/bs : null;
+    let cv = null; if(n>=2){ const m = rates.reduce((x,y)=>x+y,0)/n; cv = m>0 ? Math.sqrt(rates.reduce((x,y)=>x+(y-m)*(y-m),0)/n)/m : null; }
+    const niv = n===0 ? 'sin' : n===1 ? 'inicial' : (n>=3 && cv!==null && cv<=0.3) ? 'confiable' : 'estimada';
+    R[i.id] = {rate, n, cv, niv, conteos: idxC.length, metodo, compras: seq.filter(l=>l.tipo==='compra').length};
+    if(rate) inv.productos.forEach(p=>{ if(llevaEst(p,i.id)) (P[p.id] || (P[p.id] = {}))[i.id] = rate*(i.base==='piezas' ? 1 : (+p.litros||0)); });
+  });
+  EST = {R, P};
+}
+try{ calcEst(); }catch(_){}
+const NIV_TXT = {sin:'aprendiendo', inicial:'estimación inicial', estimada:'estimación', confiable:'estimación confiable'};
+/* Uso por pieza de un producto / por venta, mezclando los datos fijos con los estimados. */
+function usoP(p){
+  const o = {}; Object.keys(p.uso||{}).forEach(k=>{ if(!esConsumo(insu(k))) o[k] = p.uso[k]; });
+  const e = EST.P[p.id]; if(e) Object.assign(o, e); return o;
+}
+function usoR(r){
+  const o = {}; Object.keys(r.uso||{}).forEach(k=>{ if(!esConsumo(insu(k))) o[k] = r.uso[k]; });
+  const e = r.prod ? EST.P[r.prod] : null;
+  if(e) Object.keys(e).forEach(k=>{ const i = insu(k); if(i && EST.R[k]) o[k] = baseDe(i, r.litros, r.cant)*EST.R[k].rate; });
+  return o;
+}
+function stockC(i){
+  const seq = inv.ledger.filter(l=>l.ins===i.id); let lc = -1; seq.forEach((l,k)=>{ if(l.tipo==='conteo') lc = k; });
+  let s = 0, desde = null;
+  if(lc>=0){ const c = seq[lc]; s = c.antes + c.delta; desde = c.fecha; for(let k=lc+1;k<seq.length;k++) s += seq[k].delta; }
+  else { seq.forEach(l=>{ s += l.delta; }); const c = seq.filter(l=>l.tipo==='compra').map(l=>l.fecha).sort(); if(c.length) desde = c[0]; }
+  const incl = lc<0, R = EST.R[i.id];   /* sin conteo, las ventas del día de la primera compra ya cuentan */
+  if(R && R.rate && desde!==null) rows.forEach(r=>{ if(r.prod && (incl ? r.fecha>=desde : r.fecha>desde) && llevaEst(prod(r.prod), i.id)) s -= R.rate*baseDe(i, r.litros, r.cant); });
+  return Math.round(s*1000)/1000;
+}
 function stock(id){
+  const ic = insu(id); if(esConsumo(ic)) return stockC(ic);
   let s = 0;
   inv.ledger.forEach(l=>{ if(l.ins===id) s += l.delta; });
   rows.forEach(r=>{ if(r.uso && r.uso[id]) s -= r.uso[id]; });
@@ -1417,7 +1488,7 @@ function stats30(){
     if(r.tipo!=='Ingreso' || !r.prod || r.fecha<lim) return;
     dias.add(r.fecha); const c = r.cant||0; units += c; ingreso += r.monto||0; prodU[r.prod] = (prodU[r.prod]||0) + c;
     litNar += lnarRow(r);
-    Object.keys(r.uso||{}).forEach(k=>{ usoV[k] = (usoV[k]||0) + r.uso[k]; });
+    const ur = usoR(r); Object.keys(ur).forEach(k=>{ usoV[k] = (usoV[k]||0) + ur[k]; });
   });
   inv.ledger.forEach(l=>{ if(l.tipo==='merma' && l.fecha>=lim) merm[l.ins] = (merm[l.ins]||0) - l.delta; });
   const mermNar = inv.naranja.merma.filter(m=>m.fecha>=lim).reduce((a,m)=>a+m.c,0);
@@ -1480,7 +1551,7 @@ function delLedger(id){
 let _lastDia = null;
 function syncCal(){ selDia = dia; if(_lastDia!==dia){ calMes = dia.slice(0,7); _lastDia = dia; } }
 const VIEWS = {hoy:()=>{ renderHoy(); syncCal(); renderCal(); renderMetas(); }, resumen:()=>{ renderResumen(); renderMovs(); }, insumos:renderInsumos, aj:renderAjustes};
-function refresh(){ VIEWS[tab](); }
+function refresh(){ try{ calcEst(); }catch(_){} VIEWS[tab](); }
 function setTabsH(){ const n = $('tabs'), cs = getComputedStyle(n); document.documentElement.style.setProperty('--tabsh', Math.round(n.offsetHeight + (parseFloat(cs.marginBottom)||0)) + 'px'); }
 window.addEventListener('resize', setTabsH);
 function showTab(t){ setTimeout(setTabsH,0);
@@ -1937,7 +2008,7 @@ function naranjaPorLitroTotal(){
 function prodCostoHtml(p){
   const porL = naranjaPorLitroTotal(), nar = lnarP(p)>0 ? (porL===null ? null : lnarP(p)*porL) : 0, falta = [];
   let ins = 0;
-  Object.keys(p.uso).forEach(k=>{ const c = costoPieza(k), i = insu(k); if(c===null){ if(i) falta.push(i.nombre.toLowerCase()); } else ins += p.uso[k]*c; });
+  const up = usoP(p); Object.keys(up).forEach(k=>{ const c = costoPieza(k), i = insu(k); if(c===null){ if(i) falta.push(i.nombre.toLowerCase()); } else ins += up[k]*c; });
   if(nar===null) return 'Costo estimado: aún no hay costales de naranja terminados para calcularlo.';
   const tot = nar+ins, u = p.precio-tot;
   return `Costo estimado por pieza ≈ <b>${money(tot)}</b> (naranja ${money(nar)} · insumos ${money(ins)}) · utilidad ≈ <b>${money(u)}</b>${p.precio>0 ? ' ('+(u*100/p.precio).toFixed(0)+'%)' : ''}.${falta.length ? ' Sin costo de compra: '+esc(falta.join(', '))+'.' : ''}`;
@@ -1959,9 +2030,10 @@ function renderCosto(){
     const o = g[r.prod] || (g[r.prod] = {n:pname(r), v:0, nar:0, ins:0, mer:0});
     o.v += r.monto;
     o.nar += lnarRow(r)*(porLitro||0);
-    Object.keys(r.uso||{}).forEach(k=>{
-      if(cp[k]!==undefined && cp[k]!==null) o.ins += r.uso[k]*cp[k]; else if(insu(k)) sinCosto.add(insu(k).nombre.toLowerCase());
-      const u = uso[k] || (uso[k] = {}); u[r.prod] = (u[r.prod]||0) + r.uso[k]; usoTot[k] = (usoTot[k]||0) + r.uso[k];
+    const ur = usoR(r);
+    Object.keys(ur).forEach(k=>{
+      if(cp[k]!==undefined && cp[k]!==null) o.ins += ur[k]*cp[k]; else if(insu(k)) sinCosto.add(insu(k).nombre.toLowerCase());
+      const u = uso[k] || (uso[k] = {}); u[r.prod] = (u[r.prod]||0) + ur[k]; usoTot[k] = (usoTot[k]||0) + ur[k];
     });
   });
   const porIns = {}; let sinAsignar = 0, mermaTot = 0;
@@ -2040,25 +2112,27 @@ $('bCsv').addEventListener('click', ()=>{
 
 /* ================= INSUMOS ================= */
 function cardNaranja(st){
-  const N = narInfo(); if(!N) return {k:'sin', h:''};
+  const N = narInfo(); if(!N) return {k:'sin', h:`<div class="ins irow"><div class="grow"><b>Naranja</b><div class="sub">Aún sin costales: registra tu primera compra del costal (Registro → Naranja, o el gasto rápido «Costal de naranja»). Se mide en costales y aprende cuánto rinde cada uno.</div></div><span class="chip">Sin contar</span><span class="insn">—</span><div class="ract"><button type="button" data-ia="narDet">＋ Registrar costal</button></div></div>`};
   if(!N.rend) return {k:'sin', h:`<div class="ins irow"><div class="grow"><b>Naranja</b><div class="sub">${N.nl} ${pl(N.nl,'costal','costales')} comprado${N.nl===1?'':'s'} el ${fechaCorta(N.fl)} · aún sin costal terminado para estimar cuánto queda${N.porConteo ? ' · contaste '+fmtQ(N.base) : ''}</div></div><span class="insn">${N.porConteo ? fmtQ(N.base)+' '+pl(N.base,'costal','costales') : '—'}</span></div>`};
   const k = N.costales<=0.05 ? 'agot' : N.costales<0.5 ? 'poco' : 'ok', t = {agot:'Agotada', poco:'Pocas', ok:'Bien'}[k];
   const dia = st.dias>0 && st.litNar>0 ? N.litros/(st.litNar/st.dias) : null;
   const det = [dia!==null ? 'alcanza '+diasTxt(dia) : '', '≈ '+fmtL(N.litros)+' de jugo de naranja', 'rinde '+fmtL(N.rend)+' por costal', pr(N.costoC)+' el costal', N.porConteo ? 'según tu conteo del '+fechaCorta(N.desde) : 'desde la compra del '+fechaCorta(N.desde)].filter(Boolean).join(' · ');
-  return {k, h:`<div class="ins irow"><div class="grow"><b>Naranja</b><div class="sub">${det}</div></div><span class="chip ${k}">${t}</span><span class="insn">≈ ${fmtQ(N.costales)} ${pl(N.costales,'costal','costales')}</span><div class="ract"><button type="button" data-ia="narDet">✎ Contar costales</button><button type="button" data-ia="narDet">− Merma</button></div></div>`};
+  return {k, h:`<div class="ins irow"><div class="grow"><b>Naranja</b><div class="sub">${det}</div></div><span class="chip ${k}">${t}</span><span class="insn">≈ ${fmtQ(N.costales)} ${pl(N.costales,'costal','costales')}</span>${dia!==null ? `<div class="ibar ${k}" title="Alcance en días (lleno = 7 días o más)"><i style="width:${Math.max(4,Math.min(100,Math.round(dia/7*100)))}%"></i></div>` : ''}<div class="ract"><button type="button" data-ia="narDet">✎ Contar costales</button><button type="button" data-ia="narDet">− Merma</button></div></div>`};
 }
 function renderInsumos(){
   const st = stats30();
   const cardsIns = inv.insumos.map(i=>{
     const e = estado(i), u = usoDia(i.id, st), c = lastCost(i.id);
     const dias = (e.k!=='sin' && u>0 && e.s>0) ? e.s/u : null;
-    const det = e.k==='sin' ? 'Aún sin contar'
+    const R = esConsumo(i) ? EST.R[i.id] : null;
+    const estTxt = R ? (R.rate ? 'uso ≈ '+fmtQ(R.rate)+' '+(unid(i)==='pza' ? 'pza' : unid(i))+' por '+(i.base==='piezas' ? 'pieza vendida' : 'litro vendido')+' ('+NIV_TXT[R.niv]+', '+R.n+' '+(R.metodo==='compras' ? pl(R.n,'lote','lotes')+' de compra' : pl(R.n,'periodo','periodos')+' entre conteos')+')' : (R.compras<2 && R.conteos<2 ? 'midiendo por consumo: aprende su uso cuando vuelvas a comprarlo (como los costales); si lo cuentas, lo afina' : 'midiendo por consumo: aún no hay ventas suficientes entre compras para estimarlo')) : '';
+    const det = e.k==='sin' ? ('Aún sin contar'+(estTxt ? ' · '+estTxt : ''))
       : e.s<0 ? 'Vendiste más de lo contado: haz un conteo'
-      : [dias!==null ? 'alcanzan '+diasTxt(dias) : '', c!==null ? pr(c)+(unid(i)==='pza' ? ' c/u' : '/'+unid(i)) : '', i.min>0 ? 'avisar con '+fmtQ(i.min) : ''].filter(Boolean).join(' · ');
+      : [dias!==null ? 'alcanzan '+diasTxt(dias) : '', c!==null ? pr(c)+(unid(i)==='pza' ? ' c/u' : '/'+unid(i)) : '', i.min>0 ? 'avisar con '+fmtQ(i.min) : '', estTxt].filter(Boolean).join(' · ');
     const pct = dias!==null ? Math.max(4,Math.min(100,Math.round(dias/7*100))) : (e.k==='agot' ? 4 : null);
     return {k:e.k, h:`<div class="ins irow"><div class="grow"><b>${esc(i.nombre)}</b><div class="sub">${det}</div></div><span class="chip ${e.k==='sin'?'':e.k}">${e.t}</span><span class="insn">${e.k==='sin' ? '—' : qtyTxt(i,e.s)}</span>${pct!==null ? `<div class="ibar ${e.k}" title="Alcance en días (lleno = 7 días o más)"><i style="width:${pct}%"></i></div>` : ''}<div class="ract"><button type="button" data-ia="dCompra" data-id="${esc(i.id)}">＋ Compra</button><button type="button" data-ia="dMerma" data-id="${esc(i.id)}">− Merma</button><button type="button" data-ia="dConteo" data-id="${esc(i.id)}">✎ Contar</button></div></div>`};
   });
-  const cn = cardNaranja(st); if(cn.h) cardsIns.push(cn);
+  const cn = cardNaranja(st); if(cn.h) cardsIns.unshift(cn);
   $('insCards').innerHTML = cardsIns.map(c=>c.h).join('') || '<p class="empty">Aún no tienes insumos. Agrégalos en Ajustes.</p>';
 
   const opts = inv.insumos.map(i=>`<option value="${esc(i.id)}">${esc(i.nombre)}</option>`).join('');
@@ -2142,14 +2216,14 @@ function calcRend(st, plus){
   const mNarL = (narOk && st.units) ? st.mermNar*NI.rend/st.units : 0;      /* litros de naranja perdidos por pieza vendida */
   const rate = k => st.units ? (st.merm[k]||0)/st.units : 0;               /* merma por pieza vendida */
   const usaNar = p => lnarP(p)>0;
-  const prods = inv.productos.filter(p=>Object.keys(p.uso||{}).some(k=>insu(k) && p.uso[k]>0) || (narOk && usaNar(p)));
+  const prods = inv.productos.filter(p=>Object.keys(usoP(p)).some(k=>insu(k) && usoP(p)[k]>0) || (narOk && usaNar(p)));
   const lista = prods.map(p=>{
-    const ks = Object.keys(p.uso||{}).filter(k=>insu(k) && p.uso[k]>0);
+    const up = usoP(p), ks = Object.keys(up).filter(k=>insu(k) && up[k]>0);
     const falta = ks.filter(k=>!tracked(k)).map(k=>insu(k).nombre.toLowerCase());
     let sin = Infinity, con = Infinity, lim = null, algo = false;
     ks.forEach(k=>{
       if(!tracked(k)) return; algo = true;
-      const s = stk(k), a = s/p.uso[k], b = s/(p.uso[k] + rate(k));
+      const s = stk(k), a = s/up[k], b = s/(up[k] + rate(k));
       if(a<sin) sin = a; if(b<con){ con = b; lim = k; }
     });
     if(narOk && usaNar(p)){
@@ -2162,7 +2236,7 @@ function calcRend(st, plus){
   let mix = null;
   if(st.units>0){
     const per = {};
-    Object.keys(st.prodU).forEach(pid=>{ const p = prod(pid); if(!p) return; const sh = st.prodU[pid]/st.units; Object.keys(p.uso||{}).forEach(k=>{ if(insu(k)) per[k] = (per[k]||0) + sh*p.uso[k]; }); if(narOk && usaNar(p)) per.__nar = (per.__nar||0) + sh*lnarP(p); });
+    Object.keys(st.prodU).forEach(pid=>{ const p = prod(pid); if(!p) return; const sh = st.prodU[pid]/st.units, upp = usoP(p); Object.keys(upp).forEach(k=>{ if(insu(k)) per[k] = (per[k]||0) + sh*upp[k]; }); if(narOk && usaNar(p)) per.__nar = (per.__nar||0) + sh*lnarP(p); });
     Object.keys(st.merm).forEach(k=>{ if(insu(k)) per[k] = (per[k]||0) + st.merm[k]/st.units; });
     if(narOk && mNarL>0) per.__nar = (per.__nar||0) + mNarL;
     let best = Infinity, lim = null; const sinContar = [];
@@ -2286,7 +2360,7 @@ function renderUso(st){
   const NI = narInfo(), nar = (NI && NI.rend && (st.litNar>0 || st.mermNar>0)) ? `<li class="crow"><div class="cr1"><b>Naranja</b><span>${fmtQ(st.litNar/NI.rend + st.mermNar)} ${pl(st.litNar/NI.rend + st.mermNar,'costal','costales')}</span></div><div class="sub">En ventas ${fmtQ(st.litNar/NI.rend)} (${fmtL(st.litNar)}) · merma ${fmtQ(st.mermNar)}${st.dias ? ' · ~'+fmtQ((st.litNar/NI.rend+st.mermNar)/st.dias)+' costal/día' : ''}</div></li>` : '';
   $('usoOut').innerHTML = (L.length || nar) ? nar + L.map(o=>{
     const t = o.v+o.m, pc = t>0 ? Math.round(o.m*100/t) : 0, cu = lastCost(o.i.id);
-    return `<li class="crow"><div class="cr1"><b>${esc(o.i.nombre)}</b><span>${qtyTxt(o.i,o.v+o.m)}</span></div><div class="sub">En ventas ${qtyTxt(o.i,o.v)} · merma ${qtyTxt(o.i,o.m)}${o.m>0 ? ' ('+pc+'%'+(cu ? ' · ≈ '+money(o.m*cu) : '')+')' : ''}${st.dias ? ' · ~'+fmtQ(t/st.dias)+(unid(o.i)==='pza'?'':' '+unid(o.i))+'/día' : ''}</div></li>`;
+    return `<li class="crow"><div class="cr1"><b>${esc(o.i.nombre)}</b><span>${qtyTxt(o.i,o.v+o.m)}</span></div><div class="sub">En ventas ${qtyTxt(o.i,o.v)}${esConsumo(o.i) ? ' (estimado)' : ''} · merma ${qtyTxt(o.i,o.m)}${o.m>0 ? ' ('+pc+'%'+(cu ? ' · ≈ '+money(o.m*cu) : '')+')' : ''}${st.dias ? ' · ~'+fmtQ(t/st.dias)+(unid(o.i)==='pza'?'':' '+unid(o.i))+'/día' : ''}</div></li>`;
   }).join('') : '<li class="empty" style="justify-content:center">Sin consumo en los últimos 30 días.</li>';
 }
 $('insCards').addEventListener('click', e=>{
@@ -2402,9 +2476,9 @@ $('fConteo').addEventListener('submit', e=>{
   const i = insu($('kIns').value), nuevo = cantIns(insu($('kIns').value), $('kCant').value);
   if(!i || !(nuevo>=0)){ toast('Escribe cuánto tienes'); return; }
   const antes = stock(i.id), delta = Math.round((nuevo-antes)*1000)/1000;
-  if(delta===0 && tracked(i.id)){ toast('Ya coincide con el inventario'); return; }
+  if(delta===0 && tracked(i.id) && !esConsumo(i)){ toast('Ya coincide con el inventario'); return; }
   inv.ledger.push({id:uid(), fecha:hoy(), ins:i.id, delta, tipo:'conteo', costo:0, nota:$('kNota').value.trim().slice(0,60), antes});
-  saveInv(); toast('Conteo guardado · '+qtyTxt(i,nuevo)+' '+i.nombre.toLowerCase());
+  saveInv(); toast('Conteo guardado · '+qtyTxt(i,nuevo)+' '+i.nombre.toLowerCase()+(esConsumo(i) ? ' · si cuentas, hazlo al cerrar el día' : ''));
   $('kCant').value = ''; $('kNota').value = '';
   refresh();
 });
@@ -2639,7 +2713,7 @@ function renderProdBox(){
     <div class="lnrow"><label class="f">De esos litros, jugo de naranja<input type="number" data-f="lnar" value="${lnarP(p)}" min="0" step="0.05" aria-label="Litros de jugo de naranja"></label>
       <div class="chips"><button type="button" class="chipc" data-lnar="all">Todo es naranja</button><button type="button" class="chipc" data-lnar="0">Sin naranja</button></div>
       <p class="note">El resto del volumen (leche, agua…) se descuenta como insumo, abajo.</p></div>
-    ${ins.length ? `<div class="usos"><span class="sub">Insumos que gasta cada pieza (vasos, leche, agua, fruta…)</span><div class="ugrid">${ins.map(i=>`<label class="f">${esc(i.nombre)}<span class="uin"><input type="number" data-u="${esc(i.id)}" value="${p.uso[i.id]||0}" min="0" step="any" aria-label="Cantidad de ${esc(i.nombre)}"><em>${unid(i)==='pza' ? 'pza' : unid(i)}</em></span></label>`).join('')}</div></div>` : ''}
+    ${ins.length ? `<div class="usos"><span class="sub">Insumos que gasta cada pieza (vasos, leche, agua, fruta…)</span><div class="ugrid">${ins.map(i=>esConsumo(i) ? `<label class="f est">${esc(i.nombre)}<span class="uin"><input type="checkbox" data-est="${esc(i.id)}"${llevaEst(p,i.id)?' checked':''} aria-label="Lleva ${esc(i.nombre)}"><em>${llevaEst(p,i.id) ? ((EST.P[p.id]&&EST.P[p.id][i.id]) ? '≈ '+fmtQ(EST.P[p.id][i.id])+' '+(unid(i)==='pza' ? 'pza' : unid(i))+' (calculado)' : 'se calcula solo') : 'no lleva'}</em></span></label>` : `<label class="f">${esc(i.nombre)}<span class="uin"><input type="number" data-u="${esc(i.id)}" value="${p.uso[i.id]||0}" min="0" step="any" aria-label="Cantidad de ${esc(i.nombre)}"><em>${unid(i)==='pza' ? 'pza' : unid(i)}</em></span></label>`).join('')}</div></div>` : ''}
     <p class="note pcost">${prodCostoHtml(p)}</p>
   </div>`).join('') + (inv.productos.length ? '' : '<p class="empty">Sin productos todavía.</p>')
   + '<div style="margin-top:12px"><button type="button" class="btn" id="addProd">Agregar producto</button></div>';
@@ -2653,6 +2727,7 @@ $('prodBox').addEventListener('change', e=>{
   else if(el.dataset.f==='precio' || el.dataset.f==='litros'){ const v = parseFloat(el.value);
     if(Number.isFinite(v) && v>=0){ if(el.dataset.f==='litros'){ const todo = lnarP(p)===(+p.litros||0); p.litros = v; p.lnar = todo ? v : Math.min(lnarP(p), v); p.naranja = p.lnar>0; const li = tr.querySelector('[data-f="lnar"]'); if(li) li.value = p.lnar; } else p.precio = v; }
     else el.value = p[el.dataset.f]; }
+  else if(el.dataset.est){ p.est = p.est || {}; if(el.checked) p.est[el.dataset.est] = true; else delete p.est[el.dataset.est]; saveInv(); renderAjustes(); return; }
   else if(el.dataset.u){ const v = parseFloat(el.value); if(Number.isFinite(v) && v>0) p.uso[el.dataset.u] = v; else { delete p.uso[el.dataset.u]; el.value = 0; } }
   tr.querySelector('.ppl').textContent = p.litros>0 ? pr(p.precio/p.litros) : '—';
   tr.querySelector('.pcost').innerHTML = prodCostoHtml(p);
@@ -2673,7 +2748,7 @@ $('prodBox').addEventListener('click', e=>{
   inv.productos = inv.productos.filter(x=>x.id!==p.id); saveInv(); renderProdBox();
 });
 function renderInsBox(){
-  $('insBox').innerHTML = (inv.insumos.length ? '<ul class="list">' + inv.insumos.map(i=>`<li data-i="${esc(i.id)}"><div class="grow"><input type="text" data-f="nombre" value="${esc(i.nombre)}" maxlength="40" aria-label="Nombre del insumo"></div><select data-f="unidad" aria-label="Unidad" style="width:auto">${[['pza','piezas'],['kg','kilos'],['L','litros']].map(([v,t])=>`<option value="${v}"${unid(i)===v?' selected':''}>${t}</option>`).join('')}</select><label class="row" style="gap:6px;font-size:.8rem;color:var(--muted)">Avisar con <input type="number" data-f="min" value="${i.min}" min="0" step="any" style="width:84px"></label><button type="button" class="x" data-deli="${esc(i.id)}" title="Eliminar" aria-label="Eliminar insumo">✕</button></li>`).join('') + '</ul>' : '<p class="empty">Sin insumos todavía.</p>')
+  $('insBox').innerHTML = '<ul class="list"><li class="narli"><div class="grow"><b>Naranja</b><div class="sub">Insumo principal: se mide en <b>costales</b> y se calcula solo. Cada compra de costal inicia un lote y la app aprende cuántos litros de jugo rinde. Cuántos litros de naranja lleva cada producto se define en Productos.</div></div><span class="chip">Automático</span></li></ul>' + (inv.insumos.length ? '<ul class="list">' + inv.insumos.map(i=>`<li data-i="${esc(i.id)}"><div class="grow"><input type="text" data-f="nombre" value="${esc(i.nombre)}" maxlength="40" aria-label="Nombre del insumo"></div><select data-f="unidad" aria-label="Unidad" style="width:auto">${[['pza','piezas'],['kg','kilos'],['L','litros']].map(([v,t])=>`<option value="${v}"${unid(i)===v?' selected':''}>${t}</option>`).join('')}</select><select data-f="modo" aria-label="Cómo se mide el uso por producto" style="width:auto"><option value="fijo"${esConsumo(i)?'':' selected'}>Uso fijo: yo lo sé</option><option value="consumo"${esConsumo(i)?' selected':''}>Medir por consumo</option></select>${esConsumo(i) ? `<select data-f="base" aria-label="Medir por" style="width:auto"><option value="litros"${i.base==='piezas'?'':' selected'}>por litro de producto</option><option value="piezas"${i.base==='piezas'?' selected':''}>por pieza vendida</option></select>` : ''}<label class="row" style="gap:6px;font-size:.8rem;color:var(--muted)">Avisar con <input type="number" data-f="min" value="${i.min}" min="0" step="any" style="width:84px"></label><button type="button" class="x" data-deli="${esc(i.id)}" title="Eliminar" aria-label="Eliminar insumo">✕</button></li>`).join('') + '</ul>' : '<p class="empty">Sin insumos todavía.</p>')
     + '<div class="row" style="margin-top:12px"><input type="text" id="insNew" placeholder="Nuevo insumo (ej. Fresa, Leche, Popotes)" maxlength="40" style="flex:1;width:auto"><select id="insNewU" aria-label="Unidad del nuevo insumo" style="width:auto"><option value="pza">piezas</option><option value="kg">kilos</option><option value="L">litros</option></select><button type="button" class="btn primary" id="addIns">Agregar</button></div>';
 }
 $('insBox').addEventListener('change', e=>{
@@ -2681,13 +2756,15 @@ $('insBox').addEventListener('change', e=>{
   const i = insu(li.dataset.i); if(!i) return; const el = e.target;
   if(el.dataset.f==='nombre'){ const v = el.value.trim().slice(0,40); if(v) i.nombre = v; else el.value = i.nombre; }
   else if(el.dataset.f==='unidad'){ i.unidad = el.value; saveInv(); renderAjustes(); return; }
+  else if(el.dataset.f==='modo'){ i.modo = el.value==='consumo' ? 'consumo' : 'fijo'; saveInv(); renderAjustes(); toast(i.modo==='consumo' ? 'Marca en cada producto cuáles llevan «'+i.nombre+'». La app aprende su uso con tus compras.' : 'Uso fijo: escribe cuánto lleva cada producto'); return; }
+  else if(el.dataset.f==='base'){ i.base = el.value==='piezas' ? 'piezas' : 'litros'; saveInv(); renderAjustes(); return; }
   else { const v = parseFloat(el.value); if(Number.isFinite(v) && v>=0) i.min = v; else el.value = i.min; }
   saveInv();
 });
 function addInsumo(){
   const v = $('insNew').value.trim().slice(0,40); if(!v) return;
   if(inv.insumos.some(i=>i.nombre.toLowerCase()===v.toLowerCase())){ alert('Ya existe un insumo llamado «'+v+'».'); return; }
-  inv.insumos.push({id:uid(), nombre:v, min:0, unidad:$('insNewU').value}); saveInv(); renderAjustes();
+  inv.insumos.push({id:uid(), nombre:v, min:0, unidad:$('insNewU').value, modo:'fijo', base:'litros'}); saveInv(); renderAjustes();
 }
 $('insBox').addEventListener('click', e=>{
   if(e.target.id==='addIns'){ addInsumo(); return; }
@@ -2695,7 +2772,7 @@ $('insBox').addEventListener('click', e=>{
   const i = insu(d.dataset.deli); if(!i) return;
   if(!sure('i:'+i.id, `Eliminar el insumo «${i.nombre}»: se quita de tus productos y de su historial.`)) return;
   inv.insumos = inv.insumos.filter(x=>x.id!==i.id);
-  inv.productos.forEach(p=>{ delete p.uso[i.id]; });
+  inv.productos.forEach(p=>{ delete p.uso[i.id]; if(p.est) delete p.est[i.id]; });
   (inv.gastos||[]).forEach(g=>{ if(g.ins===i.id){ g.ins = ''; g.cant = 0; } });
   inv.ledger = inv.ledger.filter(l=>l.ins!==i.id);
   saveInv(); renderAjustes();
