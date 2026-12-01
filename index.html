@@ -519,6 +519,15 @@
   .ajnav button:hover{background:var(--chip)}
   .ajnav button.on{background:var(--accent);color:var(--on-accent);font-weight:650}
   .ajsec{min-width:0}
+  .sbest{margin-top:8px;font-size:.88rem;font-weight:600}
+  .sbest.ok{color:var(--ing)} .sbest.err{color:var(--gas)}
+  .sbsql{background:var(--chip);border-radius:10px;padding:10px 12px;font-size:.74rem;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;max-height:220px;overflow:auto;user-select:all}
+  .sbm{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:300}
+  .sbm[hidden]{display:none}
+  .sbc{background:var(--surface);color:var(--text);border-radius:18px;box-shadow:var(--e2);padding:18px;max-width:460px;width:100%;max-height:90vh;overflow:auto}
+  .sbcmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  .sbcmp div{background:var(--chip);border-radius:12px;padding:10px;font-size:.84rem;min-width:0}
+  .sbcmp b{display:block;margin-bottom:2px}
   .acard{background:var(--surface);border-radius:16px;box-shadow:var(--e1);padding:16px 18px;margin-bottom:14px}
   .acard h3{margin-bottom:10px}
   @media (max-width:760px){
@@ -941,6 +950,7 @@
         <button type="button" data-s="metas">Metas y fechas</button>
         <button type="button" data-s="caja">Caja</button>
         <button type="button" data-s="datos">Tus datos</button>
+        <button type="button" data-s="nube">Cuenta y nube</button>
         <button type="button" data-s="ayuda">Ayuda</button>
       </nav>
       <div>
@@ -1037,6 +1047,7 @@
               <li>En <b>Ajustes → Negocio</b> revisa tus <b>productos y precios</b>, tus <b>insumos</b> (vasos, tapas, fruta…) y tus <b>gastos rápidos</b>.</li>
               <li>En <b>Hoy</b> toca <b>+</b> cada vez que vendes algo. Si te equivocas, toca <b>−</b> o usa «Deshacer» en el aviso negro.</li>
               <li>Cuando gastes, toca el <b>+</b> del gasto rápido que corresponda (si no trae monto, te lo pide).</li>
+              <li>Para usarla en varios dispositivos, entra a <b>Ajustes → Cuenta y nube</b> y sigue los pasos.</li>
               <li>Mira <b>Resumen</b> para ver cuánto vendes, cuánto cuesta y cuánto te queda.</li>
             </ol>
             <button type="button" class="btn small" id="welVer">Mostrar el mensaje de inicio otra vez</button>
@@ -1080,6 +1091,45 @@
             </ul>
           </div>
         </div>
+        <div class="ajsec" data-s="nube" hidden>
+          <div class="acard"><h3>Cuenta y nube</h3>
+            <p class="note">Entra con tu correo en cada dispositivo y tus datos se mantienen iguales en todos (celular, compu, tablet). Sin conexión la app sigue funcionando y se pone al día cuando vuelva el internet.</p>
+            <div class="sbest" id="sbEst" role="status"></div>
+            <div id="sbOut" hidden>
+              <p class="note mt8">Sesión: <b id="sbMail"></b></p>
+              <div class="row mt8">
+                <button type="button" class="btn primary" id="sbSync">Sincronizar ahora</button>
+                <button type="button" class="btn" id="sbLink">Copiar enlace para otro dispositivo</button>
+                <button type="button" class="btn" id="sbSalir">Cerrar sesión</button>
+              </div>
+              <p class="note mt8">El enlace lleva la conexión (no tu contraseña): ábrelo en el otro dispositivo y solo inicia sesión.</p>
+            </div>
+            <div id="sbIn" hidden>
+              <label class="f mt8">Correo<input type="email" id="sbEmail" autocomplete="username" placeholder="tu@correo.com"></label>
+              <label class="f mt8">Contraseña (mínimo 6 caracteres)<input type="password" id="sbPass" autocomplete="current-password"></label>
+              <div class="row mt8">
+                <button type="button" class="btn primary" id="sbEntrar">Iniciar sesión</button>
+                <button type="button" class="btn" id="sbCrear">Crear cuenta</button>
+              </div>
+            </div>
+          </div>
+          <div class="acard"><h3>Conexión con Supabase</h3>
+            <details id="sbCfgD">
+              <summary>Cómo configurarlo (una sola vez, unos 5 minutos)</summary>
+              <ol class="guia mt8">
+                <li>Entra a <b>supabase.com</b>, crea una cuenta gratis y un <b>New project</b> (cualquier nombre y región; guarda la contraseña de la base).</li>
+                <li>Abre <b>SQL Editor → New query</b>, pega este código y toca <b>Run</b>:
+                  <pre class="sbsql" id="sbSql"></pre>
+                  <button type="button" class="btn" id="sbCopySql">Copiar código</button></li>
+                <li>En <b>Authentication → Sign In / Providers → Email</b> apaga «Confirm email» (así puedes entrar en cuanto te registres).</li>
+                <li>En <b>Project Settings → API</b> copia la <b>Project URL</b> y la clave <b>anon public</b> y pégalas abajo.</li>
+              </ol>
+            </details>
+            <label class="f mt8">Project URL<input type="url" id="sbUrl" placeholder="https://xxxx.supabase.co" autocapitalize="off" autocorrect="off"></label>
+            <label class="f mt8">Clave anon public<input type="text" id="sbKey" placeholder="eyJ..." autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+            <p class="note mt8">Esa clave es pública por diseño: tus datos los protege tu inicio de sesión. Nunca pegues aquí la clave «service_role».</p>
+          </div>
+        </div>
         <div class="ajsec" data-s="datos" hidden>
     <details class="more" open>
       <summary>Tus datos</summary>
@@ -1101,6 +1151,18 @@
   </main>
 </div>
 <div class="toast" id="toast" hidden></div>
+<div class="sbm" id="sbM" hidden role="dialog" aria-labelledby="sbMT">
+  <div class="sbc">
+    <h3 id="sbMT">Tus datos son distintos en la nube</h3>
+    <p class="note" id="sbMP"></p>
+    <div class="sbcmp" id="sbMC"></div>
+    <div class="row mt8">
+      <button type="button" class="btn primary" id="sbMNube">Usar los de la nube</button>
+      <button type="button" class="btn" id="sbMLocal">Usar los de este dispositivo</button>
+    </div>
+    <p class="note mt8">Lo que no elijas se sobrescribe. Si dudas, antes toca «Respaldar» en Tus datos y vuelve a intentar.</p>
+  </div>
+</div>
 <input type="file" id="archivo" accept=".json,application/json" hidden>
 <input type="file" id="logoFile" accept="image/*" hidden>
 
@@ -1197,7 +1259,7 @@ function toast(msg, undo){
 /* ================= datos ================= */
 const K = {rows:'puesto_jugos_registro_v1', aj:'puesto_jugos_ajustes_v1', cats:'puesto_jugos_cats_v1', inv:'puesto_jugos_inv_v1', tab:'puesto_jugos_tab_v1', notas:'puesto_jugos_notas_v1', theme:'puesto_jugos_theme_v1', caja:'puesto_jugos_caja_v1', priv:'puesto_jugos_priv_v1', pal:'puesto_jugos_pal_v1', ajsec:'puesto_jugos_ajsec_v1', restab:'puesto_jugos_restab_v1'};
 const load = (k,fb) => { try { const v = JSON.parse(localStorage.getItem(k)); return v==null ? fb : v; } catch(e){ return fb; } };
-const store = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+const store = (k,v) => { try { const t = JSON.stringify(v), o = localStorage.getItem(k); localStorage.setItem(k, t); if(o!==t) syncMark(k); } catch(e){} };
 
 const DEF_CATS = {
   Ingreso: ['Venta de jugos','Venta de licuados','Otros ingresos'],
@@ -2641,7 +2703,7 @@ $('diasSel').addEventListener('change', ()=>{ aj.dias = [...$('diasSel').querySe
 /* ================= AJUSTES ================= */
 let ajSec = load(K.ajsec, 'apariencia');
 function showAjSec(id){
-  if(!['apariencia','negocio','metas','caja','datos','ayuda'].includes(id)) id = 'apariencia';
+  if(!['apariencia','negocio','metas','caja','datos','nube','ayuda'].includes(id)) id = 'apariencia';
   ajSec = id; store(K.ajsec, id);
   document.querySelectorAll('#ajNav button').forEach(b=>b.classList.toggle('on', b.dataset.s===id));
   document.querySelectorAll('#v-aj .ajsec').forEach(x=>{ x.hidden = x.dataset.s!==id; });
@@ -3024,6 +3086,164 @@ $('logo').addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e
 $('logoFile').addEventListener('change', e=>{ const f = e.target.files[0]; e.target.value = ''; logoDesde(f); });
 setLogo();
 aplicarTema();
+
+
+/* ================= NUBE (Supabase) ================= */
+var sbCfg, sbSes, sbMeta;
+var SYNCK = [K.rows,K.aj,K.cats,K.inv,K.notas,K.caja];
+var SB_CFG='puesto_jugos_sbcfg_v1', SB_SES='puesto_jugos_sbses_v1', SB_META='puesto_jugos_sbmeta_v1';
+var SB_SQL = `create table respaldo (
+  user_id uuid primary key default auth.uid() references auth.users(id) on delete cascade,
+  datos jsonb not null,
+  actualizado timestamptz not null default now()
+);
+alter table respaldo enable row level security;
+create policy "dueno" on respaldo for all
+  using (user_id = auth.uid()) with check (user_id = auth.uid());
+create function set_actualizado() returns trigger language plpgsql as $$
+begin new.actualizado = now(); return new; end $$;
+create trigger t_actualizado before update on respaldo
+  for each row execute function set_actualizado();`;
+try{ const m = /[#&]nube=([^&]+)/.exec(location.hash); if(m){ const c = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]))))); if(c && /^https?:\/\//.test(c.u) && c.k){ store(SB_CFG,{url:c.u,key:c.k}); } history.replaceState(null,'',location.pathname+location.search); } }catch(_){}
+sbCfg = load(SB_CFG,{url:'',key:''}); sbSes = load(SB_SES,null); sbMeta = load(SB_META,{last:null,dirty:false,uid:null});
+var sbBusy=false, sbT=null, sbApplying=false, sbVer=0, sbLastTry=0;
+function sbSaveMeta(){ try{ localStorage.setItem(SB_META, JSON.stringify(sbMeta)); }catch(_){} }
+function syncMark(k){
+  if(!sbSes || sbApplying || !SYNCK.includes(k)) return;
+  sbVer++; sbMeta.dirty = true; sbSaveMeta();
+  clearTimeout(sbT); sbT = setTimeout(()=>sbSync(), 2500);
+}
+function sbOn(){ return !!(sbCfg && sbCfg.url && sbCfg.key); }
+function sbEst(t, cls){ const e = $('sbEst'); if(!e) return; e.textContent = t; e.className = 'sbest' + (cls ? ' '+cls : ''); }
+function sbUI(){
+  $('sbUrl').value = sbCfg.url||''; $('sbKey').value = sbCfg.key||'';
+  $('sbOut').hidden = !sbSes; $('sbIn').hidden = !!sbSes || !sbOn();
+  $('sbMail').textContent = sbSes ? sbSes.email : '';
+  $('sbCfgD').open = !sbOn();
+  if(!sbOn()) sbEst('Aún no está conectada. Sigue los pasos de abajo.');
+  else if(!sbSes) sbEst('Inicia sesión o crea tu cuenta.');
+}
+function sbFecha(iso){ try{ return new Date(iso).toLocaleString('es-MX',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }catch(_){ return ''; } }
+function setSes(j){
+  const prev = sbSes;
+  sbSes = {access:j.access_token, refresh:j.refresh_token, exp:j.expires_at || (Date.now()/1000 + (j.expires_in||3600)), uid:(j.user&&j.user.id) || (prev&&prev.uid) || null, email:(j.user&&j.user.email) || (prev&&prev.email) || ''};
+  try{ localStorage.setItem(SB_SES, JSON.stringify(sbSes)); }catch(_){}
+}
+async function sbTok(){
+  if(!sbSes) throw new Error('Sin sesión');
+  if(sbSes.exp - Date.now()/1000 > 60) return sbSes.access;
+  const r = await fetch(sbCfg.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:sbCfg.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:sbSes.refresh})});
+  const j = await r.json().catch(()=>null);
+  if(!r.ok || !j || !j.access_token){
+    if(r.status>=400 && r.status<500){ sbSes = null; try{ localStorage.removeItem(SB_SES); }catch(_){} sbUI(); sbEst('Tu sesión venció. Inicia sesión otra vez.','err'); }
+    throw new Error('Sesión vencida');
+  }
+  setSes(j); return sbSes.access;
+}
+async function sbReq(path, opt){
+  opt = opt || {};
+  const t = await sbTok();
+  const r = await fetch(sbCfg.url+path, Object.assign({}, opt, {headers:Object.assign({apikey:sbCfg.key, Authorization:'Bearer '+t, 'Content-Type':'application/json'}, opt.headers||{})}));
+  let j = null; try{ j = await r.json(); }catch(_){}
+  if(!r.ok) throw new Error((j && (j.message||j.msg||j.hint)) || ('Error '+r.status));
+  return j;
+}
+function sbDatos(){ const o = {}; SYNCK.forEach(k=>{ const v = localStorage.getItem(k); if(v!=null) o[k] = v; }); return o; }
+function sbTieneLocal(){ return rows.length>0 || inv.ledger.length>0 || Object.keys(notas).length>0; }
+function sbAplicar(rem){
+  sbApplying = true;
+  SYNCK.forEach(k=>{ try{ if(rem.datos && rem.datos[k]!=null) localStorage.setItem(k, rem.datos[k]); else localStorage.removeItem(k); }catch(_){} });
+  sbMeta = {last:rem.actualizado, dirty:false, uid:sbSes.uid}; sbSaveMeta();
+  location.reload();
+}
+async function sbEmpujar(rem){
+  const body = JSON.stringify({datos:sbDatos()}), v0 = sbVer;
+  let res;
+  if(!rem) res = await sbReq('/rest/v1/respaldo',{method:'POST',headers:{Prefer:'return=representation'},body});
+  else res = await sbReq('/rest/v1/respaldo?actualizado=eq.'+encodeURIComponent(rem.actualizado),{method:'PATCH',headers:{Prefer:'return=representation'},body});
+  if(!res || !res.length) return false;
+  sbMeta.last = res[0].actualizado; sbMeta.uid = sbSes.uid; if(sbVer===v0) sbMeta.dirty = false; sbSaveMeta();
+  return true;
+}
+function sbConflicto(rem){
+  return new Promise(res=>{
+    let nr = 0, nl = rows.length; try{ nr = JSON.parse(rem.datos[K.rows]||'[]').length; }catch(_){}
+    $('sbMP').textContent = 'Este dispositivo y la nube tienen información diferente. Elige cuál conservar.';
+    $('sbMC').innerHTML = `<div><b>Nube</b>${nr} movimientos<br>${sbFecha(rem.actualizado)}</div><div><b>Este dispositivo</b>${nl} movimientos<br>${sbMeta.last?'con cambios nuevos':'sin sincronizar'}</div>`;
+    $('sbM').hidden = false;
+    const fin = v=>{ $('sbM').hidden = true; $('sbMNube').onclick = $('sbMLocal').onclick = null; res(v); };
+    $('sbMNube').onclick = ()=>fin('nube'); $('sbMLocal').onclick = ()=>fin('local');
+  });
+}
+function sbOcupado(){ const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); }
+async function sbSync(manual){
+  if(!sbSes || !sbOn() || sbBusy) return;
+  if(!navigator.onLine){ sbEst('Sin conexión. Se sincronizará al volver el internet.'); return; }
+  sbBusy = true; sbLastTry = Date.now(); sbEst('Sincronizando…');
+  try{
+    const g = await sbReq('/rest/v1/respaldo?select=datos,actualizado');
+    const rem = g && g[0] || null;
+    if(!rem){
+      if(sbTieneLocal() || manual){ await sbEmpujar(null); sbEst('Sincronizado · '+sbFecha(new Date().toISOString()),'ok'); }
+      else sbEst('Conectado. Aún no hay datos que subir.','ok');
+    }else if(sbMeta.last === rem.actualizado){
+      if(sbMeta.dirty){ const ok = await sbEmpujar(rem); if(!ok){ sbBusy=false; return sbSync(manual); } }
+      sbEst('Sincronizado · '+sbFecha(rem.actualizado),'ok');
+    }else{
+      const sinLocal = !sbMeta.dirty && (sbMeta.last || !sbTieneLocal());
+      if(sinLocal){
+        if(!manual && sbOcupado()){ sbEst('Hay cambios nuevos en la nube; se aplicarán al terminar de escribir.'); }
+        else { sbAplicar(rem); return; }
+      }else{
+        const e = await sbConflicto(rem);
+        if(e==='nube'){ sbAplicar(rem); return; }
+        sbBusy = false; sbMeta.last = rem.actualizado; sbMeta.dirty = true; sbSaveMeta(); return sbSync(manual);
+      }
+    }
+  }catch(e){
+    sbEst(/fetch|network|load failed/i.test(String(e.message)) ? 'No pude conectar. Se reintentará.' : 'Error: '+e.message, 'err');
+  }
+  sbBusy = false;
+}
+async function sbAuth(modo){
+  const email = $('sbEmail').value.trim(), pass = $('sbPass').value;
+  if(!email || pass.length<6){ sbEst('Escribe tu correo y una contraseña de al menos 6 caracteres.','err'); return; }
+  sbEst(modo==='up'?'Creando cuenta…':'Entrando…');
+  try{
+    const r = await fetch(sbCfg.url + (modo==='up' ? '/auth/v1/signup' : '/auth/v1/token?grant_type=password'),{method:'POST',headers:{apikey:sbCfg.key,'Content-Type':'application/json'},body:JSON.stringify({email,password:pass})});
+    const j = await r.json().catch(()=>null);
+    if(!r.ok) throw new Error((j && (j.msg||j.error_description||j.message)) || ('Error '+r.status));
+    if(!j || !j.access_token){ sbEst('Cuenta creada. Revisa tu correo para confirmarla (o apaga «Confirm email» en Supabase) y luego inicia sesión.','ok'); return; }
+    sbSes = null; setSes(j);
+    if(sbMeta.uid && sbMeta.uid!==sbSes.uid){ sbMeta = {last:null,dirty:false,uid:sbSes.uid}; sbSaveMeta(); }
+    $('sbPass').value = ''; sbUI(); toast('Sesión iniciada'); sbSync(true);
+  }catch(e){
+    const m = String(e.message);
+    sbEst(/invalid login/i.test(m) ? 'Correo o contraseña incorrectos.' : /already|registered/i.test(m) ? 'Ese correo ya tiene cuenta: toca «Iniciar sesión».' : /fetch|network|load failed/i.test(m) ? 'No pude conectar: revisa la URL y tu internet.' : m, 'err');
+  }
+}
+function sbGuardarCfg(){
+  const u = $('sbUrl').value.trim().replace(/\/+$/,''), k = $('sbKey').value.trim();
+  sbCfg = {url:u, key:k}; try{ localStorage.setItem(SB_CFG, JSON.stringify(sbCfg)); }catch(_){}
+  $('sbIn').hidden = !!sbSes || !sbOn();
+  if(sbOn() && !sbSes) sbEst('Inicia sesión o crea tu cuenta.'); else if(!sbOn()) sbEst('Aún no está conectada. Sigue los pasos de abajo.');
+}
+$('sbSql').textContent = SB_SQL;
+$('sbCopySql').addEventListener('click', async ()=>{ try{ await navigator.clipboard.writeText(SB_SQL); toast('Código copiado'); }catch(_){ const r = document.createRange(); r.selectNodeContents($('sbSql')); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); toast('Selecciónalo y cópialo'); } });
+$('sbUrl').addEventListener('change', sbGuardarCfg); $('sbKey').addEventListener('change', sbGuardarCfg);
+$('sbEntrar').addEventListener('click', ()=>sbAuth('in')); $('sbCrear').addEventListener('click', ()=>sbAuth('up'));
+$('sbPass').addEventListener('keydown', e=>{ if(e.key==='Enter') sbAuth('in'); });
+$('sbSync').addEventListener('click', ()=>sbSync(true));
+$('sbSalir').addEventListener('click', ()=>{ if(!sure('sbSalir','Se cierra la sesión; tus datos se quedan en este dispositivo.')) return; sbSes = null; try{ localStorage.removeItem(SB_SES); }catch(_){} sbUI(); sbEst('Sesión cerrada. Tus datos siguen en este dispositivo.'); });
+$('sbLink').addEventListener('click', async ()=>{
+  const l = location.href.split('#')[0] + '#nube=' + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({u:sbCfg.url,k:sbCfg.key})))));
+  try{ if(navigator.share){ await navigator.share({title:'Conectar mi puesto', url:l}); return; } }catch(e){ if(e && e.name==='AbortError') return; }
+  try{ await navigator.clipboard.writeText(l); toast('Enlace copiado'); }catch(_){ prompt('Copia este enlace:', l); }
+});
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && Date.now()-sbLastTry>15000) sbSync(); });
+window.addEventListener('online', ()=>sbSync());
+setInterval(()=>{ if(!document.hidden) sbSync(); }, 60000);
+sbUI(); if(sbSes) setTimeout(()=>sbSync(), 600);
 
 /* ================= inicio ================= */
 /* Onda de Material al tocar botones. */
