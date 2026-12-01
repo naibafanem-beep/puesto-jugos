@@ -1,6 +1,6 @@
 /* Service worker del puesto de jugos.
    Cambia VERSION cada vez que subas una versión nueva de index.html. */
-const VERSION = 'v7';
+const VERSION = 'v8';
 const CACHE = 'puesto-jugos-' + VERSION;
 const ARCHIVOS = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
