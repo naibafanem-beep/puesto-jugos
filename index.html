@@ -194,7 +194,7 @@
   .legend span:last-child{margin-left:auto;font-variant-numeric:tabular-nums}
 
   /* calendario */
-  .calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  .calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;align-content:start;grid-auto-rows:auto}
   .calgrid .dh{font-size:.7rem;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.05em;padding-bottom:4px}
   .cell{min-height:54px;padding:5px 6px;border:0;border-radius:8px;background:var(--chip);color:var(--text);font:inherit;display:flex;flex-direction:column;justify-content:space-between;text-align:left;font-size:.82rem;overflow:hidden;cursor:pointer}
   .cell .cn{font-weight:600;white-space:nowrap}
@@ -260,7 +260,7 @@
   .tabs button{color:var(--muted);padding:14px 14px 11px;border-bottom:3px solid transparent;border-radius:3px 3px 0 0;margin-bottom:0;font-weight:500}
   .tabs button.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
   @media (max-width:720px){
-    .tabs{border-radius:0;box-shadow:0 -2px 8px rgba(0,0,0,.18);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:2px;border-top:0}
+    .tabs{margin:0;border-radius:0;box-shadow:0 -2px 8px rgba(0,0,0,.18);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:2px;border-top:0}
     .tabs button{padding:11px 2px;border-bottom:0;border-top:0;border-radius:99px;font-size:.74rem}
     .tabs button.on{background:var(--chip2);color:var(--accent);font-weight:700}
   }
@@ -276,12 +276,11 @@
   .rb:disabled{opacity:.35;box-shadow:none}
   .x{width:34px;height:34px;border-radius:50%;background:var(--chip);color:var(--text);padding:0;display:inline-grid;place-items:center;font-size:.9rem;flex:none}
   .x:hover{background:var(--chip2);color:var(--text)}
-  .seg{display:inline-flex;max-width:100%;overflow-x:auto;border:1px solid var(--outline);border-radius:99px;gap:0;flex-wrap:nowrap}
+  .seg{display:inline-flex;max-width:100%;overflow-x:auto;border:1px solid var(--outline);border-radius:99px;padding:3px;gap:3px;flex-wrap:nowrap}
   .seg.full{display:flex;width:100%}
-  .seg button{flex:none;border:0;border-right:1px solid var(--outline);border-bottom:0;background:transparent;color:var(--text);padding:0 18px;min-height:40px;white-space:nowrap;font-weight:500}
+  .seg button{flex:none;border:0;background:transparent;color:var(--text);padding:0 18px;min-height:38px;border-radius:99px;white-space:nowrap;font-weight:500}
   .seg.full button{flex:1}
-  .seg button:last-child{border-right:0}
-  .seg button.on{background:var(--accent);color:var(--on-accent);font-weight:700;border-bottom:0}
+  .seg button.on{background:var(--accent);color:var(--on-accent);font-weight:700}
   @media (max-width:520px){ .seg button{padding:0 6px;font-size:.86rem;white-space:normal;line-height:1.15} .seg.full button{min-width:0} }
   .chip{padding:3px 11px;border:1px solid var(--outline);background:transparent;color:var(--text)}
   .chip.ok{color:var(--ing);border-color:var(--ing)} .chip.poco{background:var(--warn-bg);color:var(--warn);border-color:var(--warn);font-weight:700} .chip.agot{background:var(--gas);border-color:var(--gas);color:#fff;font-weight:700}
@@ -540,9 +539,6 @@
   .irow{flex-wrap:wrap;row-gap:6px;padding:10px 0}
   .irow .grow{flex:1 1 55%;min-width:0}
   .insn{font-size:1.25rem;min-width:0}
-  .ibar{flex:0 0 100%;height:6px;border-radius:99px;background:var(--chip2);overflow:hidden}
-  .ibar i{display:block;height:100%;border-radius:99px;background:var(--ing)}
-  .ibar.poco i{background:var(--warn)}.ibar.agot i{background:var(--gas)}
   .ract{flex:0 0 100%;display:flex;gap:6px;flex-wrap:wrap}
   .ract button{font:inherit;font-size:.74rem;font-weight:600;color:var(--text);background:var(--chip);border:1px solid var(--line);border-radius:99px;padding:4px 10px;cursor:pointer}
   .ract button:hover{background:var(--chip2)}
@@ -630,6 +626,24 @@
   .uin input[type=checkbox]{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--accent)}
   .f.est .uin{gap:10px;flex-direction:row;align-items:center;flex-wrap:nowrap}
   .f.est .uin em{white-space:normal;line-height:1.25}
+
+  /* caja práctica */
+  .cdet{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.86rem}
+  .cfond{display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+  .cinp{display:inline-flex;align-items:center;gap:4px;background:var(--chip);border-radius:10px;padding:2px 10px}
+  .cinp i{font-style:normal;color:var(--muted)}
+  .cinp input{width:5.6em;border:0;background:transparent;font:inherit;font-weight:700;color:var(--text);padding:6px 0;text-align:right}
+  .cinp input:focus{outline:none}
+  .cinp:focus-within{box-shadow:0 0 0 2px var(--accent)}
+  .cfx{font-weight:700;color:var(--text);letter-spacing:.08em}
+  .cvt{color:var(--muted)} .cvt b{color:var(--text)}
+  .caja .linkbtn{margin-top:6px}
+  /* apartados que se contraen */
+  .colh{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+  .colh::after{content:"";display:inline-block;width:.42em;height:.42em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:.65em;position:relative;top:-.18em;opacity:.55;transition:transform .15s}
+  .cl > .colh::after,.cl > .bh .colh::after{transform:rotate(-45deg);top:0}
+  .cl > :not(h3):not(.bh){display:none !important}
+  .colh:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -661,6 +675,11 @@
     <div class="caja" id="cajaBox">
       <div class="bh"><h3>Caja</h3><button type="button" class="eye" id="privBtn" aria-pressed="false" aria-label="Ocultar montos" title="Ocultar o mostrar montos"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
       <div class="cesp"><small>Debe haber en caja</small><b id="cEsp">$0.00</b></div>
+      <div class="cdet">
+        <label class="cfond"><span>Fondo</span><span class="cinp"><i>$</i><input type="number" id="cFondo" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Fondo de cambio de este día"></span><span class="cfx" id="cFondoX" hidden>∗∗∗</span></label>
+        <span class="cvt">+ Ventas cobradas <b id="cVent">$0.00</b></span>
+      </div>
+      <button type="button" class="linkbtn" id="cFondoFijo" hidden>Usar este fondo todos los días</button>
     </div>
     <div class="blk c-venta">
       <h3>Venta rápida</h3>
@@ -1023,7 +1042,8 @@
           </div>
           <div class="acard"><h3>Hoy</h3>
             <ul class="guia">
-              <li><b>Caja:</b> «Debe haber en caja» = fondo de cambio + ventas de contado + cobros de fiado − gastos. El fondo se define en Ajustes → Caja.</li>
+              <li><b>Caja:</b> «Debe haber en caja» = fondo + ventas cobradas del día (contado y cobros de fiado). Los gastos no se descuentan aquí. Toca el fondo en la tarjeta para cambiarlo ese día; si quieres que valga siempre, toca «Usar este fondo todos los días».</li>
+              <li><b>Apartados:</b> toca el título de cualquier apartado para contraerlo o expandirlo; la app recuerda cómo los dejaste en cada dispositivo.</li>
               <li><b>Ojo:</b> oculta todos los montos con ∗∗∗ (menos los precios de productos e insumos). Útil si hay gente mirando tu pantalla.</li>
               <li><b>Venta rápida, Gasto rápido y Merma:</b> botones − / cantidad / +. También puedes escribir la cantidad. Los gastos rápidos que son insumos suman al inventario.</li>
               <li><b>Fiado:</b> escribe el cliente, toca los productos y «Anotar fiado». Cuenta como venta del día en que lo anotas, pero entra a la caja hasta que lo cobras («Cobrar» o «Cobrar todo»).</li>
@@ -2157,7 +2177,7 @@ function cardNaranja(st){
   const k = N.costales<=0.05 ? 'agot' : N.costales<0.5 ? 'poco' : 'ok', t = {agot:'Agotada', poco:'Pocas', ok:'Bien'}[k];
   const dia = st.dias>0 && st.litNar>0 ? N.litros/(st.litNar/st.dias) : null;
   const det = [dia!==null ? 'alcanza '+diasTxt(dia) : '', '≈ '+fmtL(N.litros)+' de jugo de naranja', 'rinde '+fmtL(N.rend)+' por costal', pr(N.costoC)+' el costal', N.porConteo ? 'según tu conteo del '+fechaCorta(N.desde) : 'desde la compra del '+fechaCorta(N.desde)].filter(Boolean).join(' · ');
-  return {k, h:`<div class="ins irow"><div class="grow"><b>Naranja</b><div class="sub">${det}</div></div><span class="chip ${k}">${t}</span><span class="insn">≈ ${fmtQ(N.costales)} ${pl(N.costales,'costal','costales')}</span>${dia!==null ? `<div class="ibar ${k}" title="Alcance en días (lleno = 7 días o más)"><i style="width:${Math.max(4,Math.min(100,Math.round(dia/7*100)))}%"></i></div>` : ''}<div class="ract"><button type="button" data-ia="narDet">✎ Contar costales</button><button type="button" data-ia="narDet">− Merma</button></div></div>`};
+  return {k, h:`<div class="ins irow"><div class="grow"><b>Naranja</b><div class="sub">${det}</div></div><span class="chip ${k}">${t}</span><span class="insn">≈ ${fmtQ(N.costales)} ${pl(N.costales,'costal','costales')}</span><div class="ract"><button type="button" data-ia="narDet">✎ Contar costales</button><button type="button" data-ia="narDet">− Merma</button></div></div>`};
 }
 function renderInsumos(){
   const st = stats30();
@@ -2169,8 +2189,7 @@ function renderInsumos(){
     const det = e.k==='sin' ? ('Aún sin contar'+(estTxt ? ' · '+estTxt : ''))
       : e.s<0 ? 'Vendiste más de lo contado: haz un conteo'
       : [dias!==null ? 'alcanzan '+diasTxt(dias) : '', c!==null ? pr(c)+(unid(i)==='pza' ? ' c/u' : '/'+unid(i)) : '', i.min>0 ? 'avisar con '+fmtQ(i.min) : '', estTxt].filter(Boolean).join(' · ');
-    const pct = dias!==null ? Math.max(4,Math.min(100,Math.round(dias/7*100))) : (e.k==='agot' ? 4 : null);
-    return {k:e.k, h:`<div class="ins irow"><div class="grow"><b>${esc(i.nombre)}</b><div class="sub">${det}</div></div><span class="chip ${e.k==='sin'?'':e.k}">${e.t}</span><span class="insn">${e.k==='sin' ? '—' : qtyTxt(i,e.s)}</span>${pct!==null ? `<div class="ibar ${e.k}" title="Alcance en días (lleno = 7 días o más)"><i style="width:${pct}%"></i></div>` : ''}<div class="ract"><button type="button" data-ia="dCompra" data-id="${esc(i.id)}">＋ Compra</button><button type="button" data-ia="dMerma" data-id="${esc(i.id)}">− Merma</button><button type="button" data-ia="dConteo" data-id="${esc(i.id)}">✎ Contar</button></div></div>`};
+    return {k:e.k, h:`<div class="ins irow"><div class="grow"><b>${esc(i.nombre)}</b><div class="sub">${det}</div></div><span class="chip ${e.k==='sin'?'':e.k}">${e.t}</span><span class="insn">${e.k==='sin' ? '—' : qtyTxt(i,e.s)}</span><div class="ract"><button type="button" data-ia="dCompra" data-id="${esc(i.id)}">＋ Compra</button><button type="button" data-ia="dMerma" data-id="${esc(i.id)}">− Merma</button><button type="button" data-ia="dConteo" data-id="${esc(i.id)}">✎ Contar</button></div></div>`};
   });
   const cn = cardNaranja(st); if(cn.h) cardsIns.unshift(cn);
   $('insCards').innerHTML = cardsIns.map(c=>c.h).join('') || '<p class="empty">Aún no tienes insumos. Agrégalos en Ajustes.</p>';
@@ -2579,7 +2598,7 @@ function renderCal(){
     } else ttl += ': sin movimientos';
     h += `<button type="button" class="cell${notas[f]?' nota':''}${f===hoyS?' today':''}${f===selDia?' sel':''}" data-f="${f}"${st} title="${ttl}" aria-label="${ttl}"><span class="cn">${d}${aj.cuentas.some(c=>c.fecha===f)?' ◎':''}</span>${notas[f]?`<span class="cnt">${esc(notas[f])}</span>`:''}${val}</button>`;
   }
-  for(let i=off+nd;i<42;i++) h += '<div class="pad"></div>';
+  for(let i=off+nd;i<Math.ceil((off+nd)/7)*7;i++) h += '<div class="pad"></div>';
   $('calGrid').innerHTML = h;
   $('calTit').textContent = cap(MESES[m-1])+' '+y;
   const ing = sumT(delMes,'Ingreso'), gas = sumT(delMes,'Gasto'), util = ing-gas;
@@ -2988,10 +3007,29 @@ function cajaDia(f){
     else if(r.fecha===f) ent += r.monto;
   });
   const fondo = fondoDe(f);
-  return {fondo, ent, cob, sal, esp: round2(fondo+ent-sal)};
+  return {fondo, ent, cob, sal, esp: round2(fondo+ent)};
 }
 const fiadoPend = () => rows.filter(r=>r.fiado && !r.cobro);
-function renderCaja(){ $('cEsp').textContent = money(cajaDia(dia).esp); }
+function renderCaja(){
+  const c = cajaDia(dia), inp = $('cFondo'), def = parseFloat(aj.fondoCaja)||0;
+  $('cEsp').textContent = money(c.esp); $('cVent').textContent = money(c.ent);
+  inp.hidden = priv; inp.closest('.cinp').hidden = priv; $('cFondoX').hidden = !priv;
+  inp.placeholder = def ? String(def) : '0';
+  if(document.activeElement!==inp) inp.value = (caja[dia] && caja[dia].fondo!==undefined) ? String(caja[dia].fondo) : '';
+  $('cFondoFijo').hidden = priv || Math.abs(c.fondo-def)<0.005;
+}
+$('cFondo').addEventListener('input', e=>{
+  const v = e.target.value, x = caja[dia] || (caja[dia] = {});
+  if(v==='' || !Number.isFinite(+v) || +v<0) delete x.fondo; else x.fondo = round2(+v);
+  if(!Object.keys(x).length) delete caja[dia];
+  saveCaja(); const c = cajaDia(dia), def = parseFloat(aj.fondoCaja)||0;
+  $('cEsp').textContent = money(c.esp); $('cFondoFijo').hidden = priv || Math.abs(c.fondo-def)<0.005;
+});
+$('cFondoFijo').addEventListener('click', ()=>{
+  const c = cajaDia(dia); aj.fondoCaja = String(c.fondo); saveAj();
+  if(caja[dia]){ delete caja[dia].fondo; if(!Object.keys(caja[dia]).length) delete caja[dia]; saveCaja(); }
+  renderCaja(); toast('Ese fondo se usará todos los días');
+});
 const ICO_EYE = '<svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', ICO_EYEOFF = '<svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.7A10 10 0 0 1 12 5.5c6.4 0 10 6.5 10 6.5a17 17 0 0 1-3.2 3.9M6.4 6.9C3.6 8.7 2 12 2 12s3.6 6.5 10 6.5c1.5 0 2.8-.3 4-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
 function aplicarPriv(){
   document.documentElement.classList.toggle('priv', priv);
@@ -3138,6 +3176,7 @@ function sbOn(){ return !!(sbCfg && sbCfg.url && sbCfg.key); }
 function sbEst(t, cls){ const e = $('sbEst'); if(!e) return; e.textContent = t; e.className = 'sbest' + (cls ? ' '+cls : ''); }
 function sbUI(){
   const _d = sbCfg.url===SB_DEF.url && sbCfg.key===SB_DEF.key; $('sbUrl').value = _d ? '' : (sbCfg.url||''); $('sbKey').value = _d ? '' : (sbCfg.key||''); $('sbLink').hidden = _d;
+  if(!sbSes && !$('sbEmail').value){ try{ $('sbEmail').value = localStorage.getItem(SB_MAIL)||''; }catch(_){} }
   $('sbOut').hidden = !sbSes; $('sbIn').hidden = !!sbSes || !sbOn(); $('sbVerCard').hidden = !sbSes; updLoginAviso();
   $('sbMail').textContent = sbSes ? sbSes.email : '';
   $('sbCfgD').open = false;
@@ -3150,17 +3189,31 @@ function setSes(j){
   sbSes = {access:j.access_token, refresh:j.refresh_token, exp:j.expires_at || (Date.now()/1000 + (j.expires_in||3600)), uid:(j.user&&j.user.id) || (prev&&prev.uid) || null, email:(j.user&&j.user.email) || (prev&&prev.email) || ''};
   try{ localStorage.setItem(SB_SES, JSON.stringify(sbSes)); }catch(_){}
 }
+var sbRefP = null, SB_MAIL = 'puesto_jugos_sbmail_v1';
+function sbRelee(){ try{ const x = JSON.parse(localStorage.getItem(SB_SES)); if(x && x.refresh) return x; }catch(_){} return null; }
+function sbPerder(){
+  if(sbSes && sbSes.email){ try{ localStorage.setItem(SB_MAIL, sbSes.email); }catch(_){} }
+  sbSes = null; try{ localStorage.removeItem(SB_SES); }catch(_){}
+  sbUI(); sbEst('Tu sesión se cerró. Tus datos siguen aquí: solo vuelve a iniciar sesión.','err');
+}
+async function sbRenovar(){
+  const usado = sbSes.refresh;
+  const r = await fetch(sbCfg.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:sbCfg.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:usado})});
+  const j = await r.json().catch(()=>null);
+  if(r.ok && j && j.access_token){ setSes(j); return sbSes.access; }
+  const o = sbRelee();   /* otra pestaña pudo renovar con ese mismo token */
+  if(o && o.refresh!==usado && o.exp-Date.now()/1000>60){ sbSes = o; return sbSes.access; }
+  if([400,401,403,404].includes(r.status)) sbPerder();
+  throw new Error('Sesión vencida');
+}
 async function sbTok(){
   if(!sbSes) throw new Error('Sin sesión');
+  const o = sbRelee(); if(o && o.exp>sbSes.exp) sbSes = o;   /* otra pestaña ya renovó */
   if(sbSes.exp - Date.now()/1000 > 60) return sbSes.access;
-  const r = await fetch(sbCfg.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:sbCfg.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:sbSes.refresh})});
-  const j = await r.json().catch(()=>null);
-  if(!r.ok || !j || !j.access_token){
-    if(r.status>=400 && r.status<500){ sbSes = null; try{ localStorage.removeItem(SB_SES); }catch(_){} sbUI(); sbEst('Tu sesión venció. Inicia sesión otra vez.','err'); }
-    throw new Error('Sesión vencida');
-  }
-  setSes(j); return sbSes.access;
+  if(!sbRefP) sbRefP = sbRenovar().finally(()=>{ sbRefP = null; });
+  return sbRefP;
 }
+window.addEventListener('storage', e=>{ if(e.key===SB_SES){ try{ sbSes = e.newValue ? JSON.parse(e.newValue) : null; }catch(_){} sbUI(); } });
 async function sbReq(path, opt){
   opt = opt || {};
   const t = await sbTok();
@@ -3238,7 +3291,7 @@ async function sbAuth(modo){
     const j = await r.json().catch(()=>null);
     if(!r.ok) throw new Error((j && (j.msg||j.error_description||j.message)) || ('Error '+r.status));
     if(!j || !j.access_token){ sbEst('Cuenta creada. Revisa tu correo para confirmarla (o apaga «Confirm email» en Supabase) y luego inicia sesión.','ok'); return; }
-    sbSes = null; setSes(j);
+    sbSes = null; setSes(j); try{ localStorage.setItem(SB_MAIL, email); }catch(_){}
     if(sbMeta.uid && sbMeta.uid!==sbSes.uid){ sbMeta = {last:null,dirty:false,uid:sbSes.uid}; sbSaveMeta(); }
     $('sbPass').value = ''; sbUI(); toast('Sesión iniciada'); sbSync(true);
   }catch(e){
@@ -3390,6 +3443,27 @@ $('sbPwOk').addEventListener('click', async ()=>{
 })();
 
 sbUI(); if(sbSes) setTimeout(()=>sbSync(), 600);
+
+/* ================= apartados que se contraen ================= */
+var COL_K = 'puesto_jugos_col_v1', colSet = new Set(load(COL_K, [])), colRaf = 0;
+function colHeads(){ return [...document.querySelectorAll('#v-hoy h3, #v-resumen h3, #v-insumos h3, #v-aj h3, #calTit')].filter(h=>!h.closest('details') && !h.closest('.sbm')); }
+function colBox(h){ const b = h.closest('.bh'); return b ? b.parentElement : h.parentElement; }
+function colKey(h){ const v = h.closest('section'); return h.id==='calTit' ? 'calendario' : (v ? v.id : '')+':'+h.textContent.trim().replace(/\s+/g,' ').slice(0,40); }
+function applyCol(){
+  colHeads().forEach(h=>{
+    if(!h.dataset.col){ h.dataset.col = '1'; h.tabIndex = 0; h.setAttribute('role','button'); h.classList.add('colh'); }
+    const c = colSet.has(colKey(h)); colBox(h).classList.toggle('cl', c); h.setAttribute('aria-expanded', c ? 'false' : 'true');
+  });
+}
+function colToggle(h){
+  const k = colKey(h); if(colSet.has(k)) colSet.delete(k); else colSet.add(k);
+  try{ localStorage.setItem(COL_K, JSON.stringify([...colSet])); }catch(_){}
+  applyCol();
+}
+document.addEventListener('click', e=>{ const h = e.target.closest('.colh'); if(h && !e.target.closest('button,a,input,select')) colToggle(h); });
+document.addEventListener('keydown', e=>{ if((e.key==='Enter'||e.key===' ') && e.target.classList && e.target.classList.contains('colh')){ e.preventDefault(); colToggle(e.target); } });
+new MutationObserver(()=>{ if(colRaf) return; colRaf = requestAnimationFrame(()=>{ colRaf = 0; applyCol(); }); }).observe(document.body,{childList:true,subtree:true});
+applyCol();
 
 /* ================= inicio ================= */
 /* Onda de Material al tocar botones. */
