@@ -640,8 +640,12 @@
   .caja .linkbtn{margin-top:6px}
   /* apartados que se contraen */
   .colh{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
-  .colh::after{content:"";display:inline-block;width:.42em;height:.42em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:.65em;position:relative;top:-.18em;opacity:.55;transition:transform .15s}
-  .cl > .colh::after,.cl > .bh .colh::after{transform:rotate(-45deg);top:0}
+  .colh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .bh .colh{flex:1}
+  #calTit.colh{flex:0 1 auto;justify-content:flex-start}
+  .colh::after{content:"–";display:grid;place-items:center;flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--chip);color:var(--text);font-size:1.3rem;font-weight:400;letter-spacing:0;text-transform:none;line-height:1}
+  .cl > .colh::after,.cl > .bh .colh::after{content:"+"}
+  @media (max-width:430px){ #calTit.colh{font-size:1rem !important;gap:6px} #calTit.colh::after{width:26px;height:26px;font-size:1.1rem} #v-cal > .bh{gap:6px} }
   .cl > :not(h3):not(.bh){display:none !important}
   .colh:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 </style>
