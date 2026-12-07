@@ -674,6 +674,49 @@
   .topin .tabact{margin-left:auto;display:flex;gap:6px;flex:none}
   .topin .tabact .tbtn{width:38px;height:38px}
 
+  /* v55 */
+  .toast{z-index:500} .npop{z-index:400 !important}
+  .calico{flex:0 0 auto;box-sizing:border-box;width:42px;min-width:42px;max-width:42px;height:36px;min-height:36px;max-height:36px;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:var(--chip);border:1px solid var(--line);color:var(--text);cursor:pointer;-webkit-appearance:none;appearance:none}
+  .calico:hover{background:var(--chip2)}
+  .calico svg{display:block;width:19px;height:19px}
+  @media (min-width:1000px){ .calico{display:none} .calbar{display:none !important} }
+  @media (max-width:999px){ label.dateico{display:none !important} }
+  .vhead{flex-wrap:nowrap !important;align-items:flex-start}
+  .vhead > div:first-child{min-width:0;flex:1 1 auto}
+  .vhead > .row{flex:0 0 auto;flex-wrap:nowrap}
+  @media (max-width:520px){ .vhead h2{font-size:1.2rem !important;line-height:1.2} .vhead .muted{font-size:.85rem} .vhead .btn.small{padding:0 !important;min-width:36px;width:36px} }
+  .calx{flex:0 0 auto;box-sizing:border-box;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;max-height:44px;padding:0;margin:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--chip);border:1px solid var(--line);color:var(--text);font:inherit;font-size:1.15rem;cursor:pointer;-webkit-appearance:none;appearance:none;line-height:1}
+  .calx:hover{background:var(--chip2)}
+  .calbar{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+  .calbar b{font-size:1.15rem}
+  @media (max-width:999px){
+    #v-cal.calpane{position:fixed;inset:0;z-index:160;margin:0;border-radius:0;box-shadow:none;max-width:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px calc(28px + env(safe-area-inset-bottom));transform:translateY(100%);visibility:hidden;opacity:.6;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility 0s .32s}
+    #v-cal.calpane.open{transform:none;visibility:visible;opacity:1;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility 0s}
+    #v-cal #calTit{font-size:1.05rem !important}
+  }
+  @media (prefers-reduced-motion:reduce){ #v-cal.calpane,.shp{transition:none !important;animation:none !important} }
+  .cesp2{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .cesp2 .cesp{min-width:0}
+  .cesp .cvt{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)} .cesp .cvt b{display:inline;font-size:.8rem;font-weight:650;color:var(--text)}
+  .calcbtn{flex:0 0 auto;box-sizing:border-box;height:40px;padding:0 14px 0 12px;margin:0;border-radius:99px;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--on-accent);border:0;font:inherit;font-size:.86rem;font-weight:650;cursor:pointer;white-space:nowrap;-webkit-appearance:none;appearance:none;box-shadow:var(--e1);line-height:1}
+  .calcbtn svg{display:block;width:20px;height:20px;flex:none}
+  .ccp{max-height:92vh;display:flex;flex-direction:column}
+  .cchead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .cchead .shtit{margin:0}
+  .cclist{overflow-y:auto;-webkit-overflow-scrolling:touch;margin:6px -4px 4px;padding:0 4px;flex:1 1 auto;min-height:120px}
+  .ccrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .ccrow .grow{min-width:0}
+  .ccrow .tname{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ccrow .tmeta{font-size:.8rem;color:var(--muted)}
+  .ccrow .sb{min-width:62px;text-align:right;font-weight:650;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .ccrow.on .sb{color:var(--text)}
+  .ccq{min-width:34px;text-align:center;font-size:1.25rem;font-weight:650;font-variant-numeric:tabular-nums}
+  .cctot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0 4px;border-top:2px solid var(--line)}
+  .cctot small{display:block;color:var(--muted);font-size:.78rem}
+  .cctot b{font-size:2rem;line-height:1.05;font-weight:650}
+  .ccacts{display:grid;gap:8px}
+  .ccacts .btn{width:100%;min-height:48px}
+  @media (min-width:1000px){ #calcM{align-items:center} #calcM .shp{border-radius:22px;max-width:480px} }
   /* v54 */
   .insn{flex:0 0 auto}
   @media (max-width:520px){
@@ -772,24 +815,23 @@
     <div class="hoygrid"><div class="hoymain">
     <div class="vhead">
       <div><h2 id="hoyTit"></h2><p class="muted" id="hoySub"></p></div>
-      <div class="row" style="gap:6px"><button type="button" class="btn small" id="diaPrev" aria-label="Día anterior">‹</button><label class="dateico" title="Elegir fecha"><svg class="ic" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><input type="date" id="dia" aria-label="Elegir fecha de trabajo"></label><button type="button" class="btn small" id="diaNext" aria-label="Día siguiente">›</button><button type="button" class="btn small" id="diaHoy" hidden>Hoy</button></div>
+      <div class="row" style="gap:6px"><button type="button" class="btn small" id="diaPrev" aria-label="Día anterior">‹</button><button type="button" class="calico" id="calAbrir" aria-label="Abrir calendario" title="Calendario"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><label class="dateico" title="Elegir fecha"><svg class="ic" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><input type="date" id="dia" aria-label="Elegir fecha de trabajo"></label><button type="button" class="btn small" id="diaNext" aria-label="Día siguiente">›</button><button type="button" class="btn small" id="diaHoy" hidden>Hoy</button></div>
     </div>
     <div class="welcome" id="welcome" hidden role="note"><div class="wtxt"><b>¡Bienvenido!</b> Aquí registras las ventas, gastos, merma y fiado del día, y el calendario y Resumen te muestran cómo vas. Empieza en <b>Ajustes → Negocio</b> con tus productos y precios. <button type="button" class="linkbtn" id="welGuia">Ver la guía completa</button></div><button type="button" class="x" id="welClose" aria-label="Cerrar mensaje de inicio">✕</button></div>
     <div class="welcome" id="loginAviso" hidden role="note"><div class="wtxt"><b>☁️ Guarda tus datos en la nube.</b> Inicia sesión para no perderlos y usar la app en otros dispositivos. <button type="button" class="linkbtn" id="laIr">Iniciar sesión o crear cuenta</button></div><button type="button" class="x" id="laX" aria-label="Cerrar aviso">✕</button></div>
     <div id="hoyAlerta"></div>
+    <div class="caja" id="cajaBox">
+      <div class="bh"><h3>Caja</h3><button type="button" class="eye" id="privBtn" aria-pressed="false" aria-label="Ocultar montos" title="Ocultar o mostrar montos"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <div class="cesp2"><div class="cesp"><small>Debe haber en caja</small><b id="cEsp">$0.00</b><span class="cvt">Ventas cobradas <b id="cVent">$0.00</b></span></div><button type="button" class="calcbtn" id="calcBtn" aria-label="Abrir calculadora de ventas"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg><span>Calcular ventas</span></button></div>
+      <div class="cdet">
+        <label class="cfond"><span>Fondo</span><span class="cinp"><i>$</i><input type="number" id="cFondo" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Fondo de cambio de este día"></span><span class="cfx" id="cFondoX" hidden>∗∗∗</span></label>
+      </div>
+      <button type="button" class="linkbtn" id="cFondoFijo" hidden>Usar este fondo todos los días</button>
+    </div>
     <div class="blk c-venta">
       <h3>Venta rápida</h3>
       <div class="tiles" id="tiles"></div>
       <p class="note" id="tilesNota" style="margin-top:8px"></p>
-    </div>
-    <div class="caja" id="cajaBox">
-      <div class="bh"><h3>Caja</h3><button type="button" class="eye" id="privBtn" aria-pressed="false" aria-label="Ocultar montos" title="Ocultar o mostrar montos"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-      <div class="cesp"><small>Debe haber en caja</small><b id="cEsp">$0.00</b></div>
-      <div class="cdet">
-        <label class="cfond"><span>Fondo</span><span class="cinp"><i>$</i><input type="number" id="cFondo" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Fondo de cambio de este día"></span><span class="cfx" id="cFondoX" hidden>∗∗∗</span></label>
-        <span class="cvt">+ Ventas cobradas <b id="cVent">$0.00</b></span>
-      </div>
-      <button type="button" class="linkbtn" id="cFondoFijo" hidden>Usar este fondo todos los días</button>
     </div>
     <div class="blk c-gasto">
       <h3>Gasto rápido</h3>
@@ -815,6 +857,7 @@
     </div>
     </div>
     <aside class="calpane" id="v-cal" aria-label="Calendario">
+    <div class="calbar"><b>Calendario</b><button type="button" class="calx" id="calCerrar" aria-label="Cerrar calendario">✕</button></div>
     <div class="bh">
       <h2 id="calTit" style="font-size:1.15rem"></h2>
       <div class="row" style="gap:6px">
@@ -1325,6 +1368,13 @@
   <select id="laPer" aria-label="Periodo" style="margin:6px 0 12px"><option value="hoy">Hoy</option><option value="mes" selected>Este mes</option><option value="todo">Todo el historial</option></select>
   <div id="laOut"></div>
   <button type="button" class="btn shx" data-lx style="margin-top:10px">Cerrar</button>
+</div></div>
+<div class="shbk" id="calcM" hidden role="dialog" aria-modal="true" aria-labelledby="ccTit"><div class="shp ccp">
+  <div class="cchead"><div><h3 class="shtit" id="ccTit">Calculadora de ventas</h3><p class="sub" id="ccSub"></p></div><button type="button" class="calx" id="ccX" aria-label="Cerrar calculadora">✕</button></div>
+  <div class="cclist" id="ccList"></div>
+  <div class="cctot"><span><small id="ccPzas">0 piezas</small><b id="ccTot">$0.00</b></span><button type="button" class="btn small" id="ccLimp">Limpiar</button></div>
+  <label class="f" style="margin:6px 0 10px">Cliente (solo si es fiado)<input type="text" id="ccCli" list="fCliList" maxlength="40" placeholder="¿A quién se le fía?"></label>
+  <div class="ccacts"><button type="button" class="btn primary" id="ccVenta" disabled>Registrar en ventas del día</button><button type="button" class="btn" id="ccFiado" disabled>Anotar como fiado</button></div>
 </div></div>
 <div class="gpill" id="guardado" hidden role="status">Guardado ✓</div>
 <div class="toast" id="toast" hidden></div>
@@ -3907,6 +3957,50 @@ $('locAll').addEventListener('click', ()=>{ $('locSheet').hidden = true; $('locA
 $('laPer').addEventListener('change', locTodos);
 $('laOut').addEventListener('click', e=>{ const b = e.target.closest('button[data-loc]'); if(b) locIr(b.dataset.loc); });
 try{ const pn = localStorage.getItem('puesto_jugos_locnom_v1'); if(pn!==null){ localStorage.removeItem('puesto_jugos_locnom_v1'); if(pn){ aj.nombre = pn; saveAj(); _nom(); } } }catch(_){}
+
+/* ---- v55: calendario en pantalla, calculadora de ventas ---- */
+const calMov = () => matchMedia('(max-width:999px)').matches;
+function calAbrir(){ $('v-cal').classList.add('open'); document.body.classList.add('shopen'); renderCal(); try{ $('calCerrar').focus({preventScroll:true}); }catch(_){} }
+function calCerrar(){ $('v-cal').classList.remove('open'); if($('calcM').hidden) document.body.classList.remove('shopen'); }
+$('calAbrir').addEventListener('click', calAbrir);
+$('calCerrar').addEventListener('click', calCerrar);
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && $('v-cal').classList.contains('open') && $('calcM').hidden && !document.querySelector('.npop:not([hidden])')) calCerrar(); });
+matchMedia('(min-width:1000px)').addEventListener('change', e=>{ if(e.matches) calCerrar(); });
+let ccart = {};
+function ccRender(){
+  $('ccSub').textContent = 'Se registra en: '+cap(parseD(dia).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}));
+  $('ccList').innerHTML = inv.productos.length ? inv.productos.map(p=>{ const q = ccart[p.id]||0;
+    return `<div class="ccrow ${q?'on':''}"><div class="grow"><div class="tname">${esc(p.nombre)}</div><div class="tmeta">${pr(p.precio)}</div></div><button type="button" class="rb" data-cm="${esc(p.id)}" aria-label="Quitar una ${esc(p.nombre)}">−</button><span class="ccq">${q}</span><button type="button" class="rb" data-cp="${esc(p.id)}" aria-label="Agregar una ${esc(p.nombre)}">+</button><span class="sb">${q ? money(q*p.precio) : '—'}</span></div>`; }).join('') : '<p class="empty">Aún no tienes productos. Agrégalos en Ajustes → Negocio.</p>';
+  const it = Object.entries(ccart).filter(([id,q])=>q>0 && prod(id)), tot = it.reduce((a,[id,q])=>a+q*prod(id).precio,0), n = it.reduce((a,[id,q])=>a+q,0);
+  $('ccPzas').textContent = n+' '+(n===1?'pieza':'piezas'); $('ccTot').textContent = money(tot);
+  $('ccVenta').disabled = !it.length; $('ccFiado').disabled = !it.length;
+}
+function ccAbrir(){ ccart = {}; $('ccCli').value = ''; ccRender(); $('calcM').hidden = false; document.body.classList.add('shopen'); }
+function ccCerrar(){ $('calcM').hidden = true; if(!$('v-cal').classList.contains('open')) document.body.classList.remove('shopen'); }
+$('calcBtn').addEventListener('click', ccAbrir);
+$('ccX').addEventListener('click', ccCerrar);
+$('calcM').addEventListener('click', e=>{ if(e.target.id==='calcM') ccCerrar(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('calcM').hidden) ccCerrar(); });
+$('ccLimp').addEventListener('click', ()=>{ ccart = {}; ccRender(); });
+$('ccList').addEventListener('click', e=>{ const b = e.target.closest('button[data-cp],button[data-cm]'); if(!b) return; const k = b.dataset.cp || b.dataset.cm; ccart[k] = Math.max(0,(ccart[k]||0)+(b.dataset.cp ? 1 : -1)); if(!ccart[k]) delete ccart[k]; ccRender(); });
+$('ccVenta').addEventListener('click', ()=>{
+  const it = Object.entries(ccart).filter(([id,q])=>q>0 && prod(id)); if(!it.length) return;
+  const prev = []; let t = 0;
+  it.forEach(([id,q])=>{ const p = prod(id); let r = rows.find(x=>x.q && x.fecha===dia && x.prod===id && x.precio===p.precio), nuevo = false;
+    if(!r){ r = mkSale(dia,p,0,p.precio); r.q = true; rows.push(r); nuevo = true; }
+    prev.push({r, antes:r.cant, nuevo}); r.cant += q; recalc(r,p); t += q*p.precio; });
+  saveRows(); ccCerrar(); refresh();
+  toast('Venta registrada · '+money(t), ()=>{ prev.forEach(o=>{ if(o.nuevo) rows = rows.filter(x=>x!==o.r); else { o.r.cant = o.antes; recalc(o.r, prod(o.r.prod)); } }); saveRows(); refresh(); });
+});
+$('ccFiado').addEventListener('click', ()=>{
+  const cli = $('ccCli').value.trim().slice(0,40);
+  if(!cli){ toast('Escribe a quién se le fía'); $('ccCli').focus(); return; }
+  const it = Object.entries(ccart).filter(([id,q])=>q>0 && prod(id)); if(!it.length) return;
+  const nuevas = it.map(([id,q])=>{ const r = mkSale(dia, prod(id), q, prod(id).precio); r.fiado = cli; r.cobro = ''; return r; });
+  rows.push(...nuevas); saveRows(); const t = nuevas.reduce((a,r)=>a+r.monto,0);
+  ccCerrar(); refresh();
+  toast('Fiado anotado · '+cli+' · '+money(t), ()=>{ rows = rows.filter(r=>!nuevas.includes(r)); saveRows(); refresh(); });
+});
 renderSnaps();
 syncAjUI();
 syncCatsFromRows();
