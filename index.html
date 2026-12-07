@@ -674,13 +674,44 @@
   .topin .tabact{margin-left:auto;display:flex;gap:6px;flex:none}
   .topin .tabact .tbtn{width:38px;height:38px}
 
+  /* v54 */
+  .insn{flex:0 0 auto}
+  @media (max-width:520px){
+    .irow:not(:has(.ract)){flex-wrap:wrap !important;row-gap:8px}
+    .irow:not(:has(.ract)) .grow{flex:1 1 100% !important}
+    .irow:not(:has(.ract)) .chip{margin-right:auto}
+    .irow:not(:has(.ract)) .insn{min-width:0;font-size:1.35rem}
+  }
+  @media (min-width:761px){ .topin .grow{flex:0 1 340px;min-width:140px} .topin .locbtn{margin-right:auto} }
+  .topin .tbtn:not(.locbtn){flex:0 0 auto !important;box-sizing:border-box !important;width:38px !important;height:38px !important;min-width:38px !important;max-width:38px !important;min-height:38px !important;max-height:38px !important;padding:0 !important;margin:0 !important;border-radius:50% !important;display:inline-flex !important;align-items:center;justify-content:center;-webkit-appearance:none;appearance:none;color:inherit;overflow:visible;line-height:1}
+  .topin .tbtn svg{display:block;width:20px;height:20px;flex:none}
+  .topin .tabact{flex:0 0 auto}
+  .locbtn{flex:0 0 auto;box-sizing:border-box;height:36px;padding:0 12px 0 10px;margin:0;border-radius:99px;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);color:inherit;font:inherit;font-size:.86rem;font-weight:650;cursor:pointer;-webkit-appearance:none;appearance:none;white-space:nowrap;line-height:1}
+  .locbtn:hover{background:rgba(255,255,255,.28)}
+  .locbtn svg{display:block;flex:none;width:20px !important;height:20px !important}
+  .locbtn .locc{flex:none;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);margin-left:1px}
+  @media (max-width:760px){ .locbtn{padding:0 9px 0 8px;gap:5px} .locbtn .loct{display:none} }
+  .insmore{box-sizing:border-box !important;flex:0 0 38px !important;width:38px !important;min-width:38px !important;max-width:38px !important;height:38px !important;min-height:38px !important;max-height:38px !important;padding:0 !important;margin:0 !important;display:inline-flex !important;align-items:center;justify-content:center;-webkit-appearance:none;appearance:none;line-height:1;overflow:visible}
+  .ajnav button .nt{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}
+  .ajnav button .nt small{display:none;font-size:.8rem;font-weight:400;color:var(--muted);line-height:1.3}
+  @media (max-width:760px){
+    body.ajl #v-aj .ajnav{background:none !important;box-shadow:none !important;padding:0 !important;gap:10px !important}
+    body.ajl #v-aj .ajnav button{background:var(--surface) !important;border-radius:16px !important;box-shadow:var(--e1);border:0 !important;border-left:5px solid var(--c1) !important;padding:14px 16px !important;min-height:64px}
+    body.ajl #v-aj .ajnav button[data-s="negocio"]{border-left-color:var(--gas) !important}
+    body.ajl #v-aj .ajnav button[data-s="metas"]{border-left-color:var(--c3) !important}
+    body.ajl #v-aj .ajnav button[data-s="caja"]{border-left-color:var(--c5) !important}
+    body.ajl #v-aj .ajnav button[data-s="datos"]{border-left-color:var(--warn) !important}
+    body.ajl #v-aj .ajnav button[data-s="ayuda"]{border-left-color:var(--c3) !important}
+    body.ajl #v-aj .ajnav button .nt b{font-size:.76rem;font-weight:650;text-transform:uppercase;letter-spacing:.09em;color:var(--accent)}
+    body.ajl #v-aj .ajnav button .nt small{display:block;font-size:.88rem;color:var(--text)}
+    body.ajl #v-aj .ajnav button::after{border-color:var(--accent) !important;width:11px !important;height:11px !important}
+  }
   /* v53 */
   .irow:has(.ract){flex-wrap:wrap !important}
   .irow:has(.ract) .grow{flex:1 1 60% !important;min-width:0}
   .irow .ract{flex:0 0 100%}
   #usoSeg{margin-top:4px}
   /* v52 locales */
-  .locbtn{font-size:1rem !important;width:34px !important;height:34px !important}
   .shp{max-height:88vh;overflow:auto}
   #locList button.act{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
   #locList button span{margin-left:auto;font-size:.76rem;color:var(--accent);font-weight:700}
@@ -723,7 +754,7 @@
 <header class="top"><div class="topin">
   <img id="logo" alt="Logo del puesto" width="42" height="42" hidden tabindex="0" role="button" title="Toca para cambiar la imagen">
   <div class="grow"><input type="text" id="nombreLocal" class="nombre" maxlength="30" value="" placeholder="Pon aquí el nombre del puesto" aria-label="Nombre del local (toca para editar)" title="Toca para editar el nombre"></div>
-  <button type="button" class="tbtn locbtn" id="locBtn" aria-label="Cambiar de local o agregar otro" title="Mis locales">▾</button>
+  <button type="button" class="locbtn" id="locBtn" aria-label="Mis locales: cambiar de local o agregar otro" title="Mis locales: cambiar o agregar otro local"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 5.2 4h13.6L20 9.5"/><path d="M4 9.5h16v0a2.67 2.67 0 0 1-5.33 0 2.67 2.67 0 0 1-5.34 0A2.67 2.67 0 0 1 4 9.5Z"/><path d="M5.5 12.5V20h13v-7.5"/><path d="M10 20v-4.5h4V20"/></svg><span class="loct">Mis locales</span><i class="locc" aria-hidden="true"></i></button>
   <label class="periodo" id="periodoBox" hidden><select id="periodo" aria-label="Periodo"></select></label>
 </div></header>
 <div class="app">
@@ -1008,13 +1039,13 @@
     <div class="bh" style="margin-bottom:14px"><h2 style="font-size:1.25rem">Ajustes</h2><button type="button" class="btn small" id="ajBack">← Volver</button></div>
     <div class="ajgrid">
       <nav class="ajnav" id="ajNav" aria-label="Secciones de ajustes">
-        <button type="button" data-s="apariencia">Apariencia</button>
-        <button type="button" data-s="negocio">Negocio</button>
-        <button type="button" data-s="metas">Metas y fechas</button>
-        <button type="button" data-s="caja">Caja</button>
-        <button type="button" data-s="datos">Tus datos</button>
-        <button type="button" data-s="nube">Cuenta y nube</button>
-        <button type="button" data-s="ayuda">Ayuda</button>
+        <button type="button" data-s="apariencia"><span class="nt"><b>Apariencia</b><small>Tema de color, modo oscuro y tamaño de letra</small></span></button>
+        <button type="button" data-s="negocio"><span class="nt"><b>Negocio</b><small>Productos, gastos rápidos, insumos y categorías</small></span></button>
+        <button type="button" data-s="metas"><span class="nt"><b>Metas y fechas</b><small>Días de trabajo, meta del mes y cuentas regresivas</small></span></button>
+        <button type="button" data-s="caja"><span class="nt"><b>Caja</b><small>Fondo de cambio y conteo de billetes</small></span></button>
+        <button type="button" data-s="datos"><span class="nt"><b>Tus datos</b><small>Plantilla, respaldo y copias de este dispositivo</small></span></button>
+        <button type="button" data-s="nube"><span class="nt"><b>Cuenta y nube</b><small>Sesión y sincronización entre dispositivos</small></span></button>
+        <button type="button" data-s="ayuda"><span class="nt"><b>Ayuda</b><small>Guía de cada parte de la app</small></span></button>
       </nav>
       <div>
         <div class="ajsec" data-s="apariencia" hidden>
@@ -1107,51 +1138,74 @@
         <div class="ajsec" data-s="ayuda" hidden>
           <div class="acard"><h3>Para empezar</h3>
             <ol class="guia">
-              <li>En <b>Ajustes → Negocio</b> revisa tus <b>productos y precios</b>, tus <b>insumos</b> (lo que compras para producir o vender) y tus <b>gastos rápidos</b>.</li>
+              <li>La primera vez eliges un <b>tipo de negocio</b> (tacos, panadería, tamales, tintorería, cafetería, fonda, jugos, tienda o en blanco): la app carga productos, insumos, categorías y gastos rápidos típicos. Los <b>precios son de ejemplo</b>: ajústalos en <b>Ajustes → Negocio</b>.</li>
+              <li>Pon el nombre de tu negocio arriba (toca el nombre para escribirlo).</li>
               <li>En <b>Hoy</b> toca <b>+</b> cada vez que vendes algo. Si te equivocas, toca <b>−</b> o usa «Deshacer» en el aviso negro.</li>
               <li>Cuando gastes, toca el <b>+</b> del gasto rápido que corresponda (si no trae monto, te lo pide).</li>
-              <li>Para usarla en varios dispositivos, entra a <b>Ajustes → Cuenta y nube</b> y sigue los pasos.</li>
+              <li>En <b>Insumos</b> cuenta lo que tienes una vez; después la app lo va descontando con tus ventas.</li>
               <li>Mira <b>Resumen</b> para ver cuánto vendes, cuánto cuesta y cuánto te queda.</li>
+              <li>Para usarla en varios dispositivos, entra a <b>Ajustes → Cuenta y nube</b>.</li>
             </ol>
             <button type="button" class="btn small" id="welVer">Mostrar el mensaje de inicio otra vez</button>
           </div>
           <div class="acard"><h3>Hoy</h3>
             <ul class="guia">
-              <li><b>Caja:</b> «Debe haber en caja» = fondo + ventas cobradas del día (contado y cobros de fiado). Los gastos no se descuentan aquí. Toca el fondo en la tarjeta para cambiarlo ese día; si quieres que valga siempre, toca «Usar este fondo todos los días».</li>
-              <li><b>Apartados:</b> toca el título de cualquier apartado para contraerlo o expandirlo; la app recuerda cómo los dejaste en cada dispositivo.</li>
-              <li><b>Ojo:</b> oculta todos los montos con ∗∗∗ (menos los precios de productos e insumos). Útil si hay gente mirando tu pantalla.</li>
-              <li><b>Venta rápida, Gasto rápido y Merma:</b> botones − / cantidad / +. También puedes escribir la cantidad. Los gastos rápidos que son insumos suman al inventario.</li>
+              <li><b>Venta rápida</b> va arriba con el total vendido del día. Cada producto tiene − / cantidad / +; también puedes escribir la cantidad.</li>
+              <li><b>Gasto rápido y Merma rápida:</b> lo mismo. Los gastos que son insumos suman al inventario; la merma lo descuenta.</li>
+              <li><b>Caja:</b> «Debe haber en caja» = fondo + ventas cobradas del día (contado y cobros de fiado). Los gastos no se descuentan aquí. Toca el fondo para cambiarlo ese día, o «Usar este fondo todos los días».</li>
               <li><b>Fiado:</b> escribe el cliente, toca los productos y «Anotar fiado». Cuenta como venta del día en que lo anotas, pero entra a la caja hasta que lo cobras («Cobrar» o «Cobrar todo»).</li>
               <li><b>Otro día:</b> usa ‹ ›, «Hoy» o el icono de calendario para registrar o corregir otra fecha.</li>
-            </ul>
-          </div>
-          <div class="acard"><h3>Calendario y metas</h3>
-            <ul class="guia">
-              <li>Cada día muestra lo <b>vendido</b>; verde si ganaste y rojo si perdiste. Toca un día para escribir una <b>nota</b>; la ventanita se puede <b>arrastrar</b>.</li>
-              <li>Debajo del calendario ves la <b>meta del mes</b> y tus <b>cuentas regresivas</b> en días de trabajo (se configuran en Ajustes → Metas y fechas).</li>
-            </ul>
-          </div>
-          <div class="acard"><h3>Resumen</h3>
-            <ul class="guia">
-              <li>Arriba está lo general. Con los botones <b>Ventas / Costos</b> cambias entre las gráficas de lo que vendes y de lo que te cuesta producirlo.</li>
-              <li>Al final está el <b>Registro por día</b>: toca un día para ver sus movimientos y ✕ para eliminar uno. Puedes exportar a CSV.</li>
+              <li><b>Ojo:</b> oculta todos los montos con ∗∗∗ (menos los precios). Útil si hay gente mirando tu pantalla.</li>
             </ul>
           </div>
           <div class="acard"><h3>Insumos</h3>
             <ul class="guia">
-              <li><b>Inventario:</b> cuánto tienes de cada cosa y para cuántos días te alcanza (la barra se vacía al acercarse al final). Cada fila tiene <b>＋ Compra, − Merma y ✎ Contar</b>.</li>
+              <li><b>Inventario:</b> cada insumo muestra cuánto tienes y para cuántos días alcanza. Toca <b>＋</b> para <b>registrar compra, merma o contar</b> ese insumo.</li>
               <li><b>Contar</b> corrige el inventario cuando lo que tienes no coincide con lo que dice la app.</li>
               <li class="narOnly"><b>Naranja:</b> se cuenta en costales; la app estima cuánto queda según lo que vendes.</li>
-              <li><b>Medir por consumo:</b> para insumos difíciles de medir por producto (agua, fruta…). En Ajustes → Negocio → Insumos elige «Medir por consumo» y marca en cada producto si lo lleva. Igual que con los costales de naranja, <b>cada compra inicia un lote</b> y la app calcula cuánto gastó por litro (o por pieza) vendido hasta la siguiente compra; con eso descuenta el inventario, calcula costos y te dice cuánto comprar. Si además cuentas el inventario (al cerrar el día), la estimación se afina.</li>
-              <li><b>Cuánto rinde</b> y <b>Qué comprar</b> (a la derecha) te dicen cuántos productos salen con lo que tienes y qué te conviene comprar para los próximos días.</li>
+              <li><b>Medir por consumo:</b> sirve para cualquier insumo difícil de medir por pieza (carne, harina, masa, solvente, fruta…). En Ajustes → Negocio → Insumos elige «Medir por consumo» y marca en cada producto si lo lleva. Cada compra inicia un lote y la app aprende cuánto gasta cada pieza vendida; si además cuentas el insumo, la estimación mejora.</li>
+              <li><b>Cuánto rinde</b> y <b>Qué comprar</b> te dicen cuántos productos salen con lo que tienes y qué conviene comprar para los próximos días.</li>
+              <li><b>Consumo y merma:</b> elige 7, 14 o 30 días. Ves lo vendido, el costo estimado de los insumos gastados y la merma, comparados con el mismo número de días anteriores (↑ sube, ↓ baja).</li>
+              <li><b>Cambios de precio:</b> si tu última compra de un insumo subió o bajó 8 % o más, la app te avisa.</li>
+            </ul>
+          </div>
+          <div class="acard"><h3>Resumen</h3>
+            <ul class="guia">
+              <li>Arriba está lo general del periodo que elijas. Con <b>Ventas / Costos</b> cambias entre las gráficas de lo que vendes y de lo que te cuesta producirlo.</li>
+              <li>Al final está el <b>Registro por día</b>: toca un día para ver sus movimientos y ✕ para eliminar uno. Puedes exportar a CSV.</li>
+            </ul>
+          </div>
+          <div class="acard"><h3>Calendario y metas</h3>
+            <ul class="guia">
+              <li>Cada día muestra lo <b>vendido</b>; verde si ganaste y rojo si perdiste. Toca un día para escribir una <b>nota</b>.</li>
+              <li>Debajo ves la <b>meta del mes</b> y tus <b>cuentas regresivas</b> en días de trabajo (se configuran en Ajustes → Metas y fechas).</li>
+            </ul>
+          </div>
+          <div class="acard"><h3>Varios locales</h3>
+            <ul class="guia">
+              <li>Toca el botón <b>Mis locales</b> (junto al nombre, arriba) para <b>cambiar de local o agregar otro</b>. Cada local tiene sus propias ventas, insumos, productos, categorías y caja, y su propia plantilla.</li>
+              <li><b>Todos mis locales</b> muestra ventas, gastos y utilidad de cada uno y el total (hoy, este mes o todo el historial).</li>
+              <li><b>Eliminar este local</b> borra solo ese local (antes guarda una copia en este dispositivo). El respaldo en archivo y «Borrar todo» afectan solo al local que tienes abierto.</li>
+              <li>Con sesión iniciada, todos tus locales se sincronizan juntos. Cuál local tienes abierto es de cada dispositivo.</li>
+            </ul>
+          </div>
+          <div class="acard"><h3>Cuenta, nube y copias</h3>
+            <ul class="guia">
+              <li><b>Cuenta y nube:</b> con tu correo y contraseña tus datos quedan iguales en todos tus dispositivos. Sin internet la app sigue funcionando y se pone al día después. ¿Olvidaste la contraseña? Usa «Olvidé mi contraseña».</li>
+              <li><b>Versiones en la nube:</b> la app guarda copias anteriores; puedes restaurar una desde Cuenta y nube.</li>
+              <li><b>Copias de este dispositivo:</b> antes de restaurar, borrar o traer datos de la nube se guarda una copia; está en Ajustes → Tus datos.</li>
+              <li><b>Respaldo en archivo:</b> Ajustes → Tus datos → Respaldar (o Compartir respaldo) y «Restaurar» en otro aparato.</li>
+              <li><b>Datos de ejemplo:</b> en Tus datos puedes cargar un ejemplo con tus productos para ver cómo se ve la app, y borrarlo con «Borrar todo».</li>
             </ul>
           </div>
           <div class="acard"><h3>Detalles útiles</h3>
             <ul class="guia">
-              <li><b>Eliminar:</b> toca la ✕ o el botón <b>dos veces</b>. La primera vez cambia a «¿Seguro?» y la segunda confirma.</li>
-              <li><b>Logo y nombre:</b> toca la imagen de arriba para cambiarla; el nombre del local se escribe ahí mismo. El icono y el título de la pestaña del navegador se actualizan solos.</li>
-              <li><b>Apariencia:</b> temas de color, modo claro/oscuro y tamaño de letra están en Ajustes → Apariencia.</li>
-              <li><b>Tus datos viven en este aparato.</b> Para llevarlos a otro (o por seguridad) usa <b>Ajustes → Tus datos → Respaldar o Compartir respaldo</b> y luego «Restaurar» en el otro aparato.</li>
+              <li><b>Apartados:</b> toca el título de cualquier apartado (o su flecha) para contraerlo o expandirlo; la app recuerda cómo los dejaste.</li>
+              <li><b>Ajustes en el teléfono:</b> es una lista; toca una sección para abrirla y «‹ Ajustes» para regresar. Productos y gastos rápidos se abren al tocar su renglón. Los cambios se guardan solos («Guardado ✓»).</li>
+              <li><b>Eliminar:</b> toca la ✕ o el botón <b>dos veces</b>: la primera cambia a «¿Seguro?» y la segunda confirma.</li>
+              <li><b>Logo:</b> toca la imagen de arriba para cambiarla. El título de la pestaña del navegador se actualiza solo.</li>
+              <li><b>Apariencia:</b> temas de color, modo claro/oscuro y tamaño de letra en Ajustes → Apariencia (el botón del sol cambia claro/oscuro).</li>
+              <li><b>Instalar en el teléfono:</b> en iPhone, Compartir → «Agregar a pantalla de inicio»; en Android, menú ⋮ → «Instalar app».</li>
             </ul>
           </div>
         </div>
