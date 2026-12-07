@@ -674,6 +674,38 @@
   .topin .tabact{margin-left:auto;display:flex;gap:6px;flex:none}
   .topin .tabact .tbtn{width:38px;height:38px}
 
+  /* v56: espacios compactos */
+  .cesp .cvt b{font-size:.8rem !important;display:inline !important}
+  .banner{flex-wrap:nowrap !important;flex-direction:row !important}
+  .banner > span{min-width:0;flex:1 1 auto}
+  .banner{padding:8px 10px !important;gap:8px !important;font-size:.84rem !important;line-height:1.3 !important;margin-bottom:8px !important;align-items:center}
+  .banner .btn.small{white-space:nowrap;flex:0 0 auto;padding:0 12px}
+  #hoyAlerta:empty{display:none}
+  .tile{padding:6px 0 !important}
+  .tile .tmeta,.mtile .tmeta{font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tile .grow,.mtile .grow{min-width:0}
+  .tile .tname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tiles + .note,.tiles + .note.mt8{margin-top:4px !important}
+  @media (max-width:520px){
+    .app{padding:10px 12px 92px !important}
+    .vhead{margin-bottom:6px !important}
+    .vhead h2{font-size:1.1rem !important}
+    .welcome{padding:7px 10px !important;font-size:.82rem !important;line-height:1.3 !important;margin-bottom:8px !important;gap:8px !important}
+    .welcome .x{width:30px !important;height:30px !important;min-width:30px !important;font-size:.9rem}
+    .blk{padding:8px 12px !important;margin-bottom:8px !important}
+    .blk h3,.bh h3{margin-bottom:2px !important}
+    .colh{min-height:30px}
+    .caja{padding:8px 12px !important;margin-bottom:8px !important}
+    .cesp b{font-size:1.65rem !important}
+    .calcbtn{height:36px;padding:0 12px 0 10px;font-size:.82rem}
+    .cdet{margin-top:6px !important;padding-top:6px !important}
+    .eye{width:34px !important;height:34px !important;min-width:34px !important}
+    .rb{width:40px !important;height:40px !important;min-width:40px !important;max-width:40px !important;min-height:40px !important;max-height:40px !important}
+    .tcount{width:34px !important}
+    .tile{gap:8px !important}
+    .irow{padding-top:8px !important;padding-bottom:8px !important}
+    .acard{padding:12px !important;margin-bottom:10px !important}
+  }
   /* v55 */
   .toast{z-index:500} .npop{z-index:400 !important}
   .calico{flex:0 0 auto;box-sizing:border-box;width:42px;min-width:42px;max-width:42px;height:36px;min-height:36px;max-height:36px;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:var(--chip);border:1px solid var(--line);color:var(--text);cursor:pointer;-webkit-appearance:none;appearance:none}
@@ -1892,7 +1924,7 @@ $('ajBack').addEventListener('click', ()=>{
 $('tabs').addEventListener('click', e=>{ const b = e.target.closest('button[data-tab]'); if(b) showTab(b.dataset.tab); });
 document.addEventListener('click', e=>{
   const del = e.target.closest('[data-del]'); if(del){ delRow(del.dataset.del); return; }
-  const go = e.target.closest('[data-go]'); if(go){ if(go.dataset.go==='cal'){ $('v-cal').scrollIntoView({behavior:'smooth', block:'start'}); return; } showTab(go.dataset.go); }
+  const go = e.target.closest('[data-go]'); if(go){ if(go.dataset.go==='cal'){ if(calMov()) calAbrir(); else $('v-cal').scrollIntoView({behavior:'smooth', block:'start'}); return; } showTab(go.dataset.go); }
 });
 
 function fillPeriodos(){
