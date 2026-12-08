@@ -944,6 +944,18 @@
   .calico:active,.calcbtn:active{transform:scale(.94);box-shadow:var(--e1)}
   .calico svg{width:24px;height:24px;filter:none}
   #calDia{fill:currentColor !important;opacity:1 !important;font-weight:800}
+
+  /* v59: caja — total + ventas + fondo a la izquierda, calculadora grande a la derecha */
+  .cesp2{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .cleft{min-width:0;flex:1 1 auto}
+  .cesp2 .calcbtn{flex:0 0 auto;width:68px;min-width:68px;max-width:68px;height:68px;min-height:68px;max-height:68px;border-radius:20px;margin:6px 4px 0 0}
+  .cesp2 .calcbtn svg{width:34px;height:34px}
+  .cleft .cmini{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:6px;font-size:.8rem}
+  .cleft .cfond{display:inline-flex;flex-direction:row;align-items:center;gap:6px;font-size:.8rem;color:var(--muted)}
+  .cleft .cinp{display:inline-flex;align-items:center;gap:1px;padding:1px 6px;border-radius:8px;background:transparent;border:1.5px solid var(--accent)}
+  .cleft .cinp input{width:4.2em;font-size:.82rem;font-weight:650;text-align:left;padding:1px 0;min-height:0;height:20px;border:0;background:transparent;color:var(--text)}
+  .cleft .cinp i{font-style:normal;font-weight:650;font-size:.8rem;color:var(--text)}
+  .cleft .cfx{font-size:.8rem;font-weight:650;color:var(--text);border:1.5px solid var(--accent);border-radius:8px;padding:1px 8px}
 </style>
 </head>
 <body>
@@ -975,9 +987,7 @@
     <div id="hoyAlerta"></div>
     <div class="caja" id="cajaBox">
       <div class="bh"><h3>Caja</h3><button type="button" class="eye" id="privBtn" aria-pressed="false" aria-label="Ocultar montos" title="Ocultar o mostrar montos"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-      <div class="cesp2"><div class="cesp"><small>Debe haber en caja</small><b id="cEsp">$0.00</b></div><button type="button" class="calcbtn" id="calcBtn" aria-label="Abrir calculadora de ventas" title="Calculadora de ventas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></button><label class="cfond"><span>Fondo</span><span class="cinp"><i>$</i><input type="number" id="cFondo" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Fondo de cambio de este día"></span><span class="cfx" id="cFondoX" hidden>$∗</span></label></div>
-      <div class="cmini"><span class="cvt">Ventas cobradas <b id="cVent">$0.00</b></span></div>
-      <button type="button" class="linkbtn" id="cFondoFijo" hidden>Usar este fondo todos los días</button>
+      <div class="cesp2"><div class="cleft"><div class="cesp"><small>Debe haber en caja</small><b id="cEsp">$0.00</b></div><div class="cmini"><span class="cvt">Ventas cobradas <b id="cVent">$0.00</b></span><label class="cfond"><span>Fondo</span><span class="cinp"><i>$</i><input type="number" id="cFondo" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Fondo de cambio de este día"></span><span class="cfx" id="cFondoX" hidden>$∗</span></label></div></div><button type="button" class="calcbtn" id="calcBtn" aria-label="Abrir calculadora de ventas" title="Calculadora de ventas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></button></div>
     </div>
     <div class="blk c-venta">
       <h3>Venta rápida</h3>
@@ -1317,6 +1327,7 @@
           <div class="acard"><h3>Fondo de caja</h3>
             <label class="f">Fondo de cambio con el que empiezas cada día ($)<input type="number" id="fondoCaja" min="0" step="any" inputmode="decimal" placeholder="0.00"></label>
             <label class="f mt8" style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" id="fondoFijo" style="width:auto"> Mantener el mismo fondo todos los días</label>
+            <button type="button" class="btn small mt8" id="fondoHoyFijo">Usar el fondo de hoy para todos los días</button>
             <p class="note mt8">Si lo activas, el fondo que escribas en la Caja de Hoy se queda igual para todos los días (no tienes que escribirlo de nuevo). Si no, puedes poner un fondo distinto cada día.</p>
             <p class="note mt8">La caja de Hoy calcula: fondo + ventas de contado + cobros de fiado − gastos. Puedes cambiar el fondo de un día específico en la misma caja. El botón del ojo oculta los montos en toda la app (como en las apps de banco).</p>
           </div>
@@ -3167,6 +3178,7 @@ $('palGrid').addEventListener('click', e=>{ const b = e.target.closest('button[d
 $('logoCambiar').addEventListener('click', ()=>$('logoFile').click());
 $('logoReset').addEventListener('click', ()=>{ aj.logo = ''; saveAj(); setLogo(); toast('Imagen quitada'); });
 $('fondoCaja').addEventListener('input', e=>{ aj.fondoCaja = e.target.value; saveAj(); });
+$('fondoHoyFijo').addEventListener('click', ()=>{ const c = cajaDia(dia); aj.fondoCaja = String(c.fondo); saveAj(); if(caja[dia]){ delete caja[dia].fondo; if(!Object.keys(caja[dia]).length) delete caja[dia]; saveCaja(); } $('fondoCaja').value = aj.fondoCaja; renderCaja(); toast('Ese fondo se usará todos los días'); });
 $('fondoFijo').addEventListener('change', e=>{ aj.fondoFijo = e.target.checked; saveAj(); renderCaja(); toast(aj.fondoFijo ? 'El fondo será el mismo todos los días' : 'Podrás poner un fondo distinto cada día'); });
 const welSeen = () => { try{ return localStorage.getItem('puesto_jugos_welcome_v1')==='x'; }catch(_){ return false; } };
 function showWelcome(){ $('welcome').hidden = welSeen(); if(typeof updLoginAviso==='function') updLoginAviso(); }
@@ -3456,7 +3468,6 @@ function renderCaja(){
   inp.hidden = priv; inp.closest('.cinp').hidden = priv; $('cFondoX').hidden = !priv;
   inp.placeholder = def ? String(def) : '0';
   if(document.activeElement!==inp) inp.value = aj.fondoFijo ? (def ? String(def) : '') : ((caja[dia] && caja[dia].fondo!==undefined) ? String(caja[dia].fondo) : '');
-  $('cFondoFijo').hidden = priv || aj.fondoFijo || Math.abs(c.fondo-def)<0.005;
 }
 $('cFondo').addEventListener('input', e=>{
   const v = e.target.value;
@@ -3465,12 +3476,7 @@ $('cFondo').addEventListener('input', e=>{
   if(v==='' || !Number.isFinite(+v) || +v<0) delete x.fondo; else x.fondo = round2(+v);
   if(!Object.keys(x).length) delete caja[dia];
   saveCaja(); const c = cajaDia(dia), def = parseFloat(aj.fondoCaja)||0;
-  $('cEsp').textContent = money(c.esp); $('cFondoFijo').hidden = priv || Math.abs(c.fondo-def)<0.005;
-});
-$('cFondoFijo').addEventListener('click', ()=>{
-  const c = cajaDia(dia); aj.fondoCaja = String(c.fondo); saveAj();
-  if(caja[dia]){ delete caja[dia].fondo; if(!Object.keys(caja[dia]).length) delete caja[dia]; saveCaja(); }
-  renderCaja(); toast('Ese fondo se usará todos los días');
+  $('cEsp').textContent = money(c.esp);
 });
 const ICO_EYE = '<svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', ICO_EYEOFF = '<svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.7A10 10 0 0 1 12 5.5c6.4 0 10 6.5 10 6.5a17 17 0 0 1-3.2 3.9M6.4 6.9C3.6 8.7 2 12 2 12s3.6 6.5 10 6.5c1.5 0 2.8-.3 4-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
 function aplicarPriv(){
