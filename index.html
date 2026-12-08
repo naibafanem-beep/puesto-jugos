@@ -834,12 +834,12 @@
   #hoySub[hidden]{display:none}
   /* botón calendario 3D */
   .calico{width:50px !important;min-width:50px !important;max-width:50px !important;height:44px !important;min-height:44px !important;max-height:44px !important;border-radius:14px !important;border:0 !important;color:var(--on-accent) !important;
-    background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 78%,#fff) 0%,var(--accent) 52%,color-mix(in srgb,var(--accent) 82%,#000) 100%) !important;
-    box-shadow:0 5px 0 color-mix(in srgb,var(--accent) 58%,#000),0 9px 14px rgba(0,0,0,.28),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(0,0,0,.18) !important;
+    background:linear-gradient(180deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.04) 48%,rgba(0,0,0,.2) 100%),var(--accent) !important;
+    box-shadow:0 5px 0 rgba(0,0,0,.42),0 9px 14px rgba(0,0,0,.28),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(0,0,0,.18) !important;
     transform:translateY(-2px);transition:transform .08s,box-shadow .08s;position:relative}
   .calico svg{width:24px !important;height:24px !important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
   .calico:hover{filter:brightness(1.06)}
-  .calico:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 58%,#000),0 2px 4px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.4),inset 0 -2px 3px rgba(0,0,0,.18) !important}
+  .calico:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.42),0 2px 4px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.4),inset 0 -2px 3px rgba(0,0,0,.18) !important}
   .vhead .row{align-items:center}
   /* caja */
   .caja .bh{margin-bottom:4px}
@@ -852,9 +852,9 @@
   .cvrow .cfx{font-size:.84rem !important}
   .cvrow .cfx[hidden],.cvrow .cinp[hidden]{display:none !important}
   .calcbtn{width:52px !important;height:52px !important;padding:0 !important;border-radius:16px !important;justify-content:center;color:var(--on-accent) !important;border:0 !important;
-    background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 78%,#fff),var(--accent) 52%,color-mix(in srgb,var(--accent) 82%,#000)) !important;
-    box-shadow:0 5px 0 color-mix(in srgb,var(--accent) 58%,#000),0 9px 14px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.5) !important;transform:translateY(-2px);transition:transform .08s,box-shadow .08s}
-  .calcbtn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 58%,#000),inset 0 2px 0 rgba(255,255,255,.35) !important}
+    background:linear-gradient(180deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.04) 48%,rgba(0,0,0,.2) 100%),var(--accent) !important;
+    box-shadow:0 5px 0 rgba(0,0,0,.42),0 9px 14px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.5) !important;transform:translateY(-2px);transition:transform .08s,box-shadow .08s}
+  .calcbtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.42),inset 0 2px 0 rgba(255,255,255,.35) !important}
   .calcbtn svg{width:26px !important;height:26px !important}
   /* filas de venta / gasto / merma: botones con medidas fijas */
   .tile,.tile.gq,.mtile{display:grid !important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px !important;box-sizing:border-box;max-width:100%}
@@ -868,12 +868,12 @@
   .calbk.on{opacity:1;visibility:visible;transition:opacity .25s}
   @media (min-width:1000px){ .calbk{display:none} }
   @media (max-width:999px){
-    #v-cal.calpane{inset:auto !important;left:10px !important;right:10px !important;top:calc(10px + env(safe-area-inset-top)) !important;bottom:calc(10px + env(safe-area-inset-bottom)) !important;border-radius:26px !important;box-shadow:0 20px 60px rgba(0,0,0,.5) !important;padding:12px 14px 14px !important;display:flex;flex-direction:column;overflow-y:auto;transform:translateY(112%);z-index:160}
+    #v-cal.calpane{inset:auto !important;left:10px !important;right:10px !important;top:calc(10px + env(safe-area-inset-top)) !important;bottom:calc(10px + env(safe-area-inset-bottom)) !important;border-radius:26px !important;box-shadow:0 20px 60px rgba(0,0,0,.5) !important;padding:12px 14px 14px !important;display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateY(112%);z-index:160}
     #v-cal.calpane.open{transform:none}
     #v-cal .calbar{margin:0 0 4px}
     #v-cal .calx{width:38px;height:38px;min-width:38px;max-width:38px;min-height:38px;max-height:38px;font-size:1rem}
     #v-cal .bh{margin-bottom:8px}
-    #v-cal .calgrid{flex:1 1 auto;min-height:0;align-content:stretch;grid-template-rows:auto;grid-auto-rows:minmax(44px,1fr);max-height:520px}
+    #v-cal .calgrid{flex:none;min-height:0;height:auto;max-height:none}
     #v-cal .cstats{margin-top:8px}
     #v-cal .cleg{font-size:.72rem;margin:6px 0}
     #calcM,#locSheet{padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));align-items:stretch}
