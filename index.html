@@ -844,9 +844,6 @@
   @media (min-width:1000px){ #calCerrar{display:none} }
   @media (prefers-reduced-motion:reduce){ .fsheet,.mbk{transition:none !important} }
   /* calendario 3D */
-  .calico{position:relative;width:46px;min-width:46px;max-width:46px;height:42px;min-height:42px;max-height:42px;border-radius:13px;border:0;color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 70%,#fff) 0%,var(--accent) 55%,color-mix(in srgb,var(--accent) 80%,#000) 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(0,0,0,.18),0 4px 0 color-mix(in srgb,var(--accent) 55%,#000),0 7px 10px rgba(0,0,0,.28);transform:translateY(-2px);transition:transform .08s,box-shadow .08s}
-  .calico:hover{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 62%,#fff) 0%,color-mix(in srgb,var(--accent) 92%,#fff) 55%,var(--accent) 100%)}
-  .calico:active{transform:translateY(2px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),inset 0 -1px 2px rgba(0,0,0,.2),0 1px 0 color-mix(in srgb,var(--accent) 55%,#000),0 2px 4px rgba(0,0,0,.25)}
   .calico svg{width:26px;height:26px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
   /* caja */
   .cdet{display:none}
@@ -956,6 +953,17 @@
   .cleft .cinp input{width:4.2em;font-size:.82rem;font-weight:650;text-align:left;padding:1px 0;min-height:0;height:20px;border:0;background:transparent;color:var(--text)}
   .cleft .cinp i{font-style:normal;font-weight:650;font-size:.8rem;color:var(--text)}
   .cleft .cfx{font-size:.8rem;font-weight:650;color:var(--text);border:1.5px solid var(--accent);border-radius:8px;padding:1px 8px}
+
+  /* v60: pista de scroll en hojas */
+  .scue{position:sticky;bottom:0;height:0;flex:none;grid-column:1/-1;pointer-events:none;z-index:3;opacity:0;transition:opacity .2s}
+  .scue.on{opacity:1}
+  .scue::before{content:"";position:absolute;left:0;right:0;bottom:0;height:54px;background:linear-gradient(to bottom,rgba(0,0,0,0),var(--surface) 85%)}
+  .scue::after{content:"";position:absolute;left:50%;bottom:10px;width:12px;height:12px;margin-left:-6px;border-right:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(45deg);animation:scb 1.2s ease-in-out infinite}
+  @keyframes scb{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(5px) rotate(45deg)}}
+  #v-cal,.cclist,.locgrid,.laout{scrollbar-width:thin}
+  #v-cal::-webkit-scrollbar,.cclist::-webkit-scrollbar,.locgrid::-webkit-scrollbar,.laout::-webkit-scrollbar{width:5px}
+  #v-cal::-webkit-scrollbar-thumb,.cclist::-webkit-scrollbar-thumb,.locgrid::-webkit-scrollbar-thumb,.laout::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+  @media (prefers-reduced-motion:reduce){.scue::after{animation:none}}
 </style>
 </head>
 <body>
@@ -3028,7 +3036,8 @@ function renderCal(){
     let st = '', val = '', ttl = d+' de '+MESES[m-1];
     if(o){
       const net = o.ing-o.gas, a = 12+Math.round(30*Math.max(o.ing,o.gas)/mx);
-      st = ` style="background:color-mix(in srgb,var(${net>=0?'--ing':'--gas'}) ${a}%,var(--surface))"`;
+      const al = (0.30 + 0.45*Math.max(o.ing,o.gas)/mx).toFixed(2), rgb = net>=0 ? '46,170,104' : '224,72,72';
+      st = ` style="background:rgba(${rgb},${al});box-shadow:inset 0 0 0 1px rgba(${rgb},.55)"`;
       val = `<span class="cv">${o.ing>0 ? short(o.ing) : '−'+short(o.gas)}</span>`;
       ttl += ': vendiste '+money(o.ing)+(o.gas ? ', gastaste '+money(o.gas) : '')+' · utilidad '+money(net);
     } else ttl += ': sin movimientos';
@@ -4158,6 +4167,16 @@ $('ccReg').addEventListener('click', ()=>{
   saveRows(); ccCerrar(); refresh();
   toast('Venta registrada · '+money(t), ()=>{ prev.forEach(o=>{ if(o.nuevo) rows = rows.filter(x=>x!==o.r); else { o.r.cant = o.antes; recalc(o.r, prod(o.r.prod)); } }); saveRows(); refresh(); });
 });
+
+/* pista de scroll: flecha y degradado cuando hay más contenido abajo */
+function scrollCue(el){
+  const cue = document.createElement('div'); cue.className = 'scue'; cue.setAttribute('aria-hidden','true');
+  const upd = () => { if(cue.parentNode!==el) el.appendChild(cue); cue.classList.toggle('on', el.scrollHeight - el.clientHeight - el.scrollTop > 6 && el.clientHeight>0); };
+  el.addEventListener('scroll', upd, {passive:true}); addEventListener('resize', upd);
+  new MutationObserver(()=>{ requestAnimationFrame(upd); }).observe(el, {childList:true});
+  el.appendChild(cue); setInterval(upd, 600);
+}
+['v-cal','ccList','locList','laOut'].forEach(id=>scrollCue($(id)));
 renderSnaps();
 syncAjUI();
 syncCatsFromRows();
