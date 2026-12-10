@@ -989,6 +989,41 @@
   .calx:active{transform:scale(.92)}
   #calPrev,#calNext{font-size:1.5rem;line-height:1;font-weight:600}
   .ldel{font-size:.95rem;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+
+  /* v63: ¿cómo voy?, asistente, diagnóstico */
+  .cvl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .cvl li{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.35}
+  .cvl .cvi{flex:0 0 22px;text-align:center}
+  .cvl .pos{color:var(--ing)} .cvl .neg{color:var(--gas)}
+  .wizdots{display:flex;gap:6px;margin:0 0 10px;flex:0 0 auto} .wizdots i{flex:1;height:5px;border-radius:3px;background:var(--line)} .wizdots i.on{background:var(--accent)}
+  .wizbody{flex:1 1 auto;min-height:0;overflow-y:auto;padding:2px}
+  .wizbody h4{margin:0 0 4px;font-size:1.05rem} .wizbody .note{margin:0 0 10px}
+  .wizrow{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+  .wizrow input{min-width:0;flex:1 1 auto}
+  .wizrow .wn{flex:1 1 40%;font-weight:600;min-width:0;overflow-wrap:anywhere}
+  .wizrow .wp{flex:0 0 92px;width:92px}
+  .wizrow .wdel{flex:0 0 36px;width:36px;height:36px;padding:0;border-radius:50%;border:1.5px solid var(--line);background:var(--chip);color:var(--text);font:inherit;cursor:pointer}
+  .wizrow input.bad{border-color:var(--gas);box-shadow:0 0 0 2px rgba(220,38,38,.25)}
+  .wizcols{display:flex;gap:8px;font-size:.74rem;color:var(--muted);margin:0 0 4px} .wizcols span:first-child{flex:1 1 40%} .wizcols span{flex:0 0 92px}
+  .wizfoot{flex:0 0 auto;display:flex;gap:10px;justify-content:space-between;padding-top:10px;border-top:2px solid var(--line);margin-top:8px}
+  .wizfoot .btn{height:46px;padding:0 20px;box-sizing:border-box}
+  .diagout{flex:1 1 auto;min-height:0;overflow-y:auto;font-size:.84rem;margin-bottom:10px}
+  .diagout .dr{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)} .diagout .dr b{flex:0 0 38%;min-width:0} .diagout .dr span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+  .diagout .ok{color:var(--ing)} .diagout .mal{color:var(--gas);font-weight:700}
+
+  /* v64: análisis económico */
+  #anaOut .blk{margin-bottom:12px}
+  .an-t{width:100%;border-collapse:collapse;font-size:.82rem} .an-t th{font-weight:600;color:var(--muted);text-align:right;padding:4px 6px;font-size:.72rem} .an-t th:first-child,.an-t td:first-child{text-align:left}
+  .an-t td{padding:6px;text-align:right;border-top:1px solid var(--line);white-space:nowrap} .an-t td.pos,.pos{color:var(--ing)} .an-t td.neg,.neg{color:var(--gas)}
+  .an-t tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+  .an-bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0} .an-bar i{display:block;height:100%;background:var(--accent);border-radius:6px} .an-bar i.ok{background:var(--ing)}
+  .an-k{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0} .an-k div{background:var(--chip);border-radius:12px;padding:8px 10px} .an-k small{display:block;color:var(--muted);font-size:.72rem} .an-k b{font-size:1.02rem}
+  .an-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .an-chip{box-sizing:border-box;height:34px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--chip);color:var(--text);font:inherit;font-size:.78rem;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .an-chip.f{border-color:var(--accent);font-weight:700}
+  .an-in{display:flex;gap:8px;align-items:center;margin:6px 0} .an-in input{max-width:150px}
+  .an-sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .an-t small{font-size:.68rem;color:var(--muted)} .an-t small.pos{color:var(--ing)} .an-t small.neg{color:var(--gas)} .an-t td{padding:6px 4px;line-height:1.2} @media (max-width:420px){.an-t{font-size:.76rem}}
 </style>
 </head>
 <body>
@@ -1022,6 +1057,7 @@
       <div class="bh"><h3>Caja</h3><button type="button" class="eye" id="privBtn" aria-pressed="false" aria-label="Ocultar montos" title="Ocultar o mostrar montos"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
       <div class="cesp2"><div class="cleft"><div class="cesp"><small>Debe haber en caja</small><b id="cEsp">$0.00</b></div><div class="cmini"><span class="cvt">Ventas cobradas <b id="cVent">$0.00</b></span><label class="cfond"><span>Fondo</span><span class="cinp"><i>$</i><input type="number" id="cFondo" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Fondo de cambio de este día"></span><span class="cfx" id="cFondoX" hidden>$∗</span></label></div></div><button type="button" class="calcbtn" id="calcBtn" aria-label="Abrir calculadora de ventas" title="Calculadora de ventas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></button></div>
     </div>
+    <div class="blk c-venta" id="comoVoy" hidden><div class="bh"><h3>¿Cómo voy?</h3></div><ul class="cvl" id="cvList"></ul></div>
     <div class="blk c-venta">
       <h3>Venta rápida</h3>
       <div class="tiles" id="tiles"></div>
@@ -1121,7 +1157,7 @@
       </div>
     </div>
 
-    <div class="seg full resseg" id="resSeg" role="tablist" aria-label="Ver ventas o costos"><button type="button" data-rs="ventas" role="tab">Ventas</button><button type="button" data-rs="costos" role="tab">Costos</button></div>
+    <div class="seg full resseg" id="resSeg" role="tablist" aria-label="Ver ventas o costos"><button type="button" data-rs="ventas" role="tab">Ventas</button><button type="button" data-rs="costos" role="tab">Costos</button><button type="button" data-rs="analisis" role="tab">Análisis</button></div>
     <div data-rs="ventas">
     <div class="blk">
       <h3>Ventas por producto</h3>
@@ -1131,6 +1167,7 @@
     <div class="blk"><h3>¿Qué día vendes más?</h3><div id="chSemana"></div></div>
     <div class="blk"><h3>Ventas por categoría</h3><div id="chDonaIng"></div></div>
     </div>
+    <div data-rs="analisis" hidden id="anaOut"></div>
     <div data-rs="costos" hidden>
     <div class="blk narOnly">
       <h3>Costales de naranja</h3>
@@ -1383,7 +1420,7 @@
               <li><b>Venta rápida</b> va arriba con el total vendido del día. Cada producto tiene − / cantidad / +; también puedes escribir la cantidad.</li>
               <li><b>Gasto rápido y Merma rápida:</b> lo mismo. Los gastos que son insumos suman al inventario; la merma lo descuenta.</li>
               <li><b>Caja:</b> «Debe haber en caja» = fondo + ventas cobradas del día (contado y cobros de fiado). Los gastos no se descuentan aquí. Toca el fondo para cambiarlo ese día, o «Usar este fondo todos los días».</li>
-              <li><b>Calculadora y fiado:</b> toca el símbolo de la calculadora en Caja, suma los productos y toca «Registrar». Para fiar, activa «Fiado» (el botón se vuelve azul), escribe el nombre (obligatorio) y toca «Fiar». El fiado cuenta como venta del día en que lo anotas, pero entra a la caja hasta que lo cobras. El bloque «Fiado» de la pantalla principal solo aparece cuando alguien te debe.</li><li><b>Locales:</b> el botón de la tienda abre tus locales como tarjetas con su imagen; toca una para entrar, la ✕ de la esquina la elimina, «＋ Agregar local» crea uno nuevo. Lo de naranja y costales solo aparece si lo activas en Ajustes → Negocio.</li><li><b>Censura:</b> el ojo oculta los montos como $∗. <b>Zoom:</b> está desactivado en toda la app. En Insumos, «Qué comprar» redondea a paquetes completos si indicas «Paquete de» en Ajustes → Insumos.</li>
+              <li><b>Calculadora y fiado:</b> toca el símbolo de la calculadora en Caja, suma los productos y toca «Registrar». Para fiar, activa «Fiado» (el botón se vuelve azul), escribe el nombre (obligatorio) y toca «Fiar». El fiado cuenta como venta del día en que lo anotas, pero entra a la caja hasta que lo cobras. El bloque «Fiado» de la pantalla principal solo aparece cuando alguien te debe.</li><li><b>¿Cómo voy?:</b> en Hoy, la tarjeta compara tu semana con la pasada, tu día con un día típico, y te dice tu mejor día y el producto que más deja. Escribe el <b>costo por pieza</b> de cada producto (Ajustes → Negocio) para que calcule la utilidad real y avise si alguno deja muy poco.</li><li><b>Análisis (Resumen → Análisis):</b> estado de resultados con costos fijos y variables (tú marcas cuáles son), punto de equilibrio, flujo de efectivo de los últimos 6 meses, cuentas por cobrar por antigüedad, proyección del mes, qué pasa si subes precios, recuperación de tu inversión y capital en inventario. Con «Descargar análisis» sacas un CSV por mes para tu contador. Usa el periodo que elijas arriba.</li><li><b>Asistente:</b> Ajustes → Negocio → «Asistente de configuración» te guía en 3 pasos: qué vendes, a qué precio y con cuánto abres la caja. También aparece al elegir «En blanco» la primera vez.</li><li><b>Respaldo y diagnóstico:</b> la app avisa si pasan 14 días sin respaldar (si no usas la nube). En Ajustes → Tus datos, «Diagnóstico» revisa tus datos y muestra qué soporta tu navegador; sirve para reportar fallos.</li><li><b>Locales:</b> el botón de la tienda abre tus locales como tarjetas con su imagen; toca una para entrar, la ✕ de la esquina la elimina, «＋ Agregar local» crea uno nuevo. Lo de naranja y costales solo aparece si lo activas en Ajustes → Negocio.</li><li><b>Censura:</b> el ojo oculta los montos como $∗. <b>Zoom:</b> está desactivado en toda la app. En Insumos, «Qué comprar» redondea a paquetes completos si indicas «Paquete de» en Ajustes → Insumos.</li>
               <li><b>Otro día:</b> usa ‹ ›, «Hoy» o el icono de calendario para registrar o corregir otra fecha.</li>
               <li><b>Ojo:</b> oculta todos los montos con ∗∗∗ (menos los precios). Útil si hay gente mirando tu pantalla.</li>
             </ul>
@@ -1507,6 +1544,7 @@
           <button type="button" class="btn primary" id="bShare">Compartir respaldo</button>
           <button type="button" class="btn" id="bRest">Restaurar</button>
           <button type="button" class="btn" id="bEj">Cargar ejemplo</button>
+          <button type="button" class="btn" id="bDiag">Diagnóstico</button>
           <button type="button" class="btn" id="bBorrar" style="color:var(--gas);font-weight:700;border-color:var(--gas)">Borrar todo</button>
         </div>
       </div>
@@ -1515,7 +1553,7 @@
       <summary>Plantilla del negocio</summary>
       <div class="dbody">
         <p class="note mb14">Cambia las categorías, productos e insumos por los de una plantilla. Solo se puede con la app vacía (sin movimientos ni inventario); si ya tienes datos, usa «Borrar todo» primero.</p>
-        <button type="button" class="btn" id="bTpl">Elegir plantilla…</button>
+        <button type="button" class="btn primary" id="bWiz">Asistente de configuración</button> <button type="button" class="btn" id="bTpl">Elegir plantilla…</button>
         <label class="f mt8" style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" id="narSw" style="width:auto"> <span>Seguimiento de naranja por costales (para quien compra fruta por costal)</span></label>
       </div>
     </details>
@@ -1558,6 +1596,17 @@
   <div class="cclist" id="ccList"></div>
   <div class="ccfp" id="ccFPanel"><label class="f">¿A quién se le fía? <b>(obligatorio)</b><input type="text" id="ccCli" list="fCliList" maxlength="40" placeholder="Nombre del cliente" autocomplete="off"></label></div>
   <div class="ccfoot"><div class="cctotb"><small id="ccPzas">0 piezas</small><b id="ccTot">$0.00</b></div><button type="button" class="ccfbtn" id="ccFtog" aria-pressed="false">Fiado</button><button type="button" class="btn primary ccreg" id="ccReg" disabled>Registrar</button></div>
+</div>
+<div class="fsheet" id="wizM" role="dialog" aria-modal="true" aria-labelledby="wizT">
+  <div class="shhead"><div><h3 id="wizT">Configura tu negocio</h3><p class="sub" id="wizSub">Paso 1 de 3</p></div><button type="button" class="calx" id="wizX" aria-label="Cerrar asistente">✕</button></div>
+  <div class="wizdots" id="wizDots" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wizbody" id="wizBody"></div>
+  <div class="wizfoot"><button type="button" class="btn" id="wizBack">Atrás</button><button type="button" class="btn primary" id="wizNext">Siguiente</button></div>
+</div>
+<div class="fsheet" id="diagM" role="dialog" aria-modal="true" aria-labelledby="diagT">
+  <div class="shhead"><div><h3 id="diagT">Diagnóstico</h3><p class="sub">Si algo se ve raro en tu celular, manda esta pantalla.</p></div><button type="button" class="calx" id="diagX" aria-label="Cerrar diagnóstico">✕</button></div>
+  <div class="diagout" id="diagOut"></div>
+  <button type="button" class="btn" id="diagCopy">Copiar resultado</button>
 </div>
 <div class="gpill" id="guardado" hidden role="status">Guardado ✓</div>
 <div class="toast" id="toast" hidden></div>
@@ -1778,7 +1827,7 @@ function cleanInv(x){
         if(p && p.uso && typeof p.uso==='object') Object.keys(p.uso).forEach(k=>{ const v = num(p.uso[k],0); if(v>0 && ids.has(k)) uso[k] = v; });
         const LT = Math.max(0,num(p&&p.litros,0)), LN = (p && p.lnar!==undefined && Number.isFinite(+p.lnar) && +p.lnar>=0) ? Math.min(+p.lnar, LT) : ((p && p.naranja===false) ? 0 : LT);
         const est = {}; if(p && p.est && typeof p.est==='object') Object.keys(p.est).forEach(k=>{ if(p.est[k] && ids.has(k)) est[k] = true; });
-        return {id:str(p&&p.id,40)||uid(), nombre:str(p&&p.nombre,40)||'Producto', precio:Math.max(0,num(p&&p.precio,0)), litros:LT, lnar:LN, naranja:LN>0, uso, est};
+        return {id:str(p&&p.id,40)||uid(), nombre:str(p&&p.nombre,40)||'Producto', precio:Math.max(0,num(p&&p.precio,0)), costo:Math.max(0,num(p&&p.costo,0)), litros:LT, lnar:LN, naranja:LN>0, uso, est};
       })
     : d.productos;
   const gastos = Array.isArray(x.gastos)
@@ -2088,17 +2137,50 @@ const filtered = () => rows.filter(r => periodo==='all' || r.fecha.startsWith(pe
 $('periodo').addEventListener('change', e=>{ periodo = e.target.value; refresh(); });
 
 /* ================= HOY ================= */
+/* ================= ¿CÓMO VOY? (resumen en Hoy) ================= */
+function ventasPorDia(){ const m = {}; rows.forEach(r=>{ if(r.tipo==='Ingreso'){ const o = m[r.fecha] || (m[r.fecha] = {v:0,g:0}); o.v += r.monto; } else if(r.tipo==='Gasto'){ const o = m[r.fecha] || (m[r.fecha] = {v:0,g:0}); o.g += r.monto; } }); return m; }
+const addD = (iso,n) => { const d = parseD(iso); d.setDate(d.getDate()+n); return isoD(d); };
+function renderComoVoy(){
+  const box = $('comoVoy'), ul = $('cvList'), m = ventasPorDia(), h = hoy();
+  const dv = Object.keys(m).filter(f=>m[f].v>0);
+  if(dv.length<2 || !rows.length){ box.hidden = true; return; }
+  const L = [], sumR = (a,b) => { let v = 0, g = 0; for(let f=a; f<=b; f=addD(f,1)){ const o = m[f]; if(o){ v += o.v; g += o.g; } } return {v,g}; };
+  const dsem = (parseD(h).getDay()+6)%7, lun = addD(h,-dsem), act = sumR(lun,h), ant = sumR(addD(lun,-7), addD(h,-7));
+  let t = `Esta semana llevas <b>${money(act.v)}</b> en ventas y <b>${money(act.v-act.g)}</b> de utilidad.`;
+  if(ant.v>0){ const d = (act.v-ant.v)*100/ant.v; t += ` A esta altura de la semana pasada: ${money(ant.v)} <span class="${d>=0?'pos':'neg'}">(${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(0)}%)</span>.`; }
+  L.push(['📈',t]);
+  const wd = parseD(h).getDay(), nom = parseD(h).toLocaleDateString('es-MX',{weekday:'long'}), ys = [];
+  for(let k=1;k<=8;k++){ const o = m[addD(h,-7*k)]; if(o && o.v>0) ys.push(o.v); }
+  const hoyV = (m[h]&&m[h].v)||0;
+  if(ys.length>=3){ const tip = ys.reduce((a,b)=>a+b,0)/ys.length, pc = hoyV*100/tip, tarde = new Date().getHours()>=17;
+    let msg = `Hoy llevas <b>${money(hoyV)}</b>; un ${nom} típico es ${money(tip)} (${pc.toFixed(0)}%).`;
+    if(pc<70 && tarde) msg += ' <b class="neg">Vas por debajo de lo normal.</b>'; else if(pc<70) msg += ' Todavía es temprano.'; else if(pc>=110) msg += ' <b class="pos">Vas mejor que lo normal.</b>';
+    L.push([pc<70&&tarde?'⚠️':'📅',msg]); }
+  const d30 = addD(h,-29), ult = dv.filter(f=>f>=d30);
+  if(ult.length>=2){ let b = ult[0]; ult.forEach(f=>{ if(m[f].v>m[b].v) b = f; }); L.push(['🏆',`Mejor día de los últimos 30: <b>${esc(cap(parseD(b).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'short'}).replace(/\./g,'')))}</b> con ${money(m[b].v)}.`]); }
+  const g = {}; rows.forEach(r=>{ if(r.prod && r.tipo==='Ingreso' && r.fecha>=d30){ const o = g[r.prod] || (g[r.prod] = {n:pname(r), v:0, c:0, u:0}); o.v += r.monto; o.c += r.cant||0; } });
+  const P = Object.keys(g).map(id=>{ const p = prod(id), o = g[id], cp = p ? costoPza(p) : null; return {id, p, o, cp, ut: cp===null ? null : o.v-o.c*cp}; });
+  const conC = P.filter(x=>x.ut!==null).sort((a,b)=>b.ut-a.ut);
+  if(conC.length){ const x = conC[0]; L.push(['⭐',`El que más deja: <b>${esc(x.o.n)}</b> (${money(x.ut)} de utilidad en 30 días, ${fmtN(x.o.c)} piezas).`]);
+    const baj = conC.filter(x=>x.p && x.p.precio>0).map(x=>({x, mg:(x.p.precio-x.cp)*100/x.p.precio})).filter(y=>y.mg<30).sort((a,b)=>a.mg-b.mg)[0];
+    if(baj){ const obj = Math.ceil(baj.x.cp/0.6*2)/2; L.push(['💡',`<b>${esc(baj.x.o.n)}</b> deja solo ${Math.max(0,baj.mg).toFixed(0)}% (cuesta ${money(baj.x.cp)}, lo vendes a ${money(baj.x.p.precio)}). Para ganar 40% tendrías que cobrarlo a ${money(obj)}.`]); } }
+  else if(P.length){ P.sort((a,b)=>b.o.v-a.o.v); L.push(['⭐',`El que más vendes: <b>${esc(P[0].o.n)}</b> (${money(P[0].o.v)} en 30 días).`]);
+    L.push(['💡',`Escribe el <b>costo por pieza</b> de tus productos (Ajustes → Negocio) para ver cuánto deja cada uno. <button type="button" class="linkbtn" data-go="ajustes">Ir a Ajustes</button>`]); }
+  ul.innerHTML = L.map(([i,t])=>`<li><span class="cvi" aria-hidden="true">${i}</span><span>${t}</span></li>`).join(''); box.hidden = false;
+}
 function renderHoy(){
   $('hoyTit').textContent = cap(parseD(dia).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}));
   { const o = dia!==hoy(); $('hoySub').hidden = !o; $('hoySub').textContent = o ? 'Estás registrando otro día' : ''; $('calDia').textContent = parseD(dia).getDate(); }
   $('dia').value = dia; $('diaHoy').hidden = dia===hoy();
 
   const list = rows.filter(r=>r.fecha===dia);
-  renderCaja(); renderFiado(); showWelcome();
+  renderCaja(); renderFiado(); showWelcome(); try{ renderComoVoy(); }catch(e){ $('comoVoy').hidden = true; }
   const al = inv.insumos.map(i=>({i, e:estado(i)})).filter(x=>x.e.k==='poco' || x.e.k==='agot');
   let b = '';
   if(al.length) b = `<div class="banner"><span><b>Pocos insumos:</b> ${al.map(x=>esc(x.i.nombre)+' ('+(x.e.k==='agot' ? 'agotado' : fmtN(x.e.s))+')').join(' · ')}</span><button type="button" class="btn small" data-go="insumos">Ver insumos</button></div>`;
   else if(inv.insumos.length && inv.insumos.every(i=>!tracked(i.id))) b = `<div class="banner"><span>Cuenta cuánto tienes de cada insumo para que el inventario se descuente solo con cada venta.</span><button type="button" class="btn small" data-go="insumos">Contar ahora</button></div>`;
+  if(!b && rows.length>=15 && !sbSes){ const u = aj.ultResp, dd = u ? Math.round((parseD(hoy())-parseD(u))/864e5) : 999;
+    if(dd>=14) b = `<div class="banner"><span><b>Respalda tus datos.</b> ${u ? 'Hace '+dd+' días que no haces un respaldo.' : 'Todavía no has hecho un respaldo.'} Si borras los datos del navegador se pierden.</span><button type="button" class="btn small" id="bannerResp">Respaldar</button></div>`; }
   $('hoyAlerta').innerHTML = b;
 
   $('tiles').innerHTML = inv.productos.length ? inv.productos.map(p=>{
@@ -2418,13 +2500,125 @@ function renderResumen(){
   $('chPie').innerHTML = pieIngGas(ing, gas);
   $('chLinea').innerHTML = lineDias(list);
   $('chSemana').innerHTML = weekdayChart(list);
-  renderNaranja(); renderCosto();
+  renderNaranja(); renderCosto(); try{ renderAnalisis(); }catch(e){ $('anaOut').innerHTML = '<p class="empty">No se pudo calcular el análisis.</p>'; console.error(e); }
   [['Ingreso','chDonaIng'],['Gasto','chDonaGas']].forEach(([t,id])=>{ const m = {}; list.filter(r=>r.tipo===t).forEach(r=>{ m[r.cat] = (m[r.cat]||0)+r.monto; }); $(id).innerHTML = pie(Object.entries(m).sort((a,b)=>b[1]-a[1])); });
   showResTab();
 }
+
+/* ================= ANÁLISIS ECONÓMICO ================= */
+const FIJO_RX = /renta|alquiler|sueldo|salari|n[oó]mina|luz|electric|agua|gas\b|internet|tel[eé]fono|permiso|licencia|seguro|publicidad|contador|impuesto|pr[eé]stamo|cr[eé]dito|intereses|mantenimiento|software|suscrip/i;
+const esFijo = cat => (aj.gTipo && aj.gTipo[cat]) ? aj.gTipo[cat]==='f' : FIJO_RX.test(cat||'');
+const m0 = n => priv ? CENSURA : (n<0?'−':'')+'$'+Math.round(Math.abs(n)).toLocaleString('es-MX');
+const diasMes = (y,m) => new Date(y,m,0).getDate();
+const mesDe = f => f.slice(0,7);
+function anaMeses(){
+  const M = {};
+  const get = k => M[k] || (M[k] = {v:0, gf:0, gv:0, cob:0, pz:0, dias:new Set()});
+  rows.forEach(r=>{
+    const o = get(mesDe(r.fecha));
+    if(r.tipo==='Ingreso'){ o.v += r.monto; o.dias.add(r.fecha); o.pz += r.cant||0;
+      if(r.fiado){ if(r.cobro){ get(mesDe(r.cobro)).cob += r.monto; } } else o.cob += r.monto; }
+    else if(r.tipo==='Gasto'){ if(esFijo(r.cat)) o.gf += r.monto; else o.gv += r.monto; }
+  });
+  return M;
+}
+function renderAnalisis(){
+  const box = $('anaOut'), hoyS = hoy();
+  if(!rows.length){ box.innerHTML = '<p class="empty">Aquí verás tu análisis económico en cuanto registres ventas y gastos.</p>'; return; }
+  const M = anaMeses(), meses = Object.keys(M).sort(), list = filtered();
+  const V = sumT(list,'Ingreso'), G = list.filter(r=>r.tipo==='Gasto');
+  const GF = G.filter(r=>esFijo(r.cat)).reduce((a,r)=>a+r.monto,0), GV = G.reduce((a,r)=>a+r.monto,0)-GF;
+  const CMm = V-GV, CMp = V>0 ? CMm/V : 0, UO = CMm-GF;
+  const cats = [...new Set(rows.filter(r=>r.tipo==='Gasto').map(r=>r.cat))].sort();
+  // días del periodo -> meses equivalentes
+  let dSpan;
+  if(periodo==='all'){ const a = parseD(meses[0]+'-01'); dSpan = Math.max(1, Math.round((parseD(hoyS)-a)/864e5)+1); }
+  else { const [y,m] = periodo.split('-').map(Number); dSpan = periodo===hoyS.slice(0,7) ? +hoyS.slice(8) : diasMes(y,m); }
+  const mEq = Math.max(dSpan/30.4, 0.2);
+  let h = '';
+  // 1. Estado de resultados
+  const cxc = fiadoPend(), cxcT = cxc.reduce((a,r)=>a+r.monto,0);
+  h += `<div class="blk c-venta"><div class="bh"><h3>Estado de resultados</h3><span class="sub">${periodo==='all' ? 'Todo el historial' : esc(monthLabel(periodo))}</span></div>
+    <table class="an-t"><tbody>
+      <tr><td>Ventas</td><td>${money(V)}</td></tr>
+      <tr><td>− Costos variables</td><td>${money(GV)}</td></tr>
+      <tr class="tot"><td>Margen de contribución</td><td class="${CMm>=0?'pos':'neg'}">${money(CMm)} · ${(CMp*100).toFixed(0)}%</td></tr>
+      <tr><td>− Costos fijos</td><td>${money(GF)}</td></tr>
+      <tr class="tot"><td>Utilidad operativa</td><td class="${UO>=0?'pos':'neg'}">${money(UO)}${V>0 ? ' · '+(UO*100/V).toFixed(0)+'%' : ''}</td></tr>
+    </tbody></table>
+    <p class="note mt8">Costos variables = lo que sube con lo que vendes (ingredientes, empaques, comisiones). Fijos = lo que pagas aunque no vendas (renta, sueldos, luz). Marca cada categoría de gasto:</p>
+    <div class="an-chips">${cats.map(c=>`<button type="button" class="an-chip${esFijo(c)?' f':''}" data-gt="${esc(c)}" aria-pressed="${esFijo(c)}">${esFijo(c)?'Fijo':'Variable'} · ${esc(c.length>26?c.slice(0,25)+'…':c)}</button>`).join('')}</div></div>`;
+  // 2. Punto de equilibrio
+  const fm = GF/mEq, vEq = CMp>0 ? fm/CMp : null, dTrab = (()=>{ const ds = new Set(list.filter(r=>r.tipo==='Ingreso').map(r=>r.fecha)); return ds.size; })();
+  const pzV = list.filter(r=>r.prod).reduce((a,r)=>a+(r.cant||0),0), mV = list.filter(r=>r.prod).reduce((a,r)=>a+r.monto,0), pm = pzV>0 ? mV/pzV : 0;
+  const diasXMes = dTrab>0 ? Math.min(30, dTrab/mEq) : 0;
+  h += `<div class="blk c-gasto"><div class="bh"><h3>Punto de equilibrio</h3></div>`;
+  if(vEq===null || GF===0){ h += `<p class="note">${GF===0 ? 'Aún no hay costos fijos marcados. Marca arriba cuáles de tus gastos son fijos (renta, sueldos, luz…) para calcular cuánto necesitas vender para no perder.' : 'Tu margen de contribución es cero o negativo: cada venta cuesta tanto o más de lo que deja. Revisa precios y costos variables.'}</p>`; }
+  else {
+    const mesAct = hoyS.slice(0,7), vMes = (M[mesAct]||{v:0}).v, pr_ = Math.min(100, vMes*100/vEq);
+    h += `<div class="an-k"><div><small>Costos fijos al mes</small><b>${money(fm)}</b></div><div><small>Margen de contribución</small><b>${(CMp*100).toFixed(0)}%</b></div>
+      <div><small>Ventas para no perder (mes)</small><b>${money(vEq)}</b></div><div><small>Por día trabajado</small><b>${diasXMes>0 ? money(vEq/diasXMes) : '—'}</b></div>
+      <div><small>Piezas al mes</small><b>${pm>0 ? fmtN(Math.ceil(vEq/pm)) : '—'}</b></div><div><small>Colchón de seguridad</small><b class="${V>vEq*mEq?'pos':'neg'}">${V>0 ? ((V-vEq*mEq)*100/V).toFixed(0)+'%' : '—'}</b></div></div>
+      <p class="note">Este mes llevas ${money(vMes)} de ${money(vEq)} (${pr_.toFixed(0)}%).</p><div class="an-bar" role="img" aria-label="Avance al punto de equilibrio"><i class="${vMes>=vEq?'ok':''}" style="width:${pr_}%"></i></div>
+      <p class="note">Por debajo de ${money(vEq)} al mes pierdes dinero; arriba, cada peso extra deja ${(CMp*100).toFixed(0)} centavos.</p>`;
+  }
+  h += '</div>';
+  // 3. Flujo de efectivo
+  const ult = meses.slice(-6); let acum = 0;
+  const filas = ult.map((k,i)=>{ const o = M[k], g = o.gf+o.gv, neto = o.cob-g, prev = i>0 ? M[ult[i-1]].v : null, cr = prev>0 ? (o.v-prev)*100/prev : null; acum += neto;
+    return `<tr><td>${esc(monthLabel(k).replace(' 20',' ’'))}</td><td>${m0(o.v)}<br><small class="${cr===null?'':cr>=0?'pos':'neg'}">${cr===null ? '' : (cr>=0?'▲':'▼')+Math.abs(cr).toFixed(0)+'%'}</small></td><td>${m0(o.cob)}</td><td>${m0(g)}</td><td class="${neto>=0?'pos':'neg'}">${m0(neto)}<br><small class="${acum>=0?'pos':'neg'}">${m0(acum)}</small></td></tr>`; }).join('');
+  h += `<div class="blk c-venta"><div class="bh"><h3>Flujo de efectivo</h3><span class="sub">últimos ${ult.length} ${pl(ult.length,'mes','meses')}</span></div><div class="an-sc"><table class="an-t"><thead><tr><th>Mes</th><th>Ventas</th><th>Cobrado</th><th>Gastos</th><th>Neto</th></tr></thead><tbody>${filas}</tbody></table></div>
+    <p class="note mt8">«Cobrado» es el dinero que de verdad entró (el fiado cuenta al cobrarse). Bajo «Ventas» va el cambio contra el mes anterior; bajo «Neto», el acumulado.</p>`;
+  if(cxc.length){
+    const ed = r => Math.max(0, Math.round((parseD(hoyS)-parseD(r.fecha))/864e5)), b = [0,0,0]; cxc.forEach(r=>{ const d = ed(r); b[d<=7?0:d<=30?1:2] += r.monto; });
+    const g = {}; cxc.forEach(r=>{ const k = r.fiado.toLowerCase(); (g[k] || (g[k] = {n:r.fiado, m:0, d:0})).m += r.monto; g[k].d = Math.max(g[k].d, ed(r)); });
+    const top = Object.values(g).sort((a,b)=>b.m-a.m).slice(0,3);
+    h += `<h3 style="margin-top:14px">Cuentas por cobrar: ${money(cxcT)}</h3><div class="an-k"><div><small>0 a 7 días</small><b>${money(b[0])}</b></div><div><small>8 a 30 días</small><b>${money(b[1])}</b></div><div><small>Más de 30 días</small><b class="${b[2]>0?'neg':''}">${money(b[2])}</b></div><div><small>% de tus ventas del periodo</small><b>${V>0 ? (cxcT*100/V).toFixed(0)+'%' : '—'}</b></div></div>
+      <p class="note">Mayores deudas: ${top.map(t=>esc(t.n)+' '+money(t.m)+' ('+t.d+' d)').join(' · ')}.</p>`;
+  }
+  h += '</div>';
+  // 4. Proyección del mes
+  const mA = hoyS.slice(0,7), oA = M[mA], dT = +hoyS.slice(8), dM = diasMes(+mA.slice(0,4), +mA.slice(5));
+  if(oA && oA.v>0 && dT>=3){
+    const proy = oA.v/dT*dM, util = proy*(CMp>0?CMp:0)-fm;
+    h += `<div class="blk c-venta"><div class="bh"><h3>Proyección del mes</h3></div><div class="an-k"><div><small>Llevas (día ${dT} de ${dM})</small><b>${money(oA.v)}</b></div><div><small>Cierre proyectado</small><b>${money(proy)}</b></div>${vEq!==null && GF>0 ? `<div><small>Equilibrio del mes</small><b>${money(vEq)}</b></div><div><small>Utilidad proyectada</small><b class="${util>=0?'pos':'neg'}">${money(util)}</b></div>` : ''}</div>
+      <p class="note">Supone que el resto del mes vendes igual que el promedio diario de lo que va. Es una estimación, no una promesa.</p></div>`;
+  }
+  // 5. Sensibilidad de precios
+  const gp = {}; list.filter(r=>r.prod && r.tipo==='Ingreso').forEach(r=>{ gp[r.prod] = (gp[r.prod]||0) + (r.cant||0); });
+  const SP = Object.keys(gp).map(id=>{ const p = prod(id), c = p ? costoPza(p) : null; return p && c!==null && p.precio>0 ? {p, c, q:gp[id], m:p.precio-c} : null; }).filter(Boolean).sort((a,b)=>b.q*b.m-a.q*a.m).slice(0,8);
+  if(SP.length){
+    const cel = (x,pc) => { const dp = x.p.precio*pc/100, m = x.m; const ex = x.q*dp, tol = m+dp>0 ? dp*100/(m+dp) : 0; return `<td>+${m0(ex)}<br><small>aguanta −${tol.toFixed(0)}%</small></td>`; };
+    h += `<div class="blk c-gasto"><div class="bh"><h3>Si cambias precios</h3></div><div class="an-sc"><table class="an-t"><thead><tr><th>Producto</th><th>Margen</th><th>+5%</th><th>+10%</th></tr></thead><tbody>${SP.map(x=>`<tr><td>${esc(x.p.nombre)}</td><td class="${x.m>=0?'pos':'neg'}">${pr(x.m)}<br><small>${(x.m*100/x.p.precio).toFixed(0)}%</small></td>${cel(x,5)}${cel(x,10)}</tr>`).join('')}</tbody></table></div>
+      <p class="note mt8">«+$» es lo que ganarías extra en el periodo si vendes las mismas piezas. «Aguanta» es cuánto podrían bajar tus ventas de ese producto antes de que subir el precio te deje peor que ahora. Es un cálculo, no una predicción: tus clientes pueden reaccionar distinto.</p></div>`;
+  }
+  // 6. Inversión
+  const inv0 = parseFloat(aj.inversion)||0, uTot = Object.values(M).reduce((a,o)=>a+o.v-o.gf-o.gv,0), nM = Math.max(1, (parseD(hoyS)-parseD(meses[0]+'-01'))/864e5/30.4), uMes = uTot/nM;
+  h += `<div class="blk c-venta"><div class="bh"><h3>Inversión y recuperación</h3></div><label class="f">Inversión inicial ($): equipo, local, primer inventario<div class="an-in"><input type="number" id="anaInv" inputmode="decimal" min="0" step="any" value="${inv0||''}" placeholder="0"></div></label>`;
+  if(inv0>0){
+    const rec = Math.min(100, Math.max(0,uTot)*100/inv0), meses_ = uMes>0 ? Math.max(0,(inv0-Math.max(0,uTot))/uMes) : null;
+    h += `<div class="an-k"><div><small>Utilidad promedio al mes</small><b class="${uMes>=0?'pos':'neg'}">${money(uMes)}</b></div><div><small>Rendimiento anual (ROI)</small><b class="${uMes>=0?'pos':'neg'}">${(uMes*12*100/inv0).toFixed(0)}%</b></div>
+      <div><small>Recuperado hasta hoy</small><b>${money(Math.max(0,uTot))}</b></div><div><small>${uTot>=inv0 ? 'Ya la recuperaste' : 'Faltan'}</small><b>${uTot>=inv0 ? '✔' : meses_===null ? '—' : fmtN(meses_)+' '+pl(Math.round(meses_),'mes','meses')}</b></div></div><div class="an-bar"><i class="${rec>=100?'ok':''}" style="width:${rec}%"></i></div>`;
+  }
+  h += `<p class="note">Utilidad = ventas − todos los gastos registrados, desde tu primer registro. No descuenta lo que sacas para ti ni depreciación.</p></div>`;
+  // 7. Capital en inventario
+  let cap_ = 0, nIns = 0; inv.insumos.forEach(i=>{ if(tracked(i.id)){ const c = lastCost(i.id), st = stock(i.id); if(c && st>0){ cap_ += c*st; nIns++; } } });
+  if(cap_>0) h += `<div class="blk c-gasto"><div class="bh"><h3>Capital en inventario</h3></div><div class="an-k"><div><small>Valor de lo que tienes</small><b>${money(cap_)}</b></div><div><small>Insumos con costo conocido</small><b>${nIns}</b></div></div><p class="note">Stock actual × último costo de compra. Es dinero detenido en insumos: compra lo justo para no inmovilizarlo.</p></div>`;
+  h += `<div class="row" style="margin:4px 0 14px"><button type="button" class="btn" id="anaCsv">Descargar análisis (CSV)</button></div>`;
+  box.innerHTML = h;
+}
+$('anaOut').addEventListener('click', e=>{
+  const c = e.target.closest('button[data-gt]'); if(c){ const k = c.dataset.gt; aj.gTipo = aj.gTipo || {}; aj.gTipo[k] = esFijo(k) ? 'v' : 'f'; saveAj(); renderAnalisis(); return; }
+  if(e.target.closest('#anaCsv')){
+    const M = anaMeses(), q = v => '"'+String(v).replace(/"/g,'""')+'"', lin = [['Mes','Ventas','Cobrado','Costos variables','Costos fijos','Margen de contribución','Utilidad operativa','Piezas','Días con venta'].map(q).join(',')];
+    Object.keys(M).sort().forEach(k=>{ const o = M[k]; lin.push([k,o.v,o.cob,o.gv,o.gf,o.v-o.gv,o.v-o.gv-o.gf,o.pz,o.dias.size].map(x=>typeof x==='number'?round2(x):q(x)).join(',')); });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿'+lin.join('\n')],{type:'text/csv;charset=utf-8'})); a.download = 'analisis-'+hoy()+'.csv'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); toast('Análisis descargado');
+  }
+});
+$('anaOut').addEventListener('change', e=>{ if(e.target.id==='anaInv'){ const v = parseFloat(e.target.value); aj.inversion = v>0 ? String(round2(v)) : ''; saveAj(); renderAnalisis(); } });
 let resTab = load(K.restab, 'ventas');
 function showResTab(){
-  if(resTab!=='costos') resTab = 'ventas';
+  if(resTab!=='costos' && resTab!=='analisis') resTab = 'ventas';
   document.querySelectorAll('#resSeg button').forEach(b=>b.classList.toggle('on', b.dataset.rs===resTab));
   document.querySelectorAll('#v-resumen [data-rs]:not(button)').forEach(x=>{ x.hidden = x.dataset.rs!==resTab; });
 }
@@ -2497,8 +2691,17 @@ function naranjaPorLitroTotal(){
   fechas.forEach((f,i)=>{ const sig = fechas[i+1]; if(!sig) return; lit += litEntre(f,sig); mon += todos.filter(r=>r.fecha===f).reduce((a,r)=>a+r.monto,0); });
   return lit>0 ? mon/lit : null;
 }
+/* Costo por pieza para rankings: el que escribiste, o el calculado con insumos y naranja (null si no hay forma de saberlo). */
+function costoPza(p){
+  if(+p.costo>0) return +p.costo;
+  const porL = lnarP(p)>0 ? naranjaPorLitroTotal() : 0; if(porL===null) return null;
+  let t = lnarP(p)*(porL||0), hay = lnarP(p)>0; const up = usoP(p);
+  Object.keys(up).forEach(k=>{ const c = costoPieza(k); if(c!==null){ t += up[k]*c; hay = true; } });
+  return hay && t>0 ? t : null;
+}
 /* Costo estimado de una pieza de producto (en Ajustes): naranja si lleva + insumos a su costo promedio. */
 function prodCostoHtml(p){
+  if(+p.costo>0){ const u = p.precio-p.costo; return `Tu costo por pieza ${money(p.costo)} · utilidad ≈ <b>${money(u)}</b>${p.precio>0 ? ' ('+(u*100/p.precio).toFixed(0)+'%)' : ''}.`; }
   const porL = naranjaPorLitroTotal(), nar = lnarP(p)>0 ? (porL===null ? null : lnarP(p)*porL) : 0, falta = [];
   let ins = 0;
   const up = usoP(p); Object.keys(up).forEach(k=>{ const c = costoPieza(k), i = insu(k); if(c===null){ if(i) falta.push(i.nombre.toLowerCase()); } else ins += up[k]*c; });
@@ -2522,6 +2725,7 @@ function renderCosto(){
   vs.forEach(r=>{
     const o = g[r.prod] || (g[r.prod] = {n:pname(r), v:0, nar:0, ins:0, mer:0});
     o.v += r.monto;
+    const pp = prod(r.prod); if(pp && +pp.costo>0){ o.ins += (r.cant||0)*pp.costo; return; }
     o.nar += lnarRow(r)*(porLitro||0);
     const ur = usoR(r);
     Object.keys(ur).forEach(k=>{
@@ -3263,6 +3467,7 @@ function renderProdBox(){
     <div class="pgrid">
       <label class="f pn">Producto<input type="text" data-f="nombre" value="${esc(p.nombre)}" maxlength="40" aria-label="Nombre"></label>
       <label class="f">Precio ($)<input type="number" data-f="precio" value="${p.precio}" min="0" step="0.5" aria-label="Precio"></label>
+      <label class="f">Costo por pieza ($, opcional)<input type="number" data-f="costo" value="${p.costo||''}" min="0" step="0.5" placeholder="Lo que te cuesta" aria-label="Costo por pieza"></label>
       <label class="f">Litros (opcional)<input type="number" data-f="litros" value="${p.litros}" min="0" step="0.05" aria-label="Litros del producto"></label>
       <div class="f"><span>$ por litro</span><b class="ppl">${p.litros>0 ? pr(p.precio/p.litros) : '—'}</b></div>
       <button type="button" class="x" data-delp="${esc(p.id)}" title="Eliminar" aria-label="Eliminar producto">✕</button>
@@ -3281,6 +3486,7 @@ $('prodBox').addEventListener('change', e=>{
   const el = e.target;
   if(el.dataset.f==='nombre'){ const v = el.value.trim().slice(0,40); if(v) p.nombre = v; else el.value = p.nombre; }
   else if(el.dataset.f==='lnar'){ const v = parseFloat(el.value); if(Number.isFinite(v) && v>=0){ p.lnar = Math.min(v, p.litros>0 ? p.litros : v); } el.value = lnarP(p); p.naranja = lnarP(p)>0; }
+  else if(el.dataset.f==='costo'){ const v = parseFloat(el.value); p.costo = (Number.isFinite(v) && v>0) ? v : 0; if(!p.costo) el.value = ''; }
   else if(el.dataset.f==='precio' || el.dataset.f==='litros'){ const v = parseFloat(el.value);
     if(Number.isFinite(v) && v>=0){ if(el.dataset.f==='litros'){ const todo = lnarP(p)===(+p.litros||0); p.litros = v; p.lnar = todo ? v : Math.min(lnarP(p), v); p.naranja = p.lnar>0; const li = tr.querySelector('[data-f="lnar"]'); if(li) li.value = p.lnar; } else p.precio = v; }
     else el.value = p[el.dataset.f]; }
@@ -3382,9 +3588,11 @@ $('catBox').addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.id &
 function respaldoArchivo(){
   if(!rows.length && !inv.ledger.length && !Object.keys(notas).length){ toast('Aún no hay datos que respaldar'); return null; }
   const txt = JSON.stringify({version:2, exportado:hoy(), movimientos:rows, ajustes:aj, categorias:CATS, inventario:inv, notas:notas, caja:caja},null,1), name = 'respaldo-negocio-'+hoy()+'.json';
+  aj.ultResp = hoy(); saveAj();
   return {txt, name};
 }
 function descargar(f){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([f.txt],{type:'application/json'})); a.download = f.name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+$('hoyAlerta').addEventListener('click', e=>{ if(e.target.closest('#bannerResp')){ const f = respaldoArchivo(); if(f){ descargar(f); toast('Respaldo descargado'); renderHoy(); } } });
 $('bResp').addEventListener('click', ()=>{ const f = respaldoArchivo(); if(!f) return; descargar(f); toast('Respaldo descargado'); });
 $('bShare').addEventListener('click', async ()=>{
   const f = respaldoArchivo(); if(!f) return;
@@ -4014,7 +4222,7 @@ function tplAbrir(modo){ $('tplM').hidden = false; $('tplM').dataset.modo = modo
 $('tplM').addEventListener('click', e=>{
   const b = e.target.closest('button[data-tpl]'); if(!b) return;
   if($('tplM').dataset.modo==='ej'){ if(!(TPLS[b.dataset.tpl].inv().productos||[]).length){ toast('Esa plantilla no trae productos: elige otra para ver un ejemplo.'); return; } if(tplGuardar(b.dataset.tpl)){ $('tplM').hidden = true; ejemploCargar(); } return; }
-  if(tplGuardar(b.dataset.tpl)){ $('tplM').hidden = true; setTimeout(()=>location.reload(), 80); }
+  if(tplGuardar(b.dataset.tpl)){ $('tplM').hidden = true; if(b.dataset.tpl==='blanco' && $('tplM').dataset.modo===''){ try{ localStorage.setItem('wiz_pend'+SUF,'1'); }catch(_){} } setTimeout(()=>location.reload(), 80); }
 });
 $('tplCerrar').addEventListener('click', ()=>{ $('tplM').hidden = true; try{ localStorage.setItem(TPL_K,'x'); }catch(_){} });
 $('tplCuenta').addEventListener('click', ()=>{ $('tplM').hidden = true; try{ localStorage.setItem(TPL_K,'x'); }catch(_){} $('ajBtn').click(); showAjSec('nube'); });
@@ -4149,6 +4357,114 @@ $('locAll').addEventListener('click', ()=>{ fsCerrar($('locSheet')); locTodos();
 $('laPer').addEventListener('change', locTodos);
 $('laOut').addEventListener('click', e=>{ const b = e.target.closest('button[data-loc]'); if(b) locIr(b.dataset.loc); });
 try{ const pn = localStorage.getItem('puesto_jugos_locnom_v1'); if(pn!==null){ localStorage.removeItem('puesto_jugos_locnom_v1'); if(pn){ aj.nombre = pn; saveAj(); _nom(); } } }catch(_){}
+
+
+/* ================= ASISTENTE DE CONFIGURACIÓN (3 pasos) ================= */
+const WIZ = {n:1, nombre:'', prods:[], fondo:'', fijo:false};
+const wizPend = () => { try{ return localStorage.getItem('wiz_pend'+SUF)==='1'; }catch(_){ return false; } };
+function wizAbrir(){
+  WIZ.n = 1; WIZ.nombre = (aj.nombre||'').trim(); WIZ.prods = [{n:'',p:'',c:''},{n:'',p:'',c:''},{n:'',p:'',c:''}]; WIZ.fondo = aj.fondoCaja||''; WIZ.fijo = aj.fondoFijo===true;
+  wizRender(); fsAbrir($('wizM'));
+}
+function wizLeer(){
+  const b = $('wizBody');
+  if(WIZ.n===1){ const n = b.querySelector('#wzNom'); if(n) WIZ.nombre = n.value; b.querySelectorAll('[data-wn]').forEach(el=>{ WIZ.prods[+el.dataset.wn].n = el.value; }); }
+  if(WIZ.n===2){ b.querySelectorAll('[data-wp]').forEach(el=>{ WIZ.prods[+el.dataset.wp].p = el.value; }); b.querySelectorAll('[data-wc]').forEach(el=>{ WIZ.prods[+el.dataset.wc].c = el.value; }); }
+  if(WIZ.n===3){ const f = b.querySelector('#wzFondo'); if(f) WIZ.fondo = f.value; const k = b.querySelector('#wzFijo'); if(k) WIZ.fijo = k.checked; }
+}
+function wizRender(){
+  const b = $('wizBody'), n = WIZ.n; $('wizSub').textContent = 'Paso '+n+' de 3';
+  $('wizDots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on', i<n));
+  $('wizBack').style.visibility = n===1 ? 'hidden' : 'visible'; $('wizNext').textContent = n===3 ? 'Listo' : 'Siguiente';
+  if(n===1){
+    b.innerHTML = `<h4>¿Qué vendes?</h4><p class="note">Escribe el nombre de tus productos o servicios, uno por renglón. Después les pones precio.</p>
+      <label class="f" style="margin-bottom:10px">Nombre de tu negocio (opcional)<input type="text" id="wzNom" maxlength="40" value="${esc(WIZ.nombre)}" placeholder="Ej. Tacos El Güero"></label>
+      ${WIZ.prods.map((p,i)=>`<div class="wizrow"><input type="text" data-wn="${i}" maxlength="40" value="${esc(p.n)}" placeholder="${['Ej. Taco de pastor','Ej. Refresco','Ej. Corte de pelo'][i%3]}" aria-label="Producto ${i+1}"><button type="button" class="wdel" data-wdel="${i}" aria-label="Quitar renglón">✕</button></div>`).join('')}
+      <button type="button" class="btn small" id="wizAdd">＋ Agregar otro</button>`;
+  } else if(n===2){
+    const L = WIZ.prods.map((p,i)=>({p,i})).filter(x=>x.p.n.trim());
+    b.innerHTML = `<h4>¿A qué precio?</h4><p class="note">Pon el precio de venta. El costo es opcional: lo que te cuesta hacer o comprar una pieza. Con él la app te dice cuánto deja cada producto.</p>
+      <div class="wizcols"><span>Producto</span><span>Precio $</span><span>Costo $</span></div>
+      ${L.map(({p,i})=>`<div class="wizrow"><span class="wn">${esc(p.n.trim())}</span><input class="wp" type="number" inputmode="decimal" min="0" step="any" data-wp="${i}" value="${esc(p.p)}" placeholder="0" aria-label="Precio de ${esc(p.n)}"><input class="wp" type="number" inputmode="decimal" min="0" step="any" data-wc="${i}" value="${esc(p.c)}" placeholder="opcional" aria-label="Costo de ${esc(p.n)}"></div>`).join('')}`;
+  } else {
+    b.innerHTML = `<h4>¿Con cuánto abres la caja?</h4><p class="note">Es el dinero de cambio con el que empiezas el día. La caja te dirá cuánto debe haber sumando tus ventas cobradas.</p>
+      <label class="f" style="margin-bottom:10px">Fondo de caja ($)<input type="number" id="wzFondo" inputmode="decimal" min="0" step="any" value="${esc(WIZ.fondo)}" placeholder="0"></label>
+      <label class="f" style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" id="wzFijo" style="width:auto"${WIZ.fijo?' checked':''}> Es el mismo todos los días</label>`;
+  }
+}
+function wizSig(){
+  wizLeer();
+  if(WIZ.n===1){
+    if(!WIZ.prods.some(p=>p.n.trim())){ toast('Escribe al menos un producto'); const i = $('wizBody').querySelector('[data-wn]'); if(i){ i.classList.add('bad'); i.focus(); } return; }
+    WIZ.prods = WIZ.prods.filter(p=>p.n.trim());
+    WIZ.n = 2; wizRender(); return;
+  }
+  if(WIZ.n===2){
+    const malos = [...$('wizBody').querySelectorAll('[data-wp]')].filter(el=>!(parseFloat(el.value)>0));
+    if(malos.length){ malos.forEach(m=>m.classList.add('bad')); malos[0].focus(); toast('Pon el precio de cada producto'); return; }
+    WIZ.n = 3; wizRender(); return;
+  }
+  wizFin();
+}
+function wizFin(){
+  const nuevos = WIZ.prods.filter(p=>p.n.trim() && parseFloat(p.p)>0);
+  let hechos = 0;
+  nuevos.forEach(p=>{ if(inv.productos.length>=30) return; const nom = p.n.trim().slice(0,40); if(inv.productos.some(x=>x.nombre.toLowerCase()===nom.toLowerCase())) return;
+    inv.productos.push({id:uid(), nombre:nom, precio:round2(parseFloat(p.p)), costo:parseFloat(p.c)>0 ? round2(parseFloat(p.c)) : 0, litros:0, lnar:0, naranja:false, uso:{}, est:{}}); hechos++; });
+  const nom = (WIZ.nombre||'').trim().slice(0,40); if(nom){ aj.nombre = nom; document.title = nom; }
+  const f = parseFloat(WIZ.fondo); aj.fondoCaja = f>0 ? String(round2(f)) : ''; aj.fondoFijo = !!WIZ.fijo && f>0;
+  saveInv(); saveAj(); try{ localStorage.setItem(TPL_K,'x'); localStorage.removeItem('wiz_pend'+SUF); localStorage.setItem('puesto_jugos_welcome_v1','x'); }catch(_){}
+  fsCerrar($('wizM')); try{ $('nombre') && ($('nombre').value = aj.nombre||''); $('fondoCaja').value = aj.fondoCaja; $('fondoFijo').checked = aj.fondoFijo; }catch(_){}
+  setLogo(); refresh(); toast(hechos ? 'Listo: '+hechos+' '+(hechos===1?'producto agregado':'productos agregados') : 'Listo');
+}
+$('bWiz').addEventListener('click', wizAbrir);
+$('wizX').addEventListener('click', ()=>{ try{ localStorage.removeItem('wiz_pend'+SUF); }catch(_){} fsCerrar($('wizM')); });
+$('wizNext').addEventListener('click', wizSig);
+$('wizBack').addEventListener('click', ()=>{ wizLeer(); if(WIZ.n>1){ WIZ.n--; wizRender(); } });
+$('wizBody').addEventListener('click', e=>{
+  if(e.target.id==='wizAdd'){ wizLeer(); if(WIZ.prods.length<15) WIZ.prods.push({n:'',p:'',c:''}); wizRender(); const l = $('wizBody').querySelectorAll('[data-wn]'); l[l.length-1].focus(); return; }
+  const d = e.target.closest('[data-wdel]'); if(d){ wizLeer(); WIZ.prods.splice(+d.dataset.wdel,1); if(!WIZ.prods.length) WIZ.prods.push({n:'',p:'',c:''}); wizRender(); }
+});
+$('wizBody').addEventListener('input', e=>{ e.target.classList.remove('bad'); });
+$('wizBody').addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.matches('input')){ e.preventDefault(); wizSig(); } });
+if(wizPend()) setTimeout(wizAbrir, 400);
+
+/* ================= DIAGNÓSTICO (para revisar en el celular) ================= */
+function diagDatos(){
+  const R = [], ok = (n,c,d) => R.push([n, c, d||'']);
+  const ids = new Set(rows.map(r=>r.id));
+  ok('Registros', true, rows.length+' movimientos · '+inv.productos.length+' productos · '+inv.insumos.length+' insumos');
+  ok('Ids únicos', ids.size===rows.length);
+  ok('Montos válidos', rows.every(r=>Number.isFinite(+r.monto) && +r.monto>=0));
+  ok('Fechas válidas', rows.every(r=>isFecha(r.fecha)));
+  ok('Productos con precio', inv.productos.every(p=>Number.isFinite(+p.precio) && +p.precio>=0));
+  const j = JSON.stringify(inv), c = JSON.stringify(cleanInv(JSON.parse(j)));
+  ok('Inventario estable', j===c, j===c ? '' : 'cleanInv lo modifica');
+  let cj = null; try{ cj = cajaDia(hoy()); }catch(e){}
+  ok('Caja de hoy calcula', !!cj && Number.isFinite(cj.esp), cj ? money(cj.esp) : 'error');
+  let uso = 0; try{ for(let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); uso += k.length + (localStorage.getItem(k)||'').length; } }catch(_){}
+  ok('Almacenamiento usado', uso<4e6, (uso/1024).toFixed(0)+' KB de ~5000 KB');
+  let ls = true; try{ localStorage.setItem('_t','1'); localStorage.removeItem('_t'); }catch(_){ ls = false; }
+  ok('Guardar en el dispositivo', ls);
+  const cs = f => { try{ return !!(window.CSS && CSS.supports && CSS.supports(f)); }catch(_){ return false; } };
+  ok('Navegador', true, navigator.userAgent.replace(/\s+/g,' ').slice(0,120));
+  ok('Pantalla', true, innerWidth+'×'+innerHeight+' · densidad '+(window.devicePixelRatio||1));
+  ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
+  ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
+  ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
+  ok('Versión', true, 'v64 · '+new Date().toLocaleString('es-MX'));
+  return R;
+}
+function diagAbrir(){
+  const R = diagDatos();
+  $('diagOut').innerHTML = R.map(([n,c,d])=>`<div class="dr"><b>${esc(n)}</b><span class="${c?'ok':'mal'}">${c ? '✔' : '✘'} ${esc(d)}</span></div>`).join('');
+  $('diagOut').dataset.txt = R.map(([n,c,d])=>(c?'OK  ':'MAL ')+n+(d?': '+d:'')).join('\n');
+  fsAbrir($('diagM'));
+}
+$('bDiag').addEventListener('click', diagAbrir);
+$('diagX').addEventListener('click', ()=>fsCerrar($('diagM')));
+$('diagCopy').addEventListener('click', async ()=>{ const t = $('diagOut').dataset.txt||''; try{ await navigator.clipboard.writeText(t); toast('Copiado'); }catch(_){ const ta = document.createElement('textarea'); ta.value = t; document.body.append(ta); ta.select(); try{ document.execCommand('copy'); toast('Copiado'); }catch(__){ toast('No se pudo copiar'); } ta.remove(); } });
+if(location.hash==='#diag') setTimeout(diagAbrir, 500);
 
 /* ---- calendario en pantalla y calculadora de ventas ---- */
 const calMov = () => matchMedia('(max-width:999px)').matches;
