@@ -1420,7 +1420,7 @@
               <li><b>Venta rápida</b> va arriba con el total vendido del día. Cada producto tiene − / cantidad / +; también puedes escribir la cantidad.</li>
               <li><b>Gasto rápido y Merma rápida:</b> lo mismo. Los gastos que son insumos suman al inventario; la merma lo descuenta.</li>
               <li><b>Caja:</b> «Debe haber en caja» = fondo + ventas cobradas del día (contado y cobros de fiado). Los gastos no se descuentan aquí. Toca el fondo para cambiarlo ese día, o «Usar este fondo todos los días».</li>
-              <li><b>Calculadora y fiado:</b> toca el símbolo de la calculadora en Caja, suma los productos y toca «Registrar». Para fiar, activa «Fiado» (el botón se vuelve azul), escribe el nombre (obligatorio) y toca «Fiar». El fiado cuenta como venta del día en que lo anotas, pero entra a la caja hasta que lo cobras. El bloque «Fiado» de la pantalla principal solo aparece cuando alguien te debe.</li><li><b>¿Cómo voy?:</b> en Hoy, la tarjeta compara tu semana con la pasada, tu día con un día típico, y te dice tu mejor día y el producto que más deja. Escribe el <b>costo por pieza</b> de cada producto (Ajustes → Negocio) para que calcule la utilidad real y avise si alguno deja muy poco.</li><li><b>Análisis (Resumen → Análisis):</b> estado de resultados con costos fijos y variables (tú marcas cuáles son), punto de equilibrio, flujo de efectivo de los últimos 6 meses, cuentas por cobrar por antigüedad, proyección del mes, qué pasa si subes precios, recuperación de tu inversión y capital en inventario. Con «Descargar análisis» sacas un CSV por mes para tu contador. Usa el periodo que elijas arriba.</li><li><b>Asistente:</b> Ajustes → Negocio → «Asistente de configuración» te guía en 3 pasos: qué vendes, a qué precio y con cuánto abres la caja. También aparece al elegir «En blanco» la primera vez.</li><li><b>Respaldo y diagnóstico:</b> la app avisa si pasan 14 días sin respaldar (si no usas la nube). En Ajustes → Tus datos, «Diagnóstico» revisa tus datos y muestra qué soporta tu navegador; sirve para reportar fallos.</li><li><b>Locales:</b> el botón de la tienda abre tus locales como tarjetas con su imagen; toca una para entrar, la ✕ de la esquina la elimina, «＋ Agregar local» crea uno nuevo. Lo de naranja y costales solo aparece si lo activas en Ajustes → Negocio.</li><li><b>Censura:</b> el ojo oculta los montos como $∗. <b>Zoom:</b> está desactivado en toda la app. En Insumos, «Qué comprar» redondea a paquetes completos si indicas «Paquete de» en Ajustes → Insumos.</li>
+              <li><b>Calculadora y fiado:</b> toca el símbolo de la calculadora en Caja, suma los productos y toca «Registrar». Para fiar, activa «Fiado» (el botón se vuelve azul), escribe el nombre (obligatorio) y toca «Fiar». El fiado cuenta como venta del día en que lo anotas, pero entra a la caja hasta que lo cobras. El bloque «Fiado» de la pantalla principal solo aparece cuando alguien te debe.</li><li><b>¿Cómo voy?:</b> en Hoy, la tarjeta compara tu semana con la pasada, tu día con un día típico, y te dice tu mejor día y el producto que más deja. Escribe el <b>costo por pieza</b> de cada producto (Ajustes → Negocio) para que calcule la utilidad real y avise si alguno deja muy poco.</li><li><b>Márgenes:</b> «margen neto» = utilidad ÷ ventas, después de todos tus gastos. «Margen de contribución» = ventas menos solo costos variables (sube porque no resta renta ni sueldos). «Margen bruto» (Resumen → Costos) y «margen por pieza» (Ajustes y «¿Cómo voy?») salen del costo estimado de cada producto: naranja + insumos, y el bruto también suma la merma. Por eso un mismo negocio puede mostrar 55% en un lado y 66% en otro.</li><li><b>Análisis (Resumen → Análisis):</b> estado de resultados con costos fijos y variables (tú marcas cuáles son), punto de equilibrio, flujo de efectivo de los últimos 6 meses, cuentas por cobrar por antigüedad, proyección del mes, qué pasa si subes precios, recuperación de tu inversión y inventario. Con «Descargar análisis» sacas un CSV por mes para tu contador. Usa el periodo que elijas arriba.</li><li><b>Asistente:</b> Ajustes → Negocio → «Asistente de configuración» te guía en 3 pasos: qué vendes, a qué precio y con cuánto abres la caja. También aparece al elegir «En blanco» la primera vez.</li><li><b>Respaldo y diagnóstico:</b> la app avisa si pasan 14 días sin respaldar (si no usas la nube). En Ajustes → Tus datos, «Diagnóstico» revisa tus datos y muestra qué soporta tu navegador; sirve para reportar fallos.</li><li><b>Locales:</b> el botón de la tienda abre tus locales como tarjetas con su imagen; toca una para entrar, la ✕ de la esquina la elimina, «＋ Agregar local» crea uno nuevo. Lo de naranja y costales solo aparece si lo activas en Ajustes → Negocio.</li><li><b>Censura:</b> el ojo oculta los montos como $∗. <b>Zoom:</b> está desactivado en toda la app. En Insumos, «Qué comprar» redondea a paquetes completos si indicas «Paquete de» en Ajustes → Insumos.</li>
               <li><b>Otro día:</b> usa ‹ ›, «Hoy» o el icono de calendario para registrar o corregir otra fecha.</li>
               <li><b>Ojo:</b> oculta todos los montos con ∗∗∗ (menos los precios). Útil si hay gente mirando tu pantalla.</li>
             </ul>
@@ -2163,7 +2163,7 @@ function renderComoVoy(){
   const conC = P.filter(x=>x.ut!==null).sort((a,b)=>b.ut-a.ut);
   if(conC.length){ const x = conC[0]; L.push(['⭐',`El que más deja: <b>${esc(x.o.n)}</b> (${money(x.ut)} de utilidad en 30 días, ${fmtN(x.o.c)} piezas).`]);
     const baj = conC.filter(x=>x.p && x.p.precio>0).map(x=>({x, mg:(x.p.precio-x.cp)*100/x.p.precio})).filter(y=>y.mg<30).sort((a,b)=>a.mg-b.mg)[0];
-    if(baj){ const obj = Math.ceil(baj.x.cp/0.6*2)/2; L.push(['💡',`<b>${esc(baj.x.o.n)}</b> deja solo ${Math.max(0,baj.mg).toFixed(0)}% (cuesta ${money(baj.x.cp)}, lo vendes a ${money(baj.x.p.precio)}). Para ganar 40% tendrías que cobrarlo a ${money(obj)}.`]); } }
+    if(baj){ const obj = Math.ceil(baj.x.cp/0.6*2)/2; L.push(['💡',`<b>${esc(baj.x.o.n)}</b> deja solo ${Math.max(0,baj.mg).toFixed(0)}% de margen por pieza (cuesta ${money(baj.x.cp)}, lo vendes a ${money(baj.x.p.precio)}). Para ganar 40% tendrías que cobrarlo a ${money(obj)}.`]); } }
   else if(P.length){ P.sort((a,b)=>b.o.v-a.o.v); L.push(['⭐',`El que más vendes: <b>${esc(P[0].o.n)}</b> (${money(P[0].o.v)} en 30 días).`]);
     L.push(['💡',`Escribe el <b>costo por pieza</b> de tus productos (Ajustes → Negocio) para ver cuánto deja cada uno. <button type="button" class="linkbtn" data-go="ajustes">Ir a Ajustes</button>`]); }
   ul.innerHTML = L.map(([i,t])=>`<li><span class="cvi" aria-hidden="true">${i}</span><span>${t}</span></li>`).join(''); box.hidden = false;
@@ -2461,7 +2461,7 @@ function renderResumen(){
   const ing = sumT(list,'Ingreso'), gas = sumT(list,'Gasto'), util = ing-gas;
   $('kIng').textContent = money(ing); $('kGas').textContent = money(gas);
   $('kUtil').textContent = money(util); $('kUtil').className = util>=0 ? 'pos' : 'neg';
-  $('kMar').textContent = ing ? 'Margen '+(util*100/ing).toFixed(0)+'%' : 'Margen —';
+  $('kMar').textContent = ing ? 'Margen neto '+(util*100/ing).toFixed(0)+'%' : 'Margen neto —';
 
   const pd = {};
   list.forEach(r=>{ const o = pd[r.fecha] || (pd[r.fecha] = {ing:0,gas:0,venta:false}); if(r.tipo==='Ingreso'){ o.ing += r.monto; o.venta = true; } else o.gas += r.monto; });
@@ -2544,8 +2544,9 @@ function renderAnalisis(){
       <tr><td>− Costos variables</td><td>${money(GV)}</td></tr>
       <tr class="tot"><td>Margen de contribución</td><td class="${CMm>=0?'pos':'neg'}">${money(CMm)} · ${(CMp*100).toFixed(0)}%</td></tr>
       <tr><td>− Costos fijos</td><td>${money(GF)}</td></tr>
-      <tr class="tot"><td>Utilidad operativa</td><td class="${UO>=0?'pos':'neg'}">${money(UO)}${V>0 ? ' · '+(UO*100/V).toFixed(0)+'%' : ''}</td></tr>
+      <tr class="tot"><td>Utilidad operativa</td><td class="${UO>=0?'pos':'neg'}">${money(UO)}${V>0 ? ' · margen neto '+(UO*100/V).toFixed(0)+'%' : ''}</td></tr>
     </tbody></table>
+    <p class="note mt8"><b>Ojo con los «márgenes»:</b> el <b>neto</b> es lo que te queda de cada peso vendido después de <i>todos</i> tus gastos; el de <b>contribución</b> descuenta solo los costos variables, por eso es más alto; el <b>bruto</b> (Resumen → Costos) y el <b>por pieza</b> (Ajustes, «¿Cómo voy?») usan el costo estimado de cada producto, no tus gastos reales. Son cifras distintas y es normal que no coincidan.</p>
     <p class="note mt8">Costos variables = lo que sube con lo que vendes (ingredientes, empaques, comisiones). Fijos = lo que pagas aunque no vendas (renta, sueldos, luz). Marca cada categoría de gasto:</p>
     <div class="an-chips">${cats.map(c=>`<button type="button" class="an-chip${esFijo(c)?' f':''}" data-gt="${esc(c)}" aria-pressed="${esFijo(c)}">${esFijo(c)?'Fijo':'Variable'} · ${esc(c.length>26?c.slice(0,25)+'…':c)}</button>`).join('')}</div></div>`;
   // 2. Punto de equilibrio
@@ -2589,7 +2590,7 @@ function renderAnalisis(){
   const SP = Object.keys(gp).map(id=>{ const p = prod(id), c = p ? costoPza(p) : null; return p && c!==null && p.precio>0 ? {p, c, q:gp[id], m:p.precio-c} : null; }).filter(Boolean).sort((a,b)=>b.q*b.m-a.q*a.m).slice(0,8);
   if(SP.length){
     const cel = (x,pc) => { const dp = x.p.precio*pc/100, m = x.m; const ex = x.q*dp, tol = m+dp>0 ? dp*100/(m+dp) : 0; return `<td>+${m0(ex)}<br><small>aguanta −${tol.toFixed(0)}%</small></td>`; };
-    h += `<div class="blk c-gasto"><div class="bh"><h3>Si cambias precios</h3></div><div class="an-sc"><table class="an-t"><thead><tr><th>Producto</th><th>Margen</th><th>+5%</th><th>+10%</th></tr></thead><tbody>${SP.map(x=>`<tr><td>${esc(x.p.nombre)}</td><td class="${x.m>=0?'pos':'neg'}">${pr(x.m)}<br><small>${(x.m*100/x.p.precio).toFixed(0)}%</small></td>${cel(x,5)}${cel(x,10)}</tr>`).join('')}</tbody></table></div>
+    h += `<div class="blk c-gasto"><div class="bh"><h3>Si cambias precios</h3></div><div class="an-sc"><table class="an-t"><thead><tr><th>Producto</th><th>Margen por pieza</th><th>+5%</th><th>+10%</th></tr></thead><tbody>${SP.map(x=>`<tr><td>${esc(x.p.nombre)}</td><td class="${x.m>=0?'pos':'neg'}">${pr(x.m)}<br><small>${(x.m*100/x.p.precio).toFixed(0)}%</small></td>${cel(x,5)}${cel(x,10)}</tr>`).join('')}</tbody></table></div>
       <p class="note mt8">«+$» es lo que ganarías extra en el periodo si vendes las mismas piezas. «Aguanta» es cuánto podrían bajar tus ventas de ese producto antes de que subir el precio te deje peor que ahora. Es un cálculo, no una predicción: tus clientes pueden reaccionar distinto.</p></div>`;
   }
   // 6. Inversión
@@ -2602,8 +2603,8 @@ function renderAnalisis(){
   }
   h += `<p class="note">Utilidad = ventas − todos los gastos registrados, desde tu primer registro. No descuenta lo que sacas para ti ni depreciación.</p></div>`;
   // 7. Capital en inventario
-  let cap_ = 0, nIns = 0; inv.insumos.forEach(i=>{ if(tracked(i.id)){ const c = lastCost(i.id), st = stock(i.id); if(c && st>0){ cap_ += c*st; nIns++; } } });
-  if(cap_>0) h += `<div class="blk c-gasto"><div class="bh"><h3>Capital en inventario</h3></div><div class="an-k"><div><small>Valor de lo que tienes</small><b>${money(cap_)}</b></div><div><small>Insumos con costo conocido</small><b>${nIns}</b></div></div><p class="note">Stock actual × último costo de compra. Es dinero detenido en insumos: compra lo justo para no inmovilizarlo.</p></div>`;
+  const VI = valorInv();
+  if(VI.valor>0) h += `<div class="blk c-gasto"><div class="bh"><h3>Inventario</h3></div><div class="an-k"><div><small>Valor de lo que tienes</small><b>${money(VI.valor)}</b></div><div><small>Insumos con costo conocido</small><b>${VI.n}</b></div></div><p class="note">Es el mismo valor que ves en Insumos: existencias × último costo de compra${naranjaOn() ? ' (incluye los costales de naranja)' : ''}. Es dinero detenido: compra lo justo para no inmovilizarlo.</p></div>`;
   h += `<div class="row" style="margin:4px 0 14px"><button type="button" class="btn" id="anaCsv">Descargar análisis (CSV)</button></div>`;
   box.innerHTML = h;
 }
@@ -2701,13 +2702,13 @@ function costoPza(p){
 }
 /* Costo estimado de una pieza de producto (en Ajustes): naranja si lleva + insumos a su costo promedio. */
 function prodCostoHtml(p){
-  if(+p.costo>0){ const u = p.precio-p.costo; return `Tu costo por pieza ${money(p.costo)} · utilidad ≈ <b>${money(u)}</b>${p.precio>0 ? ' ('+(u*100/p.precio).toFixed(0)+'%)' : ''}.`; }
+  if(+p.costo>0){ const u = p.precio-p.costo; return `Tu costo por pieza ${money(p.costo)} · utilidad ≈ <b>${money(u)}</b>${p.precio>0 ? ' ('+(u*100/p.precio).toFixed(0)+'% de margen por pieza)' : ''}.`; }
   const porL = naranjaPorLitroTotal(), nar = lnarP(p)>0 ? (porL===null ? null : lnarP(p)*porL) : 0, falta = [];
   let ins = 0;
   const up = usoP(p); Object.keys(up).forEach(k=>{ const c = costoPieza(k), i = insu(k); if(c===null){ if(i) falta.push(i.nombre.toLowerCase()); } else ins += up[k]*c; });
   if(nar===null) return 'Costo estimado: aún no hay costales de naranja terminados para calcularlo.';
   const tot = nar+ins, u = p.precio-tot;
-  return `Costo estimado por pieza ≈ <b>${money(tot)}</b> (naranja ${money(nar)} · insumos ${money(ins)}) · utilidad ≈ <b>${money(u)}</b>${p.precio>0 ? ' ('+(u*100/p.precio).toFixed(0)+'%)' : ''}.${falta.length ? ' Sin costo de compra: '+esc(falta.join(', '))+'.' : ''}`;
+  return `Costo estimado por pieza ≈ <b>${money(tot)}</b> (naranja ${money(nar)} · insumos ${money(ins)}) · utilidad ≈ <b>${money(u)}</b>${p.precio>0 ? ' ('+(u*100/p.precio).toFixed(0)+'% de margen por pieza)' : ''}.${falta.length ? ' Sin costo de compra: '+esc(falta.join(', '))+'.' : ''}`;
 }
 /* Costo de lo vendido = naranja por litro (solo productos que la llevan) + insumos a su costo promedio de compra
    + merma (repartida entre los productos que usan ese insumo). */
@@ -2759,7 +2760,7 @@ function renderCosto(){
   let h = `<dl class="stats mb14">
     <div><dt>Ventas por producto</dt><dd>${money(T.v)}</dd></div>
     <div><dt>Costo total de lo vendido</dt><dd>${money(cT)}</dd></div>
-    <div><dt>Utilidad bruta</dt><dd class="${uT>=0?'pos':'neg'}">${uT<0?'−':''}${money(Math.abs(uT))}${T.v>0 ? ' · margen '+(uT*100/T.v).toFixed(0)+'%' : ''}</dd></div>
+    <div><dt>Utilidad bruta</dt><dd class="${uT>=0?'pos':'neg'}">${uT<0?'−':''}${money(Math.abs(uT))}${T.v>0 ? ' · margen bruto '+(uT*100/T.v).toFixed(0)+'%' : ''}</dd></div>
     <div><dt>Costo por litro vendido</dt><dd>${litros>0 ? money(cT/litros) : '—'}</dd></div>${conMer ? `
     <div><dt>Merma incluida en el costo</dt><dd>${money(mermaTot)}</dd></div>` : ''}
   </dl>`;
@@ -4452,7 +4453,7 @@ function diagDatos(){
   ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
   ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
   ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
-  ok('Versión', true, 'v64 · '+new Date().toLocaleString('es-MX'));
+  ok('Versión', true, 'v66 · '+new Date().toLocaleString('es-MX'));
   return R;
 }
 function diagAbrir(){
