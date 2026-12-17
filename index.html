@@ -1038,6 +1038,21 @@
   .jorb.sec{background:var(--chip);color:var(--text);border:1.5px solid var(--line)}
   .jorb.cer{background:#2563eb;color:#fff}
 
+  /* ===== v73 ===== */
+  .jorrow{display:flex;align-items:center;gap:6px;margin:-4px 0 12px}
+  .jorrow .jorp{margin:0}
+  .jorp .jt{font-variant-numeric:tabular-nums;letter-spacing:.02em;min-width:5.1em;text-align:left}
+  .jork,.jore{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;min-height:32px;margin:0;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:.74rem;font-weight:650;line-height:1;cursor:pointer;white-space:nowrap;-webkit-appearance:none;appearance:none;touch-action:manipulation}
+  .jork{padding:0 11px} .jork[hidden]{display:none}
+  .jork:not(:disabled):active{transform:scale(.96)}
+  .jork:disabled{cursor:default;border-color:transparent;padding:0 4px}
+  .jork.p{color:var(--warn);border-color:var(--warn)}
+  .jore{width:32px;min-width:32px;padding:0} .jore.lbl{width:auto;padding:0 11px}
+  .jrow{display:grid;grid-template-columns:1fr 1fr 40px;gap:8px 8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}
+  .jrow .jk{grid-column:1/-1;justify-self:start}
+  .jrow label{display:flex;flex-direction:column;gap:3px;font-size:.74rem;color:var(--muted);min-width:0}
+  .jrow input[type=time]{box-sizing:border-box;width:100%;min-width:0;min-height:42px;padding:6px 8px;font-size:.95rem}
+  .calx.small{width:36px;min-width:36px;max-width:36px;height:36px;min-height:36px;max-height:36px;font-size:.85rem;align-self:end;margin-bottom:3px}
   /* ===== v72 ===== */
   .caln{position:absolute;left:0;right:0;top:50%;margin-top:-2px;text-align:center;font-weight:800;font-size:.72rem;line-height:1;font-family:inherit;color:var(--on-accent);pointer-events:none}
   .calico{position:relative}
@@ -1181,9 +1196,10 @@
   <section class="view" id="v-hoy" hidden>
     <div class="hoygrid"><div class="hoymain">
     <div class="vhead">
-      <div class="vtit"><h2 id="hoyTit"></h2><p class="muted" id="hoySub" hidden></p><button type="button" class="jorp" id="jorBtn" hidden></button></div>
+      <div class="vtit"><h2 id="hoyTit"></h2><p class="muted" id="hoySub" hidden></p></div>
       <div class="row" style="gap:6px"><button type="button" class="btn small" id="diaPrev" aria-label="Día anterior">‹</button><button type="button" class="calico" id="calAbrir" aria-label="Abrir calendario" title="Calendario"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5.5h14a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2Z" fill="currentColor" opacity=".22"/><path d="M5 5.5h14a2 2 0 0 1 2 2V10H3V7.5a2 2 0 0 1 2-2Z" fill="currentColor"/><rect x="3" y="3" width="18" height="18" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2.5v3.2M16 2.5v3.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span class="caln" id="calDia">1</span></button><label class="dateico" title="Elegir fecha"><svg class="ic" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><input type="date" id="dia" aria-label="Elegir fecha de trabajo"></label><button type="button" class="btn small" id="diaNext" aria-label="Día siguiente">›</button><button type="button" class="btn small" id="diaHoy" hidden>Hoy</button></div>
     </div>
+        <div class="jorrow"><button type="button" class="jorp" id="jorBtn" hidden></button><button type="button" class="jork" id="jorK" hidden></button><button type="button" class="jore" id="jorEd" aria-label="Editar horas trabajadas" title="Editar horas"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="M13.5 6.5l4 4"/></svg><span id="jorEdT"></span></button></div>
     <div class="welcome" id="welcome" hidden role="note"><div class="wtxt"><b>¡Bienvenido!</b> Aquí registras las ventas, gastos, merma y fiado del día, y el calendario y Resumen te muestran cómo vas. Empieza en <b>Ajustes → Negocio</b> con tus productos y precios. <button type="button" class="linkbtn" id="welGuia">Ver la guía completa</button></div><button type="button" class="x" id="welClose" aria-label="Cerrar mensaje de inicio">✕</button></div>
     <div class="welcome" id="loginAviso" hidden role="note"><div class="wtxt"><b>☁️ Guarda tus datos en la nube.</b> Inicia sesión para no perderlos y usar la app en otros dispositivos. <button type="button" class="linkbtn" id="laIr">Iniciar sesión o crear cuenta</button></div><button type="button" class="x" id="laX" aria-label="Cerrar aviso">✕</button></div>
     <div id="hoyAlerta"></div>
@@ -1195,6 +1211,14 @@
       <button type="button" class="qbtn g" data-sheet="sheetGasto"><span class="qic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="qtx"><b>Gastos</b><small id="qbG">—</small></span></button>
       <button type="button" class="qbtn m" data-sheet="sheetMerma"><span class="qic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><span class="qtx"><b>Merma</b><small id="qbM">—</small></span></button>
       <button type="button" class="qbtn f" data-sheet="sheetFiado"><span class="qic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M9 9h6M9 13h4"/></svg></span><span class="qtx"><b>Fiado</b><small id="qbF">—</small></span></button>
+    </div>
+    <div class="fsheet qsh" id="sheetJor" role="dialog" aria-modal="true" aria-label="Horas trabajadas">
+      <div class="shhead"><div><h3>Horas trabajadas</h3><p class="sub" id="jorDiaT"></p></div><button type="button" class="calx" data-sx aria-label="Cerrar">✕</button></div>
+      <div class="shbody">
+        <div id="jorLista"></div>
+        <div class="row" style="margin-top:8px"><button type="button" class="btn" id="jorAdd">＋ Agregar tramo</button></div>
+        <p class="note" id="jorNota" style="margin-top:8px">Cada tramo es un periodo de trabajo: «Preparar» (antes de abrir) o «Vender». Las horas del día son la suma de todos los tramos. Para un tramo en curso deja el fin vacío.</p>
+      </div>
     </div>
     <div class="fsheet qsh" id="sheetVenta" role="dialog" aria-modal="true" aria-label="Venta rápida">
       <div class="shhead"><div><h3>Venta rápida</h3></div><button type="button" class="calx" data-sx aria-label="Cerrar">✕</button></div>
@@ -2050,7 +2074,10 @@ const cleanCuentas = arr => (Array.isArray(arr) ? arr : []).slice(0,20).map(c=>{
 }).filter(Boolean);
 aj.cuentas = Array.isArray(_ajSaved.cuentas) ? cleanCuentas(_ajSaved.cuentas)
   : (isFecha(aj.objFecha) ? cleanCuentas([{nombre:aj.objNombre, fecha:aj.objFecha, monto:aj.meta}]) : []);
-const cleanJor = o => { const r = {}; if(o && typeof o==='object') Object.keys(o).filter(isFecha).sort().slice(-400).forEach(f=>{ const v = o[f]; if(!v || !(+v.a>1e12)) return; const e = {a:Math.round(+v.a)}; if(+v.c>+v.a) e.c = Math.round(+v.c); r[f] = e; }); return r; };
+const cleanJor = o => { const r = {}; if(o && typeof o==='object') Object.keys(o).filter(isFecha).sort().slice(-400).forEach(f=>{
+  const v = o[f], L = Array.isArray(v && v.s) ? v.s : (v && +v.a>1e12 ? [v] : []);
+  const t = L.map(x=>{ if(!x || !(+x.a>1e12)) return null; const e = {a:Math.round(+x.a), k:x.k==='p' ? 'p' : 'v'}; if(+x.c>+x.a) e.c = Math.round(+x.c); return e; }).filter(Boolean).slice(0,24);
+  if(t.length) r[f] = {s:t}; }); return r; };
 aj.jor = cleanJor(_ajSaved.jor);
 if(!Array.isArray(aj.dias)) aj.dias = [1,2,3,4,5,6];
 if(typeof aj.nombre!=='string') aj.nombre = ''; aj.nombre = aj.nombre.slice(0,30);
@@ -2359,15 +2386,83 @@ function renderComoVoy(){
     L.push(['💡',`Escribe el <b>costo por pieza</b> de tus productos (Ajustes → Negocio) para ver cuánto deja cada uno. <button type="button" class="linkbtn" data-go="ajustes">Ir a Ajustes</button>`]); }
   ul.innerHTML = L.map(([i,t])=>`<li><span class="cvi" aria-hidden="true">${i}</span><span>${t}</span></li>`).join(''); box.hidden = false;
 }
+/* ===== Jornada: cronómetro con tramos (preparar / vender) ===== */
+const crono = ms => { const t = Math.max(0,Math.floor(ms/1000)), p = n=>String(n).padStart(2,'0'); return p(Math.floor(t/3600))+':'+p(Math.floor(t/60)%60)+':'+p(t%60); };
+const jorDia = f => (aj.jor && aj.jor[f] && aj.jor[f].s) || [];
+const jorAbierta = f => jorDia(f).find(x=>!x.c);
+const jorTotal = (f, ahora) => jorDia(f).reduce((a,x)=>a+((x.c||ahora||x.a)-x.a),0);
+const ICO_PLAY = '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>', ICO_STOP = '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
 function renderJor(){
   const b = $('jorBtn'); if(!b) return;
-  const f = hoy(), j = (aj.jor||{})[f];
-  if(dia!==f){ const o = (aj.jor||{})[dia]; b.hidden = !(o && o.c); if(o && o.c){ b.disabled = true; b.className = 'jorp ok'; b.innerHTML = '<i class="jd"></i>'+hm(o.a)+'–'+hm(o.c)+' · '+durTxt(o.c-o.a); } return; }
-  b.hidden = false; b.disabled = false;
-  if(!j){ b.className = 'jorp'; b.innerHTML = '<i class="jd"></i>Abrir jornada'; b.title = 'Marca cuando abres el negocio'; }
-  else if(!j.c){ b.className = 'jorp on'; b.innerHTML = '<i class="jd"></i>'+durTxt(Date.now()-j.a)+' · Cerrar'; b.title = 'Abierto desde '+hm(j.a)+'. Toca para cerrar'; }
-  else { b.className = 'jorp ok'; b.innerHTML = '<i class="jd"></i>'+hm(j.a)+'–'+hm(j.c)+' · '+durTxt(j.c-j.a); b.title = 'Toca para reabrir'; }
+  const f = hoy(), esHoy = dia===f, ab = esHoy ? jorAbierta(f) : null, now = Date.now();
+  b.hidden = !esHoy; $('jorK').hidden = true;
+  const tot = jorTotal(dia, now);
+  $('jorEdT').textContent = !esHoy && tot ? durTxt(tot) : '';
+  $('jorEd').classList.toggle('lbl', !esHoy && !!tot);
+  if(!esHoy) return;
+  const k = ab ? ab.k : (aj.jorKind==='p' ? 'p' : 'v'), key = (ab ? 'on' : 'off')+k;
+  if(b.dataset.key!==key){
+    b.dataset.key = key; b.className = 'jorp'+(ab ? ' on' : '');
+    b.innerHTML = (ab ? ICO_STOP : ICO_PLAY)+'<span class="jt"></span>';
+    b.title = ab ? 'Detener el cronómetro' : (k==='p' ? 'Iniciar preparación' : 'Iniciar venta');
+    b.setAttribute('aria-label', b.title);
+  }
+  b.querySelector('.jt').textContent = crono(tot);
+  const kb = $('jorK');
+  if(ab && ab.k==='p'){ kb.hidden = false; kb.textContent = 'Pasar a vender →'; kb.dataset.m = 'pasar'; }
+  else if(!ab){ kb.hidden = false; kb.textContent = k==='p' ? 'Preparando' : 'Vendiendo'; kb.dataset.m = 'tipo'; }
+  else { kb.hidden = false; kb.textContent = 'Vendiendo'; kb.dataset.m = 'fijo'; }
+  kb.disabled = kb.dataset.m==='fijo'; kb.classList.toggle('p', k==='p');
 }
+const hmIn = t => { const d = new Date(t); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
+const hmMs = (f, v) => { const m = /^(\d{1,2}):(\d{2})/.exec(v||''); if(!m) return NaN; const d = parseD(f); d.setHours(+m[1], +m[2], 0, 0); return d.getTime(); };
+function jorEditor(){
+  const f = dia, S = jorDia(f);
+  $('jorDiaT').textContent = cap(parseD(f).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}));
+  $('jorLista').innerHTML = S.length ? S.map((x,i)=>`<div class="jrow" data-i="${i}"><div class="seg mseg jk" role="group" aria-label="Tipo de tramo"><button type="button" data-k="p" class="${x.k==='p'?'on':''}">Preparar</button><button type="button" data-k="v" class="${x.k!=='p'?'on':''}">Vender</button></div><label>Inicio<input type="time" class="ji" value="${hmIn(x.a)}" data-o="${x.a}"></label><label>Fin<input type="time" class="jf" value="${x.c ? hmIn(x.c) : ''}" data-o="${x.c||''}" ${x.c?'':'placeholder="en curso"'}></label><button type="button" class="calx small" data-jdel aria-label="Quitar tramo">✕</button></div>`).join('') : '<p class="empty">Sin horas registradas este día. Agrega un tramo o usa el cronómetro de Hoy.</p>';
+  const tot = jorTotal(f, Date.now()), prep = S.filter(x=>x.k==='p').reduce((a,x)=>a+((x.c||Date.now())-x.a),0);
+  $('jorNota').dataset.t = tot;
+}
+function jorGuardar(S){ const f = dia; aj.jor = aj.jor || {}; if(S.length) aj.jor[f] = {s:S.sort((a,b)=>a.a-b.a)}; else delete aj.jor[f]; saveAj(); renderJor(); jorEditor(); if(typeof renderAnalisis==='function' && resTab==='analisis') renderAnalisis(); }
+function jorLeer(){
+  const f = dia, S = [];
+  document.querySelectorAll('#jorLista .jrow').forEach(r=>{
+    const k = r.querySelector('.jk .on'), ii = r.querySelector('.ji'), ff = r.querySelector('.jf');
+    let a = hmMs(f, ii.value), c = ff.value ? hmMs(f, ff.value) : NaN;
+    if(!Number.isFinite(a)) a = +ii.dataset.o; if(ii.value===hmIn(+ii.dataset.o)) a = +ii.dataset.o;
+    if(ff.value && ff.value===hmIn(+ff.dataset.o)) c = +ff.dataset.o;
+    if(!Number.isFinite(c) || ff.value==='') c = undefined; else if(c<=a) c += 864e5;
+    const e = {a, k: k && k.dataset.k==='p' ? 'p' : 'v'}; if(c) e.c = c; S.push(e);
+  });
+  jorGuardar(S);
+}
+document.addEventListener('click', e=>{
+  const f = hoy();
+  if(e.target.closest('#jorBtn')){
+    aj.jor = aj.jor || {}; aj.jor[f] = aj.jor[f] || {s:[]}; const ab = jorAbierta(f), now = Date.now();
+    if(ab){ ab.c = Math.max(now, ab.a+1000); toast('Detenido · hoy '+crono(jorTotal(f,now))); }
+    else { const k = aj.jorKind==='p' ? 'p' : 'v'; aj.jor[f].s.push({a:now, k}); toast(k==='p' ? 'Preparación iniciada' : 'Venta iniciada'); }
+    saveAj(); renderJor(); if(resTab==='analisis') try{ renderAnalisis(); }catch(_){} return;
+  }
+  const kb = e.target.closest('#jorK');
+  if(kb){
+    const ab = jorAbierta(f), now = Date.now();
+    if(ab && ab.k==='p'){ ab.c = Math.max(now, ab.a+1000); aj.jor[f].s.push({a:ab.c, k:'v'}); toast('Vendiendo · preparación '+durTxt(ab.c-ab.a)); }
+    else if(!ab){ aj.jorKind = aj.jorKind==='p' ? 'v' : 'p'; }
+    saveAj(); renderJor(); return;
+  }
+  if(e.target.closest('#jorEd')){ jorEditor(); fsAbrir($('sheetJor')); return; }
+  if(e.target.closest('#jorAdd')){
+    const S = jorDia(dia).map(x=>({...x})), last = S.length ? S[S.length-1] : null;
+    const a = last && last.c ? last.c : (dia===f ? Date.now()-36e5 : hmMs(dia,'09:00'));
+    S.push({a, c:a+36e5, k:'v'}); jorGuardar(S); return;
+  }
+  const kk = e.target.closest('#jorLista .jk button'); if(kk){ kk.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===kk)); jorLeer(); return; }
+  const del = e.target.closest('#jorLista [data-jdel]'); if(del){ const S = jorDia(dia).map(x=>({...x})); S.splice(+del.closest('.jrow').dataset.i,1); jorGuardar(S); }
+});
+document.addEventListener('change', e=>{ if(e.target.closest('#jorLista') && e.target.matches('input')) jorLeer(); });
+let jorN = 0;
+setInterval(()=>{ try{ if(document.hidden) return; if(jorAbierta(hoy()) || (++jorN%120===0)) renderJor(); }catch(_){} }, 250);
 function renderHoyBtns(list){
   const ing = list.filter(r=>r.tipo==='Ingreso'), v = ing.reduce((a,r)=>a+r.monto,0), pz = ing.filter(r=>r.prod).reduce((a,r)=>a+(r.cant||0),0);
   $('qbV').textContent = ing.length ? money(v)+(pz ? ' · '+fmtN(pz)+' '+pl(pz,'pza','pzas') : '') : 'Sin ventas aún';
@@ -2797,7 +2892,7 @@ function horasPorDia(list){
   });
   Object.values(m).forEach(o=>{ o.h = Math.max(1,(o.fin-o.ini)/36e5); });
   const fs = new Set(list.map(r=>r.fecha)), J = aj.jor || {};
-  Object.keys(J).forEach(f=>{ const j = J[f]; if(j && j.c>j.a && fs.has(f)) m[f] = {ini:j.a, fin:j.c, h:Math.max(1/12,(j.c-j.a)/36e5), man:true}; });
+  Object.keys(J).forEach(f=>{ const S = (J[f] && J[f].s) || []; if(!S.length || S.some(x=>!x.c) || !fs.has(f)) return; const tot = S.reduce((a,x)=>a+x.c-x.a,0); m[f] = {ini:Math.min(...S.map(x=>x.a)), fin:Math.max(...S.map(x=>x.c)), h:Math.max(1/12,tot/36e5), man:true}; });
   return m;
 }
 function horasCard(list){
@@ -3932,7 +4027,7 @@ $('archivo').addEventListener('change', e=>{
         aj.fondoFijo = a.fondoFijo===true;
         aj.fondoCaja = (a.fondoCaja!==undefined && Number.isFinite(+a.fondoCaja) && +a.fondoCaja>=0) ? String(a.fondoCaja) : '';
         if(typeof a.calcFreq==='boolean') aj.calcFreq = a.calcFreq;
-        aj.jor = cleanJor(a.jor);
+        aj.jor = cleanJor(a.jor); aj.jorKind = a.jorKind==='p' ? 'p' : 'v';
         ['pct','meta','metaMes'].forEach(k=>{ if(a[k]==='' || (a[k]!==undefined && a[k]!==null && Number.isFinite(+a[k]))) aj[k] = a[k]; });
         if(typeof a.objFecha==='string' && (a.objFecha==='' || isFecha(a.objFecha))) aj.objFecha = a.objFecha;
         aj.cuentas = Array.isArray(a.cuentas) ? cleanCuentas(a.cuentas) : (isFecha(a.objFecha) ? cleanCuentas([{nombre:a.objNombre, fecha:a.objFecha, monto:a.meta}]) : []);
@@ -4822,7 +4917,7 @@ function diagDatos(){
   ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
   ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
   ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
-  ok('Versión', true, 'v72 · '+new Date().toLocaleString('es-MX'));
+  ok('Versión', true, 'v73 · '+new Date().toLocaleString('es-MX'));
   return R;
 }
 function diagAbrir(){
