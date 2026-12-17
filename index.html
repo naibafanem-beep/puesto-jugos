@@ -1037,6 +1037,42 @@
   .jorb{flex:0 0 auto;box-sizing:border-box;min-width:92px;height:42px;padding:0 18px;margin:0;border-radius:99px;border:0;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:700;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation}
   .jorb.sec{background:var(--chip);color:var(--text);border:1.5px solid var(--line)}
   .jorb.cer{background:#2563eb;color:#fff}
+
+  /* ===== v72 ===== */
+  .caln{position:absolute;left:0;right:0;top:50%;margin-top:-2px;text-align:center;font-weight:800;font-size:.72rem;line-height:1;font-family:inherit;color:var(--on-accent);pointer-events:none}
+  .calico{position:relative}
+  .vtit{min-width:0}
+  .jorp{display:inline-flex;align-items:center;gap:7px;box-sizing:border-box;height:32px;min-height:32px;padding:0 13px 0 10px;margin:6px 0 0;border-radius:99px;border:1.5px solid var(--line);background:var(--chip);color:var(--text);font:inherit;font-size:.8rem;font-weight:650;line-height:1;cursor:pointer;white-space:nowrap;-webkit-appearance:none;appearance:none;touch-action:manipulation;font-variant-numeric:tabular-nums;max-width:100%}
+  .jorp[hidden]{display:none}
+  .jorp .jd{flex:0 0 auto;width:9px;height:9px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box}
+  .jorp.on{background:#2563eb;border-color:#2563eb;color:#fff}
+  .jorp.on .jd{background:#fff;border-color:#fff;animation:jdp 1.6s ease-in-out infinite}
+  .jorp.ok{background:transparent;color:var(--muted)} .jorp.ok .jd{background:var(--c2);border-color:var(--c2)}
+  .jorp:disabled{cursor:default}
+  @keyframes jdp{0%,100%{opacity:1}50%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.jorp.on .jd{animation:none}}
+  /* caja compacta */
+  .caja{padding:10px 14px !important;margin-bottom:12px !important}
+  .cesp small{display:flex;align-items:center;gap:6px}
+  .cesp small .eye{flex:0 0 auto;box-sizing:border-box;width:28px !important;min-width:28px !important;max-width:28px !important;height:28px !important;min-height:28px !important;max-height:28px !important;margin:-3px 0 -3px 0}
+  .cesp small .eye svg{width:16px;height:16px}
+  .cesp b{font-size:1.75rem !important}
+  .cleft .cmini{margin-top:2px;gap:3px}
+  .cesp2 .calcbtn{width:64px;min-width:64px;max-width:64px;height:64px;min-height:64px;max-height:64px;margin:0 2px 0 0;border-radius:20px}
+  /* botones cuadrados de Hoy */
+  .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+  .qbtn{box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;width:100%;min-width:0;aspect-ratio:1/1;padding:14px;margin:0;text-align:left;border-radius:22px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--e1);color:var(--text);font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation;overflow:hidden}
+  .qbtn:active{transform:scale(.97);box-shadow:none}
+  .qic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--chip)}
+  .qic svg{width:28px;height:28px}
+  .qbtn.v .qic{color:var(--c1)} .qbtn.g .qic{color:var(--gas)} .qbtn.m .qic{color:var(--warn)} .qbtn.f .qic{color:var(--c3)}
+  .qtx{display:block;min-width:0;max-width:100%}
+  .qtx b{display:block;font-size:1.15rem;font-weight:700;line-height:1.15}
+  .qtx small{display:block;margin-top:3px;color:var(--muted);font-size:.8rem;line-height:1.25;overflow-wrap:anywhere}
+  .shbody{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 6px}
+  @media (max-width:999px){ .fsheet.qsh{bottom:auto;height:auto;max-height:calc(100% - 20px)} }
+  @media (min-width:700px){ .qgrid{max-width:480px} }
+  @media (max-width:360px){ .qbtn{padding:11px;border-radius:18px} .qic{width:44px;height:44px;border-radius:13px} .qtx b{font-size:1.02rem} .qtx small{font-size:.74rem} }
   /* ===== v67 ===== */
   .ccsub{display:flex;align-items:center;gap:8px;margin-top:2px;min-width:0}
   .ccsub small{color:var(--muted);font-size:.78rem;white-space:nowrap}
@@ -1145,39 +1181,48 @@
   <section class="view" id="v-hoy" hidden>
     <div class="hoygrid"><div class="hoymain">
     <div class="vhead">
-      <div><h2 id="hoyTit"></h2><p class="muted" id="hoySub" hidden></p></div>
-      <div class="row" style="gap:6px"><button type="button" class="btn small" id="diaPrev" aria-label="Día anterior">‹</button><button type="button" class="calico" id="calAbrir" aria-label="Abrir calendario" title="Calendario"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5.5h14a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2Z" fill="currentColor" opacity=".22"/><path d="M5 5.5h14a2 2 0 0 1 2 2V10H3V7.5a2 2 0 0 1 2-2Z" fill="currentColor"/><rect x="3" y="3" width="18" height="18" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2.5v3.2M16 2.5v3.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><text id="calDia" x="12" y="17.6" text-anchor="middle" font-size="7.6" font-weight="800" fill="currentColor" font-family="system-ui,sans-serif">1</text></svg></button><label class="dateico" title="Elegir fecha"><svg class="ic" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><input type="date" id="dia" aria-label="Elegir fecha de trabajo"></label><button type="button" class="btn small" id="diaNext" aria-label="Día siguiente">›</button><button type="button" class="btn small" id="diaHoy" hidden>Hoy</button></div>
+      <div class="vtit"><h2 id="hoyTit"></h2><p class="muted" id="hoySub" hidden></p><button type="button" class="jorp" id="jorBtn" hidden></button></div>
+      <div class="row" style="gap:6px"><button type="button" class="btn small" id="diaPrev" aria-label="Día anterior">‹</button><button type="button" class="calico" id="calAbrir" aria-label="Abrir calendario" title="Calendario"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5.5h14a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2Z" fill="currentColor" opacity=".22"/><path d="M5 5.5h14a2 2 0 0 1 2 2V10H3V7.5a2 2 0 0 1 2-2Z" fill="currentColor"/><rect x="3" y="3" width="18" height="18" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2.5v3.2M16 2.5v3.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span class="caln" id="calDia">1</span></button><label class="dateico" title="Elegir fecha"><svg class="ic" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><input type="date" id="dia" aria-label="Elegir fecha de trabajo"></label><button type="button" class="btn small" id="diaNext" aria-label="Día siguiente">›</button><button type="button" class="btn small" id="diaHoy" hidden>Hoy</button></div>
     </div>
     <div class="welcome" id="welcome" hidden role="note"><div class="wtxt"><b>¡Bienvenido!</b> Aquí registras las ventas, gastos, merma y fiado del día, y el calendario y Resumen te muestran cómo vas. Empieza en <b>Ajustes → Negocio</b> con tus productos y precios. <button type="button" class="linkbtn" id="welGuia">Ver la guía completa</button></div><button type="button" class="x" id="welClose" aria-label="Cerrar mensaje de inicio">✕</button></div>
     <div class="welcome" id="loginAviso" hidden role="note"><div class="wtxt"><b>☁️ Guarda tus datos en la nube.</b> Inicia sesión para no perderlos y usar la app en otros dispositivos. <button type="button" class="linkbtn" id="laIr">Iniciar sesión o crear cuenta</button></div><button type="button" class="x" id="laX" aria-label="Cerrar aviso">✕</button></div>
     <div id="hoyAlerta"></div>
-    <div class="caja" id="cajaBox">
-      <div class="bh"><h3>Caja</h3><button type="button" class="eye" id="privBtn" aria-pressed="false" aria-label="Ocultar montos" title="Ocultar o mostrar montos"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-      <div class="cesp2"><div class="cleft"><div class="cesp"><small>Debe haber en caja</small><b id="cEsp">$0.00</b></div><div class="cmini"><span class="cvt">Ventas cobradas <b id="cVent">$0.00</b></span><label class="cfond"><span>Fondo</span><span class="cinp"><i>$</i><input type="number" id="cFondo" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Fondo de cambio de este día"></span><span class="cfx" id="cFondoX" hidden>$∗</span></label></div></div><button type="button" class="calcbtn" id="calcBtn" aria-label="Abrir calculadora de ventas" title="Calculadora de ventas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></button></div>
+    <div class="caja" id="cajaBox" role="group" aria-label="Caja">
+      <div class="cesp2"><div class="cleft"><div class="cesp"><small>Debe haber en caja <button type="button" class="eye" id="privBtn" aria-pressed="false" aria-label="Ocultar montos" title="Ocultar o mostrar montos"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></small><b id="cEsp">$0.00</b></div><div class="cmini"><span class="cvt">Ventas cobradas <b id="cVent">$0.00</b></span><label class="cfond"><span>Fondo</span><span class="cinp"><i>$</i><input type="number" id="cFondo" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Fondo de cambio de este día"></span><span class="cfx" id="cFondoX" hidden>$∗</span></label></div></div><button type="button" class="calcbtn" id="calcBtn" aria-label="Abrir calculadora de ventas" title="Calculadora de ventas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></button></div>
     </div>
-    <div class="jor" id="jorBox" hidden>
-      <div class="jort"><small id="jorSub">Jornada de hoy</small><b id="jorTxt">—</b></div>
-      <button type="button" class="jorb" id="jorBtn">Abrir</button>
+    <div class="qgrid" id="qGrid">
+      <button type="button" class="qbtn v" data-sheet="sheetVenta"><span class="qic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="qtx"><b>Ventas</b><small id="qbV">—</small></span></button>
+      <button type="button" class="qbtn g" data-sheet="sheetGasto"><span class="qic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="qtx"><b>Gastos</b><small id="qbG">—</small></span></button>
+      <button type="button" class="qbtn m" data-sheet="sheetMerma"><span class="qic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><span class="qtx"><b>Merma</b><small id="qbM">—</small></span></button>
+      <button type="button" class="qbtn f" data-sheet="sheetFiado"><span class="qic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M9 9h6M9 13h4"/></svg></span><span class="qtx"><b>Fiado</b><small id="qbF">—</small></span></button>
     </div>
-    <div class="blk c-venta">
-      <h3>Venta rápida</h3>
-      <div class="tiles" id="tiles"></div>
-      <p class="note" id="tilesNota" style="margin-top:8px"></p>
+    <div class="fsheet qsh" id="sheetVenta" role="dialog" aria-modal="true" aria-label="Venta rápida">
+      <div class="shhead"><div><h3>Venta rápida</h3></div><button type="button" class="calx" data-sx aria-label="Cerrar">✕</button></div>
+      <div class="shbody">
+        <div class="tiles" id="tiles"></div>
+        <p class="note" id="tilesNota" style="margin-top:8px"></p>
+      </div>
     </div>
-    <div class="blk c-gasto">
-      <h3>Gasto rápido</h3>
-      <div class="tiles" id="gastoTiles"></div>
-      <p class="note mt8" id="gastoNota"></p>
+    <div class="fsheet qsh" id="sheetGasto" role="dialog" aria-modal="true" aria-label="Gasto rápido">
+      <div class="shhead"><div><h3>Gasto rápido</h3></div><button type="button" class="calx" data-sx aria-label="Cerrar">✕</button></div>
+      <div class="shbody">
+        <div class="tiles" id="gastoTiles"></div>
+        <p class="note mt8" id="gastoNota"></p>
+      </div>
     </div>
-    <div class="blk c-merma">
-      <h3>Merma rápida</h3>
-      <div class="tiles" id="mermaTiles"></div>
-      <p class="note mt8" id="mermaNota"></p>
+    <div class="fsheet qsh" id="sheetMerma" role="dialog" aria-modal="true" aria-label="Merma rápida">
+      <div class="shhead"><div><h3>Merma rápida</h3></div><button type="button" class="calx" data-sx aria-label="Cerrar">✕</button></div>
+      <div class="shbody">
+        <div class="tiles" id="mermaTiles"></div>
+        <p class="note mt8" id="mermaNota"></p>
+      </div>
     </div>
-    <div class="blk c-fiado" id="fiadoBox" hidden>
-      <div class="bh"><h3>Fiado</h3><span class="sub" id="fiadoTot"></span></div>
-      <datalist id="fCliList"></datalist>
-      <div id="fiadoLista"></div>
+    <div class="fsheet qsh" id="sheetFiado" role="dialog" aria-modal="true" aria-label="Fiado">
+      <div class="shhead"><div><h3>Fiado</h3><p class="sub" id="fiadoTot"></p></div><button type="button" class="calx" data-sx aria-label="Cerrar">✕</button></div>
+      <div class="shbody">
+        <datalist id="fCliList"></datalist>
+        <div id="fiadoLista"></div>
+      </div>
     </div>
     <div class="blk c-venta" id="comoVoy" hidden><div class="bh"><h3>¿Cómo voy?</h3></div><ul class="cvl" id="cvList"></ul></div>
     <div class="blk">
@@ -2315,14 +2360,27 @@ function renderComoVoy(){
   ul.innerHTML = L.map(([i,t])=>`<li><span class="cvi" aria-hidden="true">${i}</span><span>${t}</span></li>`).join(''); box.hidden = false;
 }
 function renderJor(){
-  const box = $('jorBox'); if(!box) return;
-  const f = hoy(), j = (aj.jor||{})[f], esHoy = dia===f;
-  if(!esHoy){ const o = (aj.jor||{})[dia]; box.hidden = !(o && o.c); if(o && o.c){ $('jorSub').textContent = 'Horario de este día'; $('jorTxt').textContent = hm(o.a)+'–'+hm(o.c)+' · '+durTxt(o.c-o.a); $('jorBtn').hidden = true; } return; }
-  box.hidden = false; $('jorBtn').hidden = false;
-  if(!j){ $('jorSub').textContent = 'Jornada de hoy'; $('jorTxt').textContent = 'Sin abrir'; $('jorBtn').textContent = 'Abrir'; $('jorBtn').className = 'jorb'; }
-  else if(!j.c){ $('jorSub').textContent = 'Abierto desde '+hm(j.a); $('jorTxt').textContent = durTxt(Date.now()-j.a); $('jorBtn').textContent = 'Cerrar'; $('jorBtn').className = 'jorb cer'; }
-  else { $('jorSub').textContent = 'Cerrado · '+hm(j.a)+'–'+hm(j.c); $('jorTxt').textContent = durTxt(j.c-j.a); $('jorBtn').textContent = 'Reabrir'; $('jorBtn').className = 'jorb sec'; }
+  const b = $('jorBtn'); if(!b) return;
+  const f = hoy(), j = (aj.jor||{})[f];
+  if(dia!==f){ const o = (aj.jor||{})[dia]; b.hidden = !(o && o.c); if(o && o.c){ b.disabled = true; b.className = 'jorp ok'; b.innerHTML = '<i class="jd"></i>'+hm(o.a)+'–'+hm(o.c)+' · '+durTxt(o.c-o.a); } return; }
+  b.hidden = false; b.disabled = false;
+  if(!j){ b.className = 'jorp'; b.innerHTML = '<i class="jd"></i>Abrir jornada'; b.title = 'Marca cuando abres el negocio'; }
+  else if(!j.c){ b.className = 'jorp on'; b.innerHTML = '<i class="jd"></i>'+durTxt(Date.now()-j.a)+' · Cerrar'; b.title = 'Abierto desde '+hm(j.a)+'. Toca para cerrar'; }
+  else { b.className = 'jorp ok'; b.innerHTML = '<i class="jd"></i>'+hm(j.a)+'–'+hm(j.c)+' · '+durTxt(j.c-j.a); b.title = 'Toca para reabrir'; }
 }
+function renderHoyBtns(list){
+  const ing = list.filter(r=>r.tipo==='Ingreso'), v = ing.reduce((a,r)=>a+r.monto,0), pz = ing.filter(r=>r.prod).reduce((a,r)=>a+(r.cant||0),0);
+  $('qbV').textContent = ing.length ? money(v)+(pz ? ' · '+fmtN(pz)+' '+pl(pz,'pza','pzas') : '') : 'Sin ventas aún';
+  const g = list.filter(r=>r.tipo==='Gasto'), gt = g.reduce((a,r)=>a+r.monto,0);
+  $('qbG').textContent = g.length ? money(gt)+' · '+g.length+' '+pl(g.length,'gasto','gastos') : 'Sin gastos';
+  const m = inv.ledger.filter(l=>l.tipo==='merma' && l.fecha===dia);
+  $('qbM').textContent = m.length ? m.length+' '+pl(m.length,'registro','registros') : 'Sin merma';
+  const pend = fiadoPend(); $('qbF').textContent = pend.length ? 'Por cobrar '+money(pend.reduce((a,r)=>a+r.monto,0)) : 'Nadie te debe';
+}
+document.addEventListener('click', e=>{
+  const q = e.target.closest('.qbtn'); if(q){ fsAbrir($(q.dataset.sheet)); return; }
+  const x = e.target.closest('.calx[data-sx]'); if(x){ fsCerrar(x.closest('.fsheet')); }
+});
 document.addEventListener('click', e=>{
   if(!e.target.closest('#jorBtn')) return;
   const f = hoy(); aj.jor = aj.jor || {}; const j = aj.jor[f];
@@ -2338,7 +2396,7 @@ function renderHoy(){
   $('dia').value = dia; $('diaHoy').hidden = dia===hoy();
 
   const list = rows.filter(r=>r.fecha===dia);
-  renderCaja(); renderJor(); renderFiado(); showWelcome(); try{ renderComoVoy(); }catch(e){ $('comoVoy').hidden = true; }
+  renderCaja(); renderJor(); renderFiado(); renderHoyBtns(list); showWelcome(); try{ renderComoVoy(); }catch(e){ $('comoVoy').hidden = true; }
   const al = inv.insumos.map(i=>({i, e:estado(i)})).filter(x=>x.e.k==='poco' || x.e.k==='agot');
   let b = '';
   if(al.length) b = `<div class="banner"><span><b>Pocos insumos:</b> ${al.map(x=>esc(x.i.nombre)+' ('+(x.e.k==='agot' ? 'agotado' : fmtN(x.e.s))+')').join(' · ')}</span><button type="button" class="btn small" data-go="insumos">Ver insumos</button></div>`;
@@ -3986,8 +4044,7 @@ function renderFiado(){
   $('fiadoLista').innerHTML = G.length ? G.map(g=>{
     const t = g.l.reduce((a,r)=>a+r.monto,0);
     return `<div class="fgrp"><div class="fhead"><b>${esc(g.n)}</b><span class="mny"><b>${money(t)}</b></span><button type="button" class="btn small primary" data-cobc="${esc(g.n.toLowerCase())}">Cobrar todo</button></div><ul>${g.l.map(r=>`<li><div class="grow">${cap(parseD(r.fecha).toLocaleDateString('es-MX',{day:'numeric',month:'short'}).replace('.',''))} · ${r.prod ? fmtN(r.cant)+' × '+esc(pname(r)) : esc(r.desc||r.cat)}</div><span class="mny">${money(r.monto)}</span>${g.l.length>1 ? `<button type="button" class="btn small" data-cob="${esc(r.id)}">Cobrar</button>` : ''}<button type="button" class="x" data-del="${esc(r.id)}" title="Eliminar" aria-label="Eliminar">✕</button></li>`).join('')}</ul></div>`;
-  }).join('') : '';
-  $('fiadoBox').hidden = !G.length;
+  }).join('') : '<p class="empty">Nadie te debe por ahora. Para fiar, abre la calculadora y activa «Fiado».</p>';
 }
 function cobrar(ids){
   const lista = rows.filter(r=>ids.includes(r.id) && r.fiado && !r.cobro); if(!lista.length) return;
@@ -4765,7 +4822,7 @@ function diagDatos(){
   ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
   ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
   ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
-  ok('Versión', true, 'v71 · '+new Date().toLocaleString('es-MX'));
+  ok('Versión', true, 'v72 · '+new Date().toLocaleString('es-MX'));
   return R;
 }
 function diagAbrir(){
