@@ -1039,6 +1039,13 @@
   .jorb.cer{background:#2563eb;color:#fff}
 
   /* ===== v73 ===== */
+  .jorp{flex:0 0 auto;width:auto;min-width:0;height:36px;min-height:36px;max-height:36px;padding:0 16px 0 13px;gap:9px}
+  .jorp .jic{flex:0 0 auto;display:block;width:0;height:0;margin:0;padding:0;border:0}
+  .jorp .jic.play{border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor;width:0;height:0}
+  .jorp .jic.stop{width:11px;height:11px;border-radius:3px;background:currentColor}
+  .jorp svg{max-width:14px;max-height:14px}
+  .jork,.jore{height:36px;min-height:36px}.jore{width:36px;min-width:36px}
+  .jorrow>*{flex:0 0 auto}
   .jorrow{display:flex;align-items:center;gap:6px;margin:-4px 0 12px}
   .jorrow .jorp{margin:0}
   .jorp .jt{font-variant-numeric:tabular-nums;letter-spacing:.02em;min-width:5.1em;text-align:left}
@@ -1060,8 +1067,8 @@
   .jorp{display:inline-flex;align-items:center;gap:7px;box-sizing:border-box;height:32px;min-height:32px;padding:0 13px 0 10px;margin:6px 0 0;border-radius:99px;border:1.5px solid var(--line);background:var(--chip);color:var(--text);font:inherit;font-size:.8rem;font-weight:650;line-height:1;cursor:pointer;white-space:nowrap;-webkit-appearance:none;appearance:none;touch-action:manipulation;font-variant-numeric:tabular-nums;max-width:100%}
   .jorp[hidden]{display:none}
   .jorp .jd{flex:0 0 auto;width:9px;height:9px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box}
-  .jorp.on{background:#2563eb;border-color:#2563eb;color:#fff}
-  .jorp.on .jd{background:#fff;border-color:#fff;animation:jdp 1.6s ease-in-out infinite}
+  .jorp.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .jorp.on .jd{background:currentColor;border-color:currentColor;animation:jdp 1.6s ease-in-out infinite}
   .jorp.ok{background:transparent;color:var(--muted)} .jorp.ok .jd{background:var(--c2);border-color:var(--c2)}
   .jorp:disabled{cursor:default}
   @keyframes jdp{0%,100%{opacity:1}50%{opacity:.35}}
@@ -2391,7 +2398,7 @@ const crono = ms => { const t = Math.max(0,Math.floor(ms/1000)), p = n=>String(n
 const jorDia = f => (aj.jor && aj.jor[f] && aj.jor[f].s) || [];
 const jorAbierta = f => jorDia(f).find(x=>!x.c);
 const jorTotal = (f, ahora) => jorDia(f).reduce((a,x)=>a+((x.c||ahora||x.a)-x.a),0);
-const ICO_PLAY = '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>', ICO_STOP = '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+const ICO_PLAY = '<i class="jic play" aria-hidden="true"></i>', ICO_STOP = '<i class="jic stop" aria-hidden="true"></i>';
 function renderJor(){
   const b = $('jorBtn'); if(!b) return;
   const f = hoy(), esHoy = dia===f, ab = esHoy ? jorAbierta(f) : null, now = Date.now();
@@ -4917,7 +4924,7 @@ function diagDatos(){
   ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
   ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
   ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
-  ok('Versión', true, 'v73 · '+new Date().toLocaleString('es-MX'));
+  ok('Versión', true, 'v74 · '+new Date().toLocaleString('es-MX'));
   return R;
 }
 function diagAbrir(){
