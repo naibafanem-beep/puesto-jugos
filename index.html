@@ -1235,12 +1235,15 @@
   @media (max-width:360px){ .jpt{font-size:.76rem;padding-right:10px} .vh2 h2{font-size:1.2rem} }
 
   /* v80: paneles que se despliegan debajo de los botones rapidos */
-  .fsheet.qin{position:relative !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;max-width:none !important;width:auto;margin:6px 0 16px !important;transform:none !important;height:auto !important;max-height:none !important;display:none;visibility:visible !important;opacity:1 !important;box-shadow:none !important;border:2px solid var(--qc,var(--c1));border-radius:20px;overflow:visible;z-index:auto;transition:none}
+  .fsheet.qin{position:relative !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;max-width:none !important;width:auto;margin:6px 0 16px !important;transform:none !important;height:auto !important;max-height:none !important;display:none;visibility:visible !important;opacity:1 !important;box-shadow:none !important;border:0;border-radius:20px;overflow:visible;z-index:auto;transition:none}
   .fsheet.qin.open{display:flex;animation:qinA .22s ease-out}
-  .fsheet.qin::before{content:"";position:absolute;top:-9px;left:var(--cx,50%);width:14px;height:14px;margin-left:-7px;background:var(--surface);border-left:2px solid var(--qc,var(--c1));border-top:2px solid var(--qc,var(--c1));transform:rotate(45deg);border-radius:3px 0 0 0}
+  .fsheet.qin::before{content:"";position:absolute;top:-9px;left:var(--cx,50%);width:14px;height:14px;margin-left:-7px;background:var(--surface);transform:rotate(45deg);border-radius:3px 0 0 0}
   .fsheet.qin .shbody{overflow:visible;max-height:none}
   .qbtn:focus,.qbtn:focus-visible,.qbtn.on{outline:none !important}
   @keyframes qinA{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  .fsheet.qin .calx{display:none !important}
+  .xi{display:block;width:14px !important;height:14px !important;min-width:14px;flex:none;pointer-events:none;margin:0 auto}
+  .calx .xi{width:16px !important;height:16px !important}
 </style>
 </head>
 <body>
@@ -1269,8 +1272,8 @@
       <div class="row vnav" style="gap:6px"><button type="button" class="btn small" id="diaPrev" aria-label="Día anterior">‹</button><button type="button" class="calico" id="calAbrir" aria-label="Abrir calendario" title="Calendario"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5.5h14a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2Z" fill="currentColor" opacity=".22"/><path d="M5 5.5h14a2 2 0 0 1 2 2V10H3V7.5a2 2 0 0 1 2-2Z" fill="currentColor"/><rect x="3" y="3" width="18" height="18" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2.5v3.2M16 2.5v3.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span class="caln" id="calDia">1</span></button><label class="dateico" title="Elegir fecha"><svg class="ic" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><input type="date" id="dia" aria-label="Elegir fecha de trabajo"></label><button type="button" class="btn small" id="diaNext" aria-label="Día siguiente">›</button><button type="button" class="btn small" id="diaHoy" hidden>Hoy</button></div>
       <button type="button" class="jork" id="jorK" hidden></button>
     </div>
-    <div class="welcome" id="welcome" hidden role="note"><div class="wtxt"><b>¡Bienvenido!</b> Aquí registras las ventas, gastos, merma y fiado del día, y el calendario y Resumen te muestran cómo vas. Empieza en <b>Ajustes → Negocio</b> con tus productos y precios. <button type="button" class="linkbtn" id="welGuia">Ver la guía completa</button></div><button type="button" class="x" id="welClose" aria-label="Cerrar mensaje de inicio">✕</button></div>
-    <div class="welcome" id="loginAviso" hidden role="note"><div class="wtxt"><b>☁️ Guarda tus datos en la nube.</b> Inicia sesión para no perderlos y usar la app en otros dispositivos. <button type="button" class="linkbtn" id="laIr">Iniciar sesión o crear cuenta</button></div><button type="button" class="x" id="laX" aria-label="Cerrar aviso">✕</button></div>
+    <div class="welcome" id="welcome" hidden role="note"><div class="wtxt"><b>¡Bienvenido!</b> Aquí registras las ventas, gastos, merma y fiado del día, y el calendario y Resumen te muestran cómo vas. Empieza en <b>Ajustes → Negocio</b> con tus productos y precios. <button type="button" class="linkbtn" id="welGuia">Ver la guía completa</button></div><button type="button" class="x" id="welClose" aria-label="Cerrar mensaje de inicio"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <div class="welcome" id="loginAviso" hidden role="note"><div class="wtxt"><b>☁️ Guarda tus datos en la nube.</b> Inicia sesión para no perderlos y usar la app en otros dispositivos. <button type="button" class="linkbtn" id="laIr">Iniciar sesión o crear cuenta</button></div><button type="button" class="x" id="laX" aria-label="Cerrar aviso"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
     <div id="hoyAlerta"></div>
     <div class="caja" id="cajaBox" role="group" aria-label="Caja">
       <div class="cesp2"><div class="cleft"><div class="cesp"><b id="cEsp" title="Debe haber en caja">$0.00</b><button type="button" class="eye" id="privBtn" aria-pressed="false" aria-label="Ocultar montos" title="Ocultar o mostrar montos"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><small class="srl">Debe haber en caja</small></div><div class="cmini"><span class="cvt">Ventas cobradas <b id="cVent">$0.00</b></span><label class="cfond"><span>Fondo</span><span class="cinp"><i>$</i><input type="number" id="cFondo" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Fondo de cambio de este día"></span><span class="cfx" id="cFondoX" hidden>$∗</span></label></div></div><button type="button" class="calcbtn" id="calcBtn" aria-label="Abrir calculadora de ventas" title="Calculadora de ventas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></button></div>
@@ -1282,7 +1285,7 @@
       <button type="button" class="qbtn f" data-sheet="sheetFiado" aria-label="Fiado" title="Fiado"><span class="qic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M9 9h6M9 13h4"/></svg></span><span class="qtx"><b>Fiado</b><small id="qbF">—</small></span></button>
     </div>
     <div class="fsheet qsh" id="sheetJor" role="dialog" aria-modal="true" aria-label="Horas trabajadas">
-      <div class="shhead"><div><h3>Horas trabajadas</h3><p class="sub" id="jorDiaT"></p></div><button type="button" class="calx" data-sx aria-label="Cerrar">✕</button></div>
+      <div class="shhead"><div><h3>Horas trabajadas</h3><p class="sub" id="jorDiaT"></p></div><button type="button" class="calx" data-sx aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
       <div class="shbody">
         <div id="jorLista"></div>
         <div class="row" style="margin-top:8px"><button type="button" class="btn" id="jorAdd">＋ Agregar tramo</button></div>
@@ -1290,28 +1293,28 @@
       </div>
     </div>
     <div class="fsheet qsh" id="sheetVenta" role="dialog" aria-modal="true" aria-label="Venta rápida">
-      <div class="shhead"><div><h3>Venta rápida</h3></div><button type="button" class="calx" data-sx aria-label="Cerrar">✕</button></div>
+      <div class="shhead"><div><h3>Venta rápida</h3></div><button type="button" class="calx" data-sx aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
       <div class="shbody">
         <div class="tiles" id="tiles"></div>
         <p class="note" id="tilesNota" style="margin-top:8px"></p>
       </div>
     </div>
     <div class="fsheet qsh" id="sheetGasto" role="dialog" aria-modal="true" aria-label="Gasto rápido">
-      <div class="shhead"><div><h3>Gasto rápido</h3></div><button type="button" class="calx" data-sx aria-label="Cerrar">✕</button></div>
+      <div class="shhead"><div><h3>Gasto rápido</h3></div><button type="button" class="calx" data-sx aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
       <div class="shbody">
         <div class="tiles" id="gastoTiles"></div>
         <p class="note mt8" id="gastoNota"></p>
       </div>
     </div>
     <div class="fsheet qsh" id="sheetMerma" role="dialog" aria-modal="true" aria-label="Merma rápida">
-      <div class="shhead"><div><h3>Merma rápida</h3></div><button type="button" class="calx" data-sx aria-label="Cerrar">✕</button></div>
+      <div class="shhead"><div><h3>Merma rápida</h3></div><button type="button" class="calx" data-sx aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
       <div class="shbody">
         <div class="tiles" id="mermaTiles"></div>
         <p class="note mt8" id="mermaNota"></p>
       </div>
     </div>
     <div class="fsheet qsh" id="sheetFiado" role="dialog" aria-modal="true" aria-label="Fiado">
-      <div class="shhead"><div><h3>Fiado</h3><p class="sub" id="fiadoTot"></p></div><button type="button" class="calx" data-sx aria-label="Cerrar">✕</button></div>
+      <div class="shhead"><div><h3>Fiado</h3><p class="sub" id="fiadoTot"></p></div><button type="button" class="calx" data-sx aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
       <div class="shbody">
         <datalist id="fCliList"></datalist>
         <div id="fiadoLista"></div>
@@ -1326,7 +1329,7 @@
     <aside class="calpane" id="v-cal" aria-label="Calendario">
     <div class="bh">
       <h2 id="calTit" style="font-size:1.15rem"></h2>
-      <button type="button" class="calx" id="calCerrar" aria-label="Cerrar calendario">✕</button>
+      <button type="button" class="calx" id="calCerrar" aria-label="Cerrar calendario"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
         <div class="row" style="gap:6px">
         <button type="button" class="btn small" id="calPrev" aria-label="Mes anterior">‹</button>
         <button type="button" class="btn small" id="calHoy">Hoy</button>
@@ -1370,11 +1373,11 @@
     </div>
     <div class="rsheets">
       <div class="fsheet rsh" id="sheetIG" role="dialog" aria-modal="true" aria-labelledby="shIGt">
-        <div class="shhead"><div><h3 id="shIGt">Ingresos vs. gastos</h3></div><button type="button" class="calx" id="shIGx" aria-label="Cerrar">✕</button></div>
+        <div class="shhead"><div><h3 id="shIGt">Ingresos vs. gastos</h3></div><button type="button" class="calx" id="shIGx" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
         <div id="chPie"></div>
       </div>
       <div class="fsheet rsh" id="sheetUt" role="dialog" aria-modal="true" aria-labelledby="shUtt">
-        <div class="shhead"><div><h3 id="shUtt">Utilidad acumulada</h3></div><button type="button" class="calx" id="shUtx" aria-label="Cerrar">✕</button></div>
+        <div class="shhead"><div><h3 id="shUtt">Utilidad acumulada</h3></div><button type="button" class="calx" id="shUtx" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
         <div class="seg utchips" id="utChips" role="tablist" aria-label="Rango de días"><button type="button" data-ur="7">7 días</button><button type="button" data-ur="14">14 días</button><button type="button" data-ur="30">Mes</button><button type="button" data-ur="all">Total</button></div>
         <div id="chLinea"></div>
       </div>
@@ -1839,29 +1842,29 @@
 </div></div>
 <div class="mbk" id="mbk"></div>
 <div class="fsheet" id="locSheet" role="dialog" aria-modal="true" aria-labelledby="locTit">
-  <div class="shhead"><div><h3 id="locTit">Mis negocios</h3><p class="sub">Toca un negocio para abrirlo</p></div><button type="button" class="calx" id="locX" aria-label="Cerrar">✕</button></div>
+  <div class="shhead"><div><h3 id="locTit">Mis negocios</h3><p class="sub">Toca un negocio para abrirlo</p></div><button type="button" class="calx" id="locX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
   <div class="locgrid" id="locList"></div>
   <button type="button" class="btn locall" id="locAll">Ver todos mis negocios juntos</button>
 </div>
 <div class="fsheet" id="locAllM" role="dialog" aria-modal="true" aria-labelledby="laTit">
-  <div class="shhead"><div><h3 id="laTit">Todos mis negocios</h3></div><button type="button" class="calx" id="laXc" aria-label="Cerrar">✕</button></div>
+  <div class="shhead"><div><h3 id="laTit">Todos mis negocios</h3></div><button type="button" class="calx" id="laXc" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
   <select id="laPer" aria-label="Periodo" style="margin:0 0 10px"><option value="hoy">Hoy</option><option value="mes" selected>Este mes</option><option value="todo">Todo el historial</option></select>
   <div id="laOut" class="laout"></div>
 </div>
 <div class="fsheet" id="calcM" role="dialog" aria-modal="true" aria-labelledby="ccTit">
-  <div class="shhead"><div><h3 id="ccTit">Calculadora</h3><div class="ccsub"><small id="ccSub"></small><button type="button" class="ccord" id="ccOrd" role="switch" aria-checked="false" title="Ordenar por lo más vendido"><i aria-hidden="true"></i>Más vendidos</button></div></div><div class="fhr"><button type="button" class="linkbtn" id="ccLimp">Limpiar</button><button type="button" class="calx" id="ccX" aria-label="Cerrar calculadora">✕</button></div></div>
+  <div class="shhead"><div><h3 id="ccTit">Calculadora</h3><div class="ccsub"><small id="ccSub"></small><button type="button" class="ccord" id="ccOrd" role="switch" aria-checked="false" title="Ordenar por lo más vendido"><i aria-hidden="true"></i>Más vendidos</button></div></div><div class="fhr"><button type="button" class="linkbtn" id="ccLimp">Limpiar</button><button type="button" class="calx" id="ccX" aria-label="Cerrar calculadora"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
   <div class="cclist" id="ccList"></div>
   <div class="ccfp" id="ccFPanel"><label class="f">¿A quién se le fía? <b>(obligatorio)</b><input type="text" id="ccCli" maxlength="40" placeholder="Nombre del cliente" autocomplete="off"></label></div>
   <div class="ccfoot"><div class="cctotb"><small id="ccPzas">0 piezas</small><b id="ccTot">$0.00</b></div><button type="button" class="ccfbtn" id="ccFtog" role="switch" aria-checked="false">Fiado</button><button type="button" class="btn primary ccreg" id="ccReg" disabled>Registrar</button></div>
 </div>
 <div class="fsheet" id="wizM" role="dialog" aria-modal="true" aria-labelledby="wizT">
-  <div class="shhead"><div><h3 id="wizT">Configura tu negocio</h3><p class="sub" id="wizSub">Paso 1 de 3</p></div><button type="button" class="calx" id="wizX" aria-label="Cerrar asistente">✕</button></div>
+  <div class="shhead"><div><h3 id="wizT">Configura tu negocio</h3><p class="sub" id="wizSub">Paso 1 de 3</p></div><button type="button" class="calx" id="wizX" aria-label="Cerrar asistente"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
   <div class="wizdots" id="wizDots" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wizbody" id="wizBody"></div>
   <div class="wizfoot"><button type="button" class="btn" id="wizBack">Atrás</button><button type="button" class="btn primary" id="wizNext">Siguiente</button></div>
 </div>
 <div class="fsheet" id="diagM" role="dialog" aria-modal="true" aria-labelledby="diagT">
-  <div class="shhead"><div><h3 id="diagT">Diagnóstico</h3><p class="sub">Si algo se ve raro en tu celular, manda esta pantalla.</p></div><button type="button" class="calx" id="diagX" aria-label="Cerrar diagnóstico">✕</button></div>
+  <div class="shhead"><div><h3 id="diagT">Diagnóstico</h3><p class="sub">Si algo se ve raro en tu celular, manda esta pantalla.</p></div><button type="button" class="calx" id="diagX" aria-label="Cerrar diagnóstico"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
   <div class="diagout" id="diagOut"></div>
   <button type="button" class="btn" id="diagCopy">Copiar resultado</button>
 </div>
@@ -1891,12 +1894,12 @@
 <input type="file" id="logoFile" accept="image/*" hidden>
 
 <div class="npop" id="nPop" hidden role="dialog" aria-labelledby="nTit">
-  <h4 title="Arrastra para mover"><span class="grip" aria-hidden="true">⋮⋮</span><span id="nTit">Nota</span><small id="nEstado"></small><button type="button" class="nx" id="nCerrar" aria-label="Cerrar nota">✕</button></h4>
+  <h4 title="Arrastra para mover"><span class="grip" aria-hidden="true">⋮⋮</span><span id="nTit">Nota</span><small id="nEstado"></small><button type="button" class="nx" id="nCerrar" aria-label="Cerrar nota"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></h4>
   <textarea id="notaDia" maxlength="500" rows="3" placeholder="Ej. llovió, evento en la plaza, faltó fruta…"></textarea>
   <div class="nact"><button type="button" class="nlink" id="nBorrar">Borrar nota</button></div>
 </div>
 <div class="npop" id="qPop" hidden role="dialog" aria-labelledby="qTit">
-  <h4><span id="qTit"></span><button type="button" class="nx" id="qX" aria-label="Cerrar">✕</button></h4>
+  <h4><span id="qTit"></span><button type="button" class="nx" id="qX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></h4>
   <form id="qForm" class="qrow"><label for="qVal" id="qLbl"></label><div class="qin"><input type="number" id="qVal" min="0" step="any" inputmode="decimal"><button type="submit" class="btn small primary" id="qOk">Registrar</button></div></form>
 </div>
 <script>
@@ -2491,7 +2494,7 @@ const hmMs = (f, v) => { const m = /^(\d{1,2}):(\d{2})/.exec(v||''); if(!m) retu
 function jorEditor(){
   const f = dia, S = jorDia(f);
   $('jorDiaT').textContent = cap(parseD(f).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}));
-  $('jorLista').innerHTML = S.length ? S.map((x,i)=>`<div class="jrow" data-i="${i}"><div class="seg mseg jk" role="group" aria-label="Tipo de tramo"><button type="button" data-k="p" class="${x.k==='p'?'on':''}">Preparar</button><button type="button" data-k="v" class="${x.k!=='p'?'on':''}">Vender</button></div><label>Inicio<input type="time" class="ji" value="${hmIn(x.a)}" data-o="${x.a}"></label><label>Fin<input type="time" class="jf" value="${x.c ? hmIn(x.c) : ''}" data-o="${x.c||''}" ${x.c?'':'placeholder="en curso"'}></label><button type="button" class="calx small" data-jdel aria-label="Quitar tramo">✕</button></div>`).join('') : '<p class="empty">Sin horas registradas este día. Agrega un tramo o usa el cronómetro de Hoy.</p>';
+  $('jorLista').innerHTML = S.length ? S.map((x,i)=>`<div class="jrow" data-i="${i}"><div class="seg mseg jk" role="group" aria-label="Tipo de tramo"><button type="button" data-k="p" class="${x.k==='p'?'on':''}">Preparar</button><button type="button" data-k="v" class="${x.k!=='p'?'on':''}">Vender</button></div><label>Inicio<input type="time" class="ji" value="${hmIn(x.a)}" data-o="${x.a}"></label><label>Fin<input type="time" class="jf" value="${x.c ? hmIn(x.c) : ''}" data-o="${x.c||''}" ${x.c?'':'placeholder="en curso"'}></label><button type="button" class="calx small" data-jdel aria-label="Quitar tramo"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>`).join('') : '<p class="empty">Sin horas registradas este día. Agrega un tramo o usa el cronómetro de Hoy.</p>';
   const tot = jorTotal(f, Date.now()), prep = S.filter(x=>x.k==='p').reduce((a,x)=>a+((x.c||Date.now())-x.a),0);
   $('jorNota').dataset.t = tot;
 }
@@ -2583,7 +2586,7 @@ function renderHoy(){
   renderGastoTiles(); renderMermaTiles();
   $('hoyLista').innerHTML = list.length ? list.slice().reverse().map(r=>{
     const ln = rowLine(r), i = r.tipo==='Ingreso';
-    return `<li><div class="grow"><div>${esc(ln.label)}</div>${subHtml(ln)}</div><span class="amt ${i?'pos':'neg'}">${i?'+':'−'}${money(r.monto)}</span><button type="button" class="x" data-del="${r.id}" title="Eliminar" aria-label="Eliminar">✕</button></li>`;
+    return `<li><div class="grow"><div>${esc(ln.label)}</div>${subHtml(ln)}</div><span class="amt ${i?'pos':'neg'}">${i?'+':'−'}${money(r.monto)}</span><button type="button" class="x" data-del="${r.id}" title="Eliminar" aria-label="Eliminar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></li>`;
   }).join('') : '<li class="empty" style="justify-content:center">Sin movimientos este día.</li>';
 }
 /* ---- gasto rápido: botones configurables en Ajustes (monto, paquete e insumo que repone) ---- */
@@ -3256,7 +3259,7 @@ function renderMovs(){
     if(!ab) return cab;
     return cab + `<tr class="dsum"><td colspan="3" class="sub">Ingresos ${money(ing)} · gastos ${money(gas)}</td></tr>` + por[f].slice().reverse().map(r=>{
       const ln = rowLine(r), i = r.tipo==='Ingreso';
-      return `<tr class="det" data-id="${r.id}"><td class="wrap">${esc(ln.label)}${subHtml(ln)}</td><td class="num ${i?'pos':'neg'}">${i?'+':'−'}${money(r.monto)}</td><td class="num"><button type="button" class="x" data-del="${r.id}" title="Eliminar" aria-label="Eliminar">✕</button></td></tr>`;
+      return `<tr class="det" data-id="${r.id}"><td class="wrap">${esc(ln.label)}${subHtml(ln)}</td><td class="num ${i?'pos':'neg'}">${i?'+':'−'}${money(r.monto)}</td><td class="num"><button type="button" class="x" data-del="${r.id}" title="Eliminar" aria-label="Eliminar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></td></tr>`;
     }).join('');
   }).join('');
   $('movVacio').hidden = list.length>0;
@@ -3326,10 +3329,10 @@ function renderInsumos(){
       : l.tipo==='merma'
       ? `${fechaCorta(l.fecha)}${l.nota ? ' · '+esc(l.nota) : ''}${l.costo>0 ? ' · ≈ '+money(l.costo) : ''}`
       : `${fechaCorta(l.fecha)} · quedaban ${fmtQ(l.antes)} → ${fmtQ(l.antes+l.delta)}${l.nota ? ' · '+esc(l.nota) : ''}`;
-    return {f:l.fecha, html:`<li><div class="grow"><div>${txt}</div><div class="sub">${sub}</div></div><span class="amt ${l.delta>=0?'pos':'neg'}">${l.delta>=0?'+':'−'}${qtyTxt(i,Math.abs(l.delta))}</span><button type="button" class="x" data-dl="${l.id}" title="Eliminar" aria-label="Eliminar">✕</button></li>`};
+    return {f:l.fecha, html:`<li><div class="grow"><div>${txt}</div><div class="sub">${sub}</div></div><span class="amt ${l.delta>=0?'pos':'neg'}">${l.delta>=0?'+':'−'}${qtyTxt(i,Math.abs(l.delta))}</span><button type="button" class="x" data-dl="${l.id}" title="Eliminar" aria-label="Eliminar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></li>`};
   });
-  inv.naranja.conteo.forEach(c=>hi.push({f:c.fecha, html:`<li><div class="grow"><div>Conteo · Naranja</div><div class="sub">${fechaCorta(c.fecha)} · ${fmtQ(c.c)} ${pl(c.c,'costal','costales')}</div></div><span class="amt">${fmtQ(c.c)}</span><button type="button" class="x" data-dn="conteo:${c.id}" title="Eliminar" aria-label="Eliminar">✕</button></li>`}));
-  inv.naranja.merma.forEach(m=>hi.push({f:m.fecha, html:`<li><div class="grow"><div>Merma · Naranja</div><div class="sub">${fechaCorta(m.fecha)}${m.nota ? ' · '+esc(m.nota) : ''}${m.costo>0 ? ' · ≈ '+money(m.costo) : ''}</div></div><span class="amt neg">−${fmtQ(m.c)} ${pl(m.c,'costal','costales')}</span><button type="button" class="x" data-dn="merma:${m.id}" title="Eliminar" aria-label="Eliminar">✕</button></li>`}));
+  inv.naranja.conteo.forEach(c=>hi.push({f:c.fecha, html:`<li><div class="grow"><div>Conteo · Naranja</div><div class="sub">${fechaCorta(c.fecha)} · ${fmtQ(c.c)} ${pl(c.c,'costal','costales')}</div></div><span class="amt">${fmtQ(c.c)}</span><button type="button" class="x" data-dn="conteo:${c.id}" title="Eliminar" aria-label="Eliminar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></li>`}));
+  inv.naranja.merma.forEach(m=>hi.push({f:m.fecha, html:`<li><div class="grow"><div>Merma · Naranja</div><div class="sub">${fechaCorta(m.fecha)}${m.nota ? ' · '+esc(m.nota) : ''}${m.costo>0 ? ' · ≈ '+money(m.costo) : ''}</div></div><span class="amt neg">−${fmtQ(m.c)} ${pl(m.c,'costal','costales')}</span><button type="button" class="x" data-dn="merma:${m.id}" title="Eliminar" aria-label="Eliminar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></li>`}));
   hi.sort((a,b)=>b.f.localeCompare(a.f));
   $('insHist').innerHTML = hi.length ? hi.map(x=>x.html).join('') : '<li class="empty" style="justify-content:center">Todavía no hay compras, mermas ni conteos.</li>';
   if(!$('nkFecha').value) $('nkFecha').value = hoy();
@@ -3904,7 +3907,7 @@ function renderGastoBox(){
       <label class="f pn">Gasto<input type="text" data-g="nombre" value="${esc(g.nombre)}" maxlength="40" aria-label="Nombre del gasto"></label>
       <label class="f">Monto ($)<input type="number" data-g="monto" value="${g.monto>0 ? g.monto : ''}" min="0" step="0.5" placeholder="Pedir" aria-label="Monto"></label>
       <label class="f">Categoría<select data-g="cat" aria-label="Categoría">${CATS.Gasto.map(c=>`<option${c===catGasto(g)?' selected':''}>${esc(c)}</option>`).join('')}</select></label>
-      <button type="button" class="x" data-delg="${esc(g.id)}" title="Eliminar" aria-label="Eliminar gasto rápido">✕</button>
+      <button type="button" class="x" data-delg="${esc(g.id)}" title="Eliminar" aria-label="Eliminar gasto rápido"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     </div>
     ${inv.insumos.length ? `<div class="pgrid"><label class="f pn">Repone el insumo<select data-g="ins" aria-label="Insumo que repone"><option value="">— ninguno —</option>${inv.insumos.map(i=>`<option value="${esc(i.id)}"${i.id===g.ins?' selected':''}>${esc(i.nombre)}</option>`).join('')}</select></label>
       <label class="f">Cantidad por compra${g.ins && insu(g.ins) ? ' ('+unid(insu(g.ins))+')' : ''}<input type="number" data-g="cant" value="${g.cant>0 ? g.cant : ''}" min="0" step="any" ${g.ins ? '' : 'disabled'} placeholder="25" aria-label="Cantidad por compra"></label></div>` : ''}
@@ -3938,7 +3941,7 @@ function renderProdBox(){
       <label class="f">Costo por pieza ($, opcional)<input type="number" data-f="costo" value="${p.costo||''}" min="0" step="0.5" placeholder="Lo que te cuesta" aria-label="Costo por pieza"></label>
       <label class="f">Litros (opcional)<input type="number" data-f="litros" value="${p.litros}" min="0" step="0.05" aria-label="Litros del producto"></label>
       <div class="f"><span>$ por litro</span><b class="ppl">${p.litros>0 ? pr(p.precio/p.litros) : '—'}</b></div>
-      <button type="button" class="x" data-delp="${esc(p.id)}" title="Eliminar" aria-label="Eliminar producto">✕</button>
+      <button type="button" class="x" data-delp="${esc(p.id)}" title="Eliminar" aria-label="Eliminar producto"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     </div>
     ${naranjaOn() ? `<div class="lnrow"><label class="f">De esos litros, jugo de naranja<input type="number" data-f="lnar" value="${lnarP(p)}" min="0" step="0.05" aria-label="Litros de jugo de naranja"></label>
       <div class="chips"><button type="button" class="chipc" data-lnar="all">Todo es naranja</button><button type="button" class="chipc" data-lnar="0">Sin naranja</button></div>
@@ -3979,7 +3982,7 @@ $('prodBox').addEventListener('click', e=>{
   inv.productos = inv.productos.filter(x=>x.id!==p.id); saveInv(); renderProdBox();
 });
 function renderInsBox(){
-  $('insBox').innerHTML = (naranjaOn() ? '<ul class="list"><li class="narli"><div class="grow"><b>Naranja</b><div class="sub">Insumo principal: se mide en <b>costales</b> y se calcula solo. Cada compra de costal inicia un lote y la app aprende cuántos litros de jugo rinde. Cuántos litros de naranja lleva cada producto se define en Productos.</div></div><span class="chip">Automático</span></li></ul>' : '') + (inv.insumos.length ? '<ul class="list">' + inv.insumos.map(i=>`<li data-i="${esc(i.id)}"><div class="grow"><input type="text" data-f="nombre" value="${esc(i.nombre)}" maxlength="40" aria-label="Nombre del insumo"></div><select data-f="unidad" aria-label="Unidad" style="width:auto">${[['pza','piezas'],['kg','kilos'],['L','litros']].map(([v,t])=>`<option value="${v}"${unid(i)===v?' selected':''}>${t}</option>`).join('')}</select><select data-f="modo" aria-label="Cómo se mide el uso por producto" style="width:auto"><option value="fijo"${esConsumo(i)?'':' selected'}>Uso fijo: yo lo sé</option><option value="consumo"${esConsumo(i)?' selected':''}>Medir por consumo</option></select>${esConsumo(i) ? `<select data-f="base" aria-label="Medir por" style="width:auto"><option value="litros"${i.base==='piezas'?'':' selected'}>por litro de producto</option><option value="piezas"${i.base==='piezas'?' selected':''}>por pieza vendida</option></select>` : ''}<label class="row" style="gap:6px;font-size:.8rem;color:var(--muted)" title="Cuántas piezas trae cada paquete o caja. «Qué comprar» sugerirá paquetes completos.">Paquete de <input type="number" data-f="paq" value="${i.paq||''}" min="0" step="any" placeholder="1" style="width:72px"></label><label class="row" style="gap:6px;font-size:.8rem;color:var(--muted)">Avisar con <input type="number" data-f="min" value="${i.min}" min="0" step="any" style="width:84px"></label><button type="button" class="x" data-deli="${esc(i.id)}" title="Eliminar" aria-label="Eliminar insumo">✕</button></li>`).join('') + '</ul>' : '<p class="empty">Sin insumos todavía.</p>')
+  $('insBox').innerHTML = (naranjaOn() ? '<ul class="list"><li class="narli"><div class="grow"><b>Naranja</b><div class="sub">Insumo principal: se mide en <b>costales</b> y se calcula solo. Cada compra de costal inicia un lote y la app aprende cuántos litros de jugo rinde. Cuántos litros de naranja lleva cada producto se define en Productos.</div></div><span class="chip">Automático</span></li></ul>' : '') + (inv.insumos.length ? '<ul class="list">' + inv.insumos.map(i=>`<li data-i="${esc(i.id)}"><div class="grow"><input type="text" data-f="nombre" value="${esc(i.nombre)}" maxlength="40" aria-label="Nombre del insumo"></div><select data-f="unidad" aria-label="Unidad" style="width:auto">${[['pza','piezas'],['kg','kilos'],['L','litros']].map(([v,t])=>`<option value="${v}"${unid(i)===v?' selected':''}>${t}</option>`).join('')}</select><select data-f="modo" aria-label="Cómo se mide el uso por producto" style="width:auto"><option value="fijo"${esConsumo(i)?'':' selected'}>Uso fijo: yo lo sé</option><option value="consumo"${esConsumo(i)?' selected':''}>Medir por consumo</option></select>${esConsumo(i) ? `<select data-f="base" aria-label="Medir por" style="width:auto"><option value="litros"${i.base==='piezas'?'':' selected'}>por litro de producto</option><option value="piezas"${i.base==='piezas'?' selected':''}>por pieza vendida</option></select>` : ''}<label class="row" style="gap:6px;font-size:.8rem;color:var(--muted)" title="Cuántas piezas trae cada paquete o caja. «Qué comprar» sugerirá paquetes completos.">Paquete de <input type="number" data-f="paq" value="${i.paq||''}" min="0" step="any" placeholder="1" style="width:72px"></label><label class="row" style="gap:6px;font-size:.8rem;color:var(--muted)">Avisar con <input type="number" data-f="min" value="${i.min}" min="0" step="any" style="width:84px"></label><button type="button" class="x" data-deli="${esc(i.id)}" title="Eliminar" aria-label="Eliminar insumo"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></li>`).join('') + '</ul>' : '<p class="empty">Sin insumos todavía.</p>')
     + '<div class="row" style="margin-top:12px"><input type="text" id="insNew" placeholder="Nuevo insumo (ej. Fresa, Leche, Popotes)" maxlength="40" style="flex:1;width:auto"><select id="insNewU" aria-label="Unidad del nuevo insumo" style="width:auto"><option value="pza">piezas</option><option value="kg">kilos</option><option value="L">litros</option></select><button type="button" class="btn primary" id="addIns">Agregar</button></div>';
 }
 $('insBox').addEventListener('change', e=>{
@@ -4016,7 +4019,7 @@ function renderCatBox(){
   for(const t of ['Ingreso','Gasto']){
     $(CAT_UL[t]).innerHTML = CATS[t].map((c,i)=>{
       const n = rows.filter(r=>r.tipo===t && r.cat===c).length;
-      return `<li><input type="text" value="${esc(c)}" maxlength="40" data-t="${t}" data-i="${i}" aria-label="Nombre de la categoría"><span class="sub" style="white-space:nowrap">${n} mov.</span><button type="button" class="x" data-t="${t}" data-i="${i}" title="Eliminar" aria-label="Eliminar categoría">✕</button></li>`;
+      return `<li><input type="text" value="${esc(c)}" maxlength="40" data-t="${t}" data-i="${i}" aria-label="Nombre de la categoría"><span class="sub" style="white-space:nowrap">${n} mov.</span><button type="button" class="x" data-t="${t}" data-i="${i}" title="Eliminar" aria-label="Eliminar categoría"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></li>`;
     }).join('');
   }
 }
@@ -4210,7 +4213,7 @@ function renderFiado(){
   $('fCliList').innerHTML = [...new Set(rows.filter(r=>r.fiado).map(r=>r.fiado))].map(n=>`<option value="${esc(n)}">`).join('');
   $('fiadoLista').innerHTML = G.length ? G.map(g=>{
     const t = g.l.reduce((a,r)=>a+r.monto,0);
-    return `<div class="fgrp"><div class="fhead"><b>${esc(g.n)}</b><span class="mny"><b>${money(t)}</b></span><button type="button" class="btn small primary" data-cobc="${esc(g.n.toLowerCase())}">Cobrar todo</button></div><ul>${g.l.map(r=>`<li><div class="grow">${cap(parseD(r.fecha).toLocaleDateString('es-MX',{day:'numeric',month:'short'}).replace('.',''))} · ${r.prod ? fmtN(r.cant)+' × '+esc(pname(r)) : esc(r.desc||r.cat)}</div><span class="mny">${money(r.monto)}</span>${g.l.length>1 ? `<button type="button" class="btn small" data-cob="${esc(r.id)}">Cobrar</button>` : ''}<button type="button" class="x" data-del="${esc(r.id)}" title="Eliminar" aria-label="Eliminar">✕</button></li>`).join('')}</ul></div>`;
+    return `<div class="fgrp"><div class="fhead"><b>${esc(g.n)}</b><span class="mny"><b>${money(t)}</b></span><button type="button" class="btn small primary" data-cobc="${esc(g.n.toLowerCase())}">Cobrar todo</button></div><ul>${g.l.map(r=>`<li><div class="grow">${cap(parseD(r.fecha).toLocaleDateString('es-MX',{day:'numeric',month:'short'}).replace('.',''))} · ${r.prod ? fmtN(r.cant)+' × '+esc(pname(r)) : esc(r.desc||r.cat)}</div><span class="mny">${money(r.monto)}</span>${g.l.length>1 ? `<button type="button" class="btn small" data-cob="${esc(r.id)}">Cobrar</button>` : ''}<button type="button" class="x" data-del="${esc(r.id)}" title="Eliminar" aria-label="Eliminar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></li>`).join('')}</ul></div>`;
   }).join('') : '<p class="empty">Nadie te debe por ahora. Para fiar, abre la calculadora y activa «Fiado».</p>';
 }
 function cobrar(ids){
@@ -4860,7 +4863,7 @@ const nomLoc = (l,i) => ((ajDe(l.id).nombre||'').trim() || locNom(l,i));
 const logoLoc = (l,i) => { const a = ajDe(l.id); return (okLogo(a.logo) && a.logo) || phLogo(nomLoc(l,i), l.id); };
 function locRender(){
   $('locList').innerHTML = LOC.list.map((l,i)=>{ const nom = nomLoc(l,i), act = l.id===LOC.act;
-    return `<div class="lcard${act?' act':''}"><button type="button" class="lgo" data-loc="${l.id}" aria-label="Abrir ${esc(nom)}"><img src="${logoLoc(l,i)}" alt=""><span class="ln">${esc(nom)}</span>${act?'<em>Activo</em>':''}</button>${LOC.list.length>1?`<button type="button" class="ldel" data-ldel="${l.id}" aria-label="Eliminar ${esc(nom)}">✕</button>`:''}</div>`; }).join('')
+    return `<div class="lcard${act?' act':''}"><button type="button" class="lgo" data-loc="${l.id}" aria-label="Abrir ${esc(nom)}"><img src="${logoLoc(l,i)}" alt=""><span class="ln">${esc(nom)}</span>${act?'<em>Activo</em>':''}</button>${LOC.list.length>1?`<button type="button" class="ldel" data-ldel="${l.id}" aria-label="Eliminar ${esc(nom)}"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>`:''}</div>`; }).join('')
     + (LOC.list.length<10 ? '<button type="button" class="lcard ladd" id="locAdd"><span aria-hidden="true">＋</span><b>Agregar negocio</b></button>' : '');
   $('locAll').hidden = LOC.list.length<2;
 }
@@ -4929,7 +4932,7 @@ function wizRender(){
   if(n===1){
     b.innerHTML = `<h4>¿Qué vendes?</h4><p class="note">Escribe el nombre de tus productos o servicios, uno por renglón. Después les pones precio.</p>
       <label class="f" style="margin-bottom:10px">Nombre de tu negocio (opcional)<input type="text" id="wzNom" maxlength="40" value="${esc(WIZ.nombre)}" placeholder="Ej. Tacos El Güero"></label>
-      ${WIZ.prods.map((p,i)=>`<div class="wizrow"><input type="text" data-wn="${i}" maxlength="40" value="${esc(p.n)}" placeholder="${['Ej. Taco de pastor','Ej. Refresco','Ej. Corte de pelo'][i%3]}" aria-label="Producto ${i+1}"><button type="button" class="wdel" data-wdel="${i}" aria-label="Quitar renglón">✕</button></div>`).join('')}
+      ${WIZ.prods.map((p,i)=>`<div class="wizrow"><input type="text" data-wn="${i}" maxlength="40" value="${esc(p.n)}" placeholder="${['Ej. Taco de pastor','Ej. Refresco','Ej. Corte de pelo'][i%3]}" aria-label="Producto ${i+1}"><button type="button" class="wdel" data-wdel="${i}" aria-label="Quitar renglón"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>`).join('')}
       <button type="button" class="btn small" id="wizAdd">＋ Agregar otro</button>`;
   } else if(n===2){
     const L = WIZ.prods.map((p,i)=>({p,i})).filter(x=>x.p.n.trim());
@@ -5002,7 +5005,7 @@ function diagDatos(){
   ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
   ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
   ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
-  ok('Versión', true, 'v81 · '+new Date().toLocaleString('es-MX'));
+  ok('Versión', true, 'v83 · '+new Date().toLocaleString('es-MX'));
   return R;
 }
 function diagAbrir(){
