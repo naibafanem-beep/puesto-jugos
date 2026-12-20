@@ -1269,6 +1269,37 @@
   .tile.nz .tctl .rb:not(.plus){display:none !important}
   .tile .tctl span.tcount{display:inline-flex;align-items:center;justify-content:center;line-height:1}
   .tile .tname{font-size:1rem} .tile .tmeta{font-size:.8rem}
+  /* v88: nombres largos */
+  .tile .grow{flex:1 1 0;min-width:0}
+  .tile .tname{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;overflow-wrap:anywhere;line-height:1.2;display:block}
+  .tile .tmeta,.tile.gq .tmeta,.mtile .tmeta{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;overflow-wrap:anywhere;line-height:1.25}
+  .tile{align-items:center}
+  .tile .tctl{flex:0 0 auto}
+  @media (max-width:360px){ .tile .tctl input.tcount,.tile .tctl span.tcount{width:38px !important} .tctl{gap:5px} }
+  /* v89: nombres largos en otros apartados */
+  .crow .cr1{align-items:flex-start} .crow .cr1 b{min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+  .crow .cr1 .muted,.crow .cr1>span{flex:none}
+  .ccrow .tname{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;overflow-wrap:anywhere;line-height:1.2}
+  .ccrow .grow,.ccrow>div:first-child{min-width:0}
+  .fgrp .fhead>b{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;overflow-wrap:anywhere;line-height:1.2}
+  li .grow,li>div:first-child{min-width:0;overflow-wrap:anywhere}
+  li .mny,li .x,li .btn{flex:none}
+  .ccrow .rb{font-size:0 !important;position:relative;width:38px !important;height:38px !important;min-width:38px !important;min-height:38px !important;max-width:38px !important;max-height:38px !important;border:0 !important;box-shadow:none !important;background:var(--chip) !important;color:var(--text)}
+  .ccrow .rb.plus{background:var(--accent) !important;color:var(--on-accent) !important}
+  .ccrow .rb::before{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.4px;margin:-1.2px 0 0 -7px;background:currentColor;border-radius:2px}
+  .ccrow .rb.plus::after{content:"";position:absolute;left:50%;top:50%;width:2.4px;height:14px;margin:-7px 0 0 -1.2px;background:currentColor;border-radius:2px}
+  .fabono{display:flex;gap:8px;align-items:center;margin:6px 0 4px;flex-wrap:wrap}
+  .fabi{flex:1 1 140px;min-width:0;display:flex;align-items:center;gap:6px;height:38px;box-sizing:border-box;padding:0 12px;border-radius:12px;background:var(--chip);color:var(--muted)}
+  .fabi i{font-style:normal;font-weight:600} .fabi input{flex:1;min-width:0;width:100%;border:0;background:none;outline:none;font:inherit;color:var(--text);height:100%;padding:0}
+  .fabono .btn{height:38px;min-height:38px;padding:0 14px;box-sizing:border-box}
+  .fabi input,.fabi input:focus{border:0 !important;box-shadow:none !important;background:none !important;min-height:0 !important;height:100% !important;border-radius:0 !important;outline:none !important}
+  .fabono:has(.fabi){flex-wrap:nowrap} .fabono:has(.fabi) .btn{padding:0 10px;flex:none} .fabi{flex:1 1 70px}
+  .fgrp{padding-top:8px;margin-top:6px} .fgrp li{padding:3px 0}
+  .fgrp li .x{width:30px !important;height:30px !important;min-width:30px !important;min-height:30px !important;max-width:30px !important;max-height:30px !important}
+  .fgrp .fabono{margin:2px 0 0;gap:6px;flex-wrap:nowrap}
+  .fgrp .fabono .btn{height:32px !important;min-height:32px !important;padding:0 12px;font-size:.8rem;flex:1 1 0;white-space:nowrap}
+  .fgrp .fabono:has(.fabi) .btn{flex:none;padding:0 10px}
+  .fgrp .fabi{height:32px}
 </style>
 </head>
 <body>
@@ -4238,8 +4269,31 @@ function renderFiado(){
   $('fCliList').innerHTML = [...new Set(rows.filter(r=>r.fiado).map(r=>r.fiado))].map(n=>`<option value="${esc(n)}">`).join('');
   $('fiadoLista').innerHTML = G.length ? G.map(g=>{
     const t = g.l.reduce((a,r)=>a+r.monto,0);
-    return `<div class="fgrp"><div class="fhead"><b>${esc(g.n)}</b><span class="mny"><b>${money(t)}</b></span><button type="button" class="btn small primary" data-cobc="${esc(g.n.toLowerCase())}">Cobrar todo</button></div><ul>${g.l.map(r=>`<li><div class="grow">${cap(parseD(r.fecha).toLocaleDateString('es-MX',{day:'numeric',month:'short'}).replace('.',''))} · ${r.prod ? fmtN(r.cant)+' × '+esc(pname(r)) : esc(r.desc||r.cat)}</div><span class="mny">${money(r.monto)}</span>${g.l.length>1 ? `<button type="button" class="btn small" data-cob="${esc(r.id)}">Cobrar</button>` : ''}<button type="button" class="x" data-del="${esc(r.id)}" title="Eliminar" aria-label="Eliminar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></li>`).join('')}</ul></div>`;
+    return `<div class="fgrp"><div class="fhead"><b>${esc(g.n)}</b><span class="mny"><b>${money(t)}</b></span></div><ul>${g.l.map(r=>`<li><div class="grow">${cap(parseD(r.fecha).toLocaleDateString('es-MX',{day:'numeric',month:'short'}).replace('.',''))} · ${r.prod ? fmtN(r.cant)+' × '+esc(pname(r)) : esc(r.desc||r.cat)}</div><span class="mny">${money(r.monto)}</span>${g.l.length>1 ? `<button type="button" class="btn small" data-cob="${esc(r.id)}">Cobrar</button>` : ''}<button type="button" class="x" data-del="${esc(r.id)}" title="Eliminar" aria-label="Eliminar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></li>`).join('')}</ul>${fabOpen===g.n.toLowerCase() ? `<div class="fabono"><label class="fabi"><i>$</i><input type="number" inputmode="decimal" min="0" step="any" max="${t}" placeholder="¿Cuánto te dieron?" data-abin="${esc(g.n.toLowerCase())}" aria-label="Cantidad recibida de ${esc(g.n)}"></label><button type="button" class="btn small primary" data-abok="${esc(g.n.toLowerCase())}">Recibir</button><button type="button" class="btn small" data-abno="1">Cancelar</button></div>` : `<div class="fabono"><button type="button" class="btn small primary" data-cobc="${esc(g.n.toLowerCase())}">Cobrar todo</button><button type="button" class="btn small" data-abre="${esc(g.n.toLowerCase())}">Otra cantidad</button></div>`}</div>`;
   }).join('') : '<p class="empty">Nadie te debe por ahora. Para fiar, abre la calculadora y activa «Fiado».</p>';
+}
+let fabOpen = '';
+/* Abono: aplica lo recibido a las deudas más antiguas del cliente; la última puede quedar parcial. */
+function abonar(k, monto){
+  monto = round2(monto);
+  const pend = fiadoPend().filter(r=>r.fiado.toLowerCase()===k).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  const total = round2(pend.reduce((a,r)=>a+r.monto,0));
+  if(!(monto>0)){ toast('Escribe una cantidad mayor a cero'); return false; }
+  if(monto>total){ toast('Es más de lo que debe ('+money(total)+')'); return false; }
+  if(monto===total){ fabOpen=''; cobrar(pend.map(r=>r.id)); return true; }
+  const h = hoy(), antes = JSON.stringify(rows); let resto = monto; const nuevos = [];
+  pend.forEach(r=>{
+    if(resto<=0) return;
+    if(r.monto<=resto){ resto = round2(resto-r.monto); r.cobro = h; }
+    else {
+      const nom = r.prod ? pname(r) : (r.desc||r.cat);
+      nuevos.push({id:uid(), fecha:r.fecha, tipo:'Ingreso', cat:r.cat, desc:'Abono · '+nom, monto:resto, fiado:r.fiado, cobro:h, t:Date.now()});
+      r.monto = round2(r.monto-resto); resto = 0;
+    }
+  });
+  rows.push(...nuevos); saveRows(); fabOpen='';
+  toast('Recibido '+money(monto)+' · '+pend[0].fiado+' · queda '+money(total-monto), ()=>{ rows = JSON.parse(antes); saveRows(); refresh(); });
+  refresh(); return true;
 }
 function cobrar(ids){
   const lista = rows.filter(r=>ids.includes(r.id) && r.fiado && !r.cobro); if(!lista.length) return;
@@ -4248,8 +4302,12 @@ function cobrar(ids){
   toast('Cobrado '+money(t)+' · '+lista[0].fiado, ()=>{ lista.forEach(r=>{ r.cobro = ''; }); saveRows(); refresh(); });
   refresh();
 }
+$('fiadoLista').addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.dataset.abin){ e.preventDefault(); abonar(e.target.dataset.abin, parseFloat(e.target.value)); } });
 $('fiadoLista').addEventListener('click', e=>{
   const del = e.target.closest('[data-del]'); if(del){ delRow(del.dataset.del); return; }
+  const ab = e.target.closest('[data-abre]'); if(ab){ fabOpen = ab.dataset.abre; renderFiado(); const inp=document.querySelector('[data-abin]'); if(inp) inp.focus(); return; }
+  if(e.target.closest('[data-abno]')){ fabOpen=''; renderFiado(); return; }
+  const ok = e.target.closest('[data-abok]'); if(ok){ const inp=document.querySelector('[data-abin="'+ok.dataset.abok.replace(/"/g,'\\"')+'"]'); abonar(ok.dataset.abok, parseFloat(inp&&inp.value)); return; }
   const one = e.target.closest('button[data-cob]'); if(one){ cobrar([one.dataset.cob]); return; }
   const all = e.target.closest('button[data-cobc]'); if(all) cobrar(fiadoPend().filter(r=>r.fiado.toLowerCase()===all.dataset.cobc).map(r=>r.id));
 });
@@ -5033,7 +5091,7 @@ function diagDatos(){
   ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
   ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
   ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
-  ok('Versión', true, 'v87 · '+new Date().toLocaleString('es-MX'));
+  ok('Versión', true, 'v92 · '+new Date().toLocaleString('es-MX'));
   return R;
 }
 function diagAbrir(){
