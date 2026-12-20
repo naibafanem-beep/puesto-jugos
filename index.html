@@ -1300,6 +1300,115 @@
   .fgrp .fabono .btn{height:32px !important;min-height:32px !important;padding:0 12px;font-size:.8rem;flex:1 1 0;white-space:nowrap}
   .fgrp .fabono:has(.fabi) .btn{flex:none;padding:0 10px}
   .fgrp .fabi{height:32px}
+  /* v93: pago y cambio en la calculadora */
+  .ccpay{flex:0 0 auto;display:flex;align-items:center;gap:10px;margin:6px 0 0;padding-top:8px;border-top:2px solid var(--line)}
+  .ccpay.off,.ccchips.off{display:none}
+  .ccpi{flex:0 1 150px;min-width:0;display:flex;align-items:center;gap:6px;height:38px;box-sizing:border-box;padding:0 12px;border-radius:12px;background:var(--chip);color:var(--muted);font-size:.78rem;font-weight:600;margin:0}
+  .ccpi span{white-space:nowrap} .ccpi i{font-style:normal}
+  .ccpi input{flex:1;min-width:0;width:100%;border:0 !important;background:none !important;box-shadow:none !important;outline:none !important;min-height:0 !important;height:100% !important;padding:0 !important;font:inherit;font-size:1.05rem;font-weight:650;color:var(--text);text-align:right;border-radius:0 !important}
+  .ccres{flex:1 1 auto;text-align:right;font-size:1.05rem;font-weight:650;white-space:nowrap;color:var(--muted)}
+  .ccres.ok{color:var(--ok,#15803d)} .ccres.mal{color:#2563eb}
+  .ccchips{flex:0 0 auto;display:flex;gap:6px;margin:6px 0 0;overflow-x:auto;scrollbar-width:none}
+  .ccchips::-webkit-scrollbar{display:none}
+  .ccchip{flex:0 0 auto;box-sizing:border-box;height:30px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--chip);color:var(--text);font:inherit;font-size:.8rem;font-weight:650;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation}
+  .ccchip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .ccfoot{margin-top:6px;padding-top:8px;border-top:0}
+  .ccpay.off ~ .ccfoot{border-top:2px solid var(--line)}
+  .cctotb b{font-size:1.7rem}
+  .ccreg{height:44px;min-height:44px;padding:0 14px;font-size:.95rem;white-space:nowrap}
+  .ccfbtn{height:36px}
+  /* v94: opciones de la calculadora reemplazan la linea */
+  .ccopt{flex:0 0 auto;margin:6px 0 0;padding-top:8px;border-top:2px solid var(--line)}
+  .ccor{display:flex;align-items:center;gap:8px;min-height:38px}
+  .ccor[hidden]{display:none !important}
+  .ccor .ccob{flex:1 1 0;min-width:0;height:36px !important;min-height:36px !important;padding:0 10px;font-size:.84rem;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;margin:0;justify-content:center}
+  .ccor .ccob.set{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .ccor .ccob:disabled{opacity:.45}
+  .ccor .btn.small{height:36px;min-height:36px;padding:0 12px;flex:none;box-sizing:border-box;margin:0}
+  .ccor .btn.ccob{flex:1 1 0}
+  .ccor .ccpi{flex:0 0 84px;height:36px;padding:0 10px;margin:0} .ccor .ccpi.ccpn{flex:1 1 auto} .ccor .ccpn input{text-align:left;font-size:.95rem}
+  .ccor .ccchips{flex:1 1 auto;min-width:0;margin:0}
+  .ccor .ccchip{height:32px;padding:0 10px}
+  .ccor .x{flex:none;width:34px;height:34px;min-width:34px;min-height:34px;border-radius:50%;display:inline-grid;place-items:center;padding:0;margin:0}
+  .ccfoot{border-top:0 !important;padding-top:6px;margin-top:2px}
+  .cctotb small .ccres{font-weight:650} .cctotb small .ccres.ok{color:var(--ok,#15803d)} .cctotb small .ccres.mal{color:#2563eb}
+  /* v95: pie de la calculadora */
+  .ccopt{margin:4px 0 0;padding-top:8px}
+  .ccopt[hidden]{display:none !important}
+  .ccor .ccchips{flex:1 1 auto;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0;padding:1px 0}
+  .ccor .ccchip{height:38px;padding:0 14px;font-size:.92rem;border-radius:12px;flex:0 0 auto}
+  .ccor .ccchip.fia{margin-left:auto}
+  .ccor .ccchip.fia.on{background:#2563eb;border-color:#2563eb;color:#fff}
+  .ccor .ccchip.on:not(.fia){background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .ccor .ccpi{flex:1 1 auto}
+  .ccfoot{padding-top:8px;margin-top:0;align-items:flex-end}
+  .cctotb small{font-size:.8rem;min-height:1.2em} .cctotb small .ccres{font-size:1rem}
+  .ccreg{height:52px !important;min-height:52px !important;font-size:1.05rem !important;padding:0 22px !important;border-radius:16px}
+  .ccor .ccchip{padding:0 11px;font-size:.88rem} .ccor .ccchip.fia{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cctotb small{white-space:nowrap}
+  .ccor .ccchip.fia{position:sticky;right:0;margin-left:auto;box-shadow:-10px 0 8px -2px var(--surface)}
+  @media (max-width:340px){ .ccor .ccchip{padding:0 8px;font-size:.84rem} .ccor .ccchips{gap:5px} }
+  /* v98: calculadora de verdad */
+  #calcM .kdisp{flex:0 0 auto;margin:0 0 8px;padding:8px 14px 10px;border-radius:18px;background:var(--chip2,var(--chip));text-align:right;font-variant-numeric:tabular-nums;border:1.5px solid var(--line)}
+  #calcM .kl1{display:flex;align-items:center;min-height:24px;text-align:left;font-size:.78rem;color:var(--muted)}
+  #calcM .kitems{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #calcM .kl1 input{flex:1;min-width:0;border:0 !important;background:none !important;box-shadow:none !important;outline:none !important;font:inherit;font-size:.95rem;font-weight:600;color:#2563eb;padding:0 !important;min-height:0 !important;height:24px !important;text-align:left}
+  #calcM .kl1 input::placeholder{color:var(--muted);font-weight:500}
+  #calcM .kl2{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  #calcM .kl2 small{font-size:.72rem;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+  #calcM .kl2 b{font-size:2.3rem;line-height:1.1;font-weight:650;white-space:nowrap}
+  #calcM .kl3{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:2px;padding-top:4px;border-top:1px dashed var(--line);font-size:.92rem;color:var(--muted)}
+  #calcM .kl3[hidden]{display:none}
+  #calcM .kl3 span b{color:var(--text);font-weight:650} #calcM .kl3>b{font-size:1.15rem;font-weight:700}
+  #calcM .kl3 .ok{color:var(--ok,#15803d)} #calcM .kl3 .mal{color:#2563eb}
+  #calcM .kdisp.shake{animation:shk .35s}
+  #calcM .kprods{flex:1 1 auto;min-height:92px;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-content:start;overflow-y:auto;padding:5px 3px 2px}
+  #calcM .kpw{position:relative}
+  #calcM .kp{width:100%;height:100%;min-height:54px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:2px;text-align:left;padding:7px 9px;border-radius:12px;border:1.5px solid transparent;background:var(--chip);color:var(--text);font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation}
+  #calcM .kp.on{border-color:var(--accent)}
+  #calcM .kpn{font-size:.82rem;font-weight:650;line-height:1.15;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #calcM .kpp{font-size:.76rem;color:var(--muted)}
+  #calcM .kq{position:absolute;top:-6px;right:-5px;min-width:30px;height:30px;padding:0 6px;box-sizing:border-box;border-radius:15px;border:2px solid var(--surface);background:var(--accent);color:var(--on-accent);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation}
+  #calcM .kbills{flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:6px 0;padding:1px 0}
+  #calcM .kbills::-webkit-scrollbar{display:none}
+  #calcM .kbills .ccchip{height:36px;padding:0 12px;font-size:.9rem;border-radius:12px;flex:0 0 auto}
+  #calcM .kbills .ccchip.on:not(.fia){background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  #calcM .kbills .ccchip.fia{position:sticky;right:0;margin-left:auto;box-shadow:-10px 0 8px -2px var(--surface)}
+  #calcM .kbills .ccchip.fia.on{background:#2563eb;border-color:#2563eb;color:#fff}
+  #calcM .kpad{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,46px);gap:6px}
+  #calcM .kk{box-sizing:border-box;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;margin:0;padding:0;border-radius:14px;border:0;background:var(--chip);color:var(--text);font:inherit;font-size:1.3rem;font-weight:600;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation;display:flex;align-items:center;justify-content:center}
+  #calcM .kk:active{filter:brightness(.93)}
+  #calcM .kk.kop{background:var(--chip2,var(--chip));color:var(--accent);font-size:1.2rem}
+  #calcM .kk.go{grid-column:4;grid-row:3 / span 2;background:var(--accent);color:var(--on-accent);font-size:1.05rem;font-weight:700;padding:0 4px;white-space:normal;line-height:1.15;text-align:center}
+  #calcM .kk.go:disabled{opacity:.45}
+  #calcM.fia .kk.go{background:#2563eb !important;color:#fff !important}
+  @media (max-height:640px){ #calcM .kpad{grid-template-rows:repeat(4,40px)} #calcM .kdisp .kl2 b{font-size:2rem} }
+  @media (max-width:340px){ #calcM .kprods{grid-template-columns:repeat(2,minmax(0,1fr))} #calcM .kbills .ccchip{padding:0 9px} }
+  #calcM .kdisp{background:#1f1a17;border-color:#1f1a17;color:#fff7ef}
+  #calcM .kl1,#calcM .kl2 small,#calcM .kl3{color:rgba(255,247,239,.62)}
+  #calcM .kl3{border-top-color:rgba(255,247,239,.22)} #calcM .kl3 span b{color:#fff7ef}
+  #calcM .kl3 .ok{color:#5ee08a} #calcM .kl3 .mal{color:#8ab4ff}
+  #calcM .kl1 input{color:#8ab4ff} #calcM .kl1 input::placeholder{color:rgba(255,247,239,.5)}
+  #calcM .kp.on .kpn{padding-right:14px}
+  /* v101: calculadora compacta */
+  #calcM .shhead{margin-bottom:4px;padding-bottom:0} #calcM .shhead h3{font-size:1rem;margin:0}
+  #calcM .ccsub{margin-top:2px;gap:6px} #calcM .ccsub small{font-size:.74rem} #calcM .ccord{font-size:.7rem;height:24px;padding:0 8px}
+  #calcM .shhead .calx{width:34px !important;height:34px !important;min-width:34px !important;min-height:34px !important;max-width:34px !important;max-height:34px !important}
+  #calcM .kdisp{margin:0 0 6px;padding:5px 12px 6px;border-radius:14px}
+  #calcM .kl1{min-height:18px;font-size:.7rem} #calcM .kl1 input{font-size:.82rem;height:18px !important}
+  #calcM .kl2 small{font-size:.62rem} #calcM .kl2 b{font-size:1.75rem !important;line-height:1.1}
+  #calcM .kl3{font-size:.76rem;margin-top:1px;padding-top:3px} #calcM .kl3>b{font-size:.95rem}
+  #calcM .kprods{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;grid-auto-rows:minmax(44px,auto);padding:4px 2px 2px}
+  #calcM .kp{min-height:44px;padding:5px 7px;border-radius:10px;gap:1px}
+  #calcM .kpn{font-size:.74rem;line-height:1.12} #calcM .kpp{font-size:.68rem}
+  #calcM .kq{min-width:26px;height:26px;font-size:.72rem;top:-6px;right:-4px;border-radius:13px}
+  #calcM .kbills{margin:5px 0;gap:5px} #calcM .kbills .ccchip{height:30px;padding:0 10px;font-size:.78rem;border-radius:10px}
+  #calcM .kpad{grid-template-rows:repeat(4,34px);gap:5px}
+  #calcM .kk{font-size:.98rem;border-radius:10px} #calcM .kk.kop{font-size:.9rem}
+  #calcM .kk.go{font-size:.9rem}
+  @media (max-height:640px){ #calcM .kpad{grid-template-rows:repeat(4,32px)} }
+  @media (max-width:340px){ #calcM .kprods{grid-template-columns:repeat(3,minmax(0,1fr))} #calcM .kbills .ccchip{padding:0 8px} }
+  #calcM .kprods{grid-auto-rows:minmax(46px,66px)} #calcM .kp{justify-content:space-between}
 </style>
 </head>
 <body>
@@ -1908,10 +2017,20 @@
   <div id="laOut" class="laout"></div>
 </div>
 <div class="fsheet" id="calcM" role="dialog" aria-modal="true" aria-labelledby="ccTit">
-  <div class="shhead"><div><h3 id="ccTit">Calculadora</h3><div class="ccsub"><small id="ccSub"></small><button type="button" class="ccord" id="ccOrd" role="switch" aria-checked="false" title="Ordenar por lo más vendido"><i aria-hidden="true"></i>Más vendidos</button></div></div><div class="fhr"><button type="button" class="linkbtn" id="ccLimp">Limpiar</button><button type="button" class="calx" id="ccX" aria-label="Cerrar calculadora"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
-  <div class="cclist" id="ccList"></div>
-  <div class="ccfp" id="ccFPanel"><label class="f">¿A quién se le fía? <b>(obligatorio)</b><input type="text" id="ccCli" maxlength="40" placeholder="Nombre del cliente" autocomplete="off"></label></div>
-  <div class="ccfoot"><div class="cctotb"><small id="ccPzas">0 piezas</small><b id="ccTot">$0.00</b></div><button type="button" class="ccfbtn" id="ccFtog" role="switch" aria-checked="false">Fiado</button><button type="button" class="btn primary ccreg" id="ccReg" disabled>Registrar</button></div>
+  <div class="shhead"><div><h3 id="ccTit">Calculadora</h3><div class="ccsub"><small id="ccSub"></small><button type="button" class="ccord" id="ccOrd" role="switch" aria-checked="false" title="Ordenar por lo más vendido"><i aria-hidden="true"></i>Más vendidos</button></div></div><div class="fhr"><button type="button" class="calx" id="ccX" aria-label="Cerrar calculadora"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
+  <div class="kdisp" id="kDisp">
+    <div class="kl1"><span class="kitems" id="ccItems">Toca los productos</span><input type="text" id="ccCli" maxlength="40" placeholder="¿A quién se le fía?" autocomplete="off" aria-label="Nombre del cliente" hidden></div>
+    <div class="kl2"><small>TOTAL · <span id="ccPzas">0 piezas</span></small><b id="ccTot">$0.00</b></div>
+    <div class="kl3" id="kPayLine" hidden><span>Pagan con <b id="kPay"></b></span><b id="kRes"></b></div>
+  </div>
+  <div class="cclist kprods" id="ccList"></div>
+  <div class="kbills" id="ccChips"></div>
+  <div class="kpad" id="kPad">
+    <button type="button" class="kk" data-k="7">7</button><button type="button" class="kk" data-k="8">8</button><button type="button" class="kk" data-k="9">9</button><button type="button" class="kk kop" id="kBack" aria-label="Borrar">⌫</button>
+    <button type="button" class="kk" data-k="4">4</button><button type="button" class="kk" data-k="5">5</button><button type="button" class="kk" data-k="6">6</button><button type="button" class="kk kop" id="ccLimp" aria-label="Limpiar todo">C</button>
+    <button type="button" class="kk" data-k="1">1</button><button type="button" class="kk" data-k="2">2</button><button type="button" class="kk" data-k="3">3</button><button type="button" class="kk go" id="ccReg" disabled>Cobrar</button>
+    <button type="button" class="kk" data-k="0">0</button><button type="button" class="kk" data-k="00">00</button><button type="button" class="kk" data-k=".">.</button>
+  </div>
 </div>
 <div class="fsheet" id="wizM" role="dialog" aria-modal="true" aria-labelledby="wizT">
   <div class="shhead"><div><h3 id="wizT">Configura tu negocio</h3><p class="sub" id="wizSub">Paso 1 de 3</p></div><button type="button" class="calx" id="wizX" aria-label="Cerrar asistente"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
@@ -4274,14 +4393,9 @@ function renderFiado(){
 }
 let fabOpen = '';
 /* Abono: aplica lo recibido a las deudas más antiguas del cliente; la última puede quedar parcial. */
-function abonar(k, monto){
-  monto = round2(monto);
-  const pend = fiadoPend().filter(r=>r.fiado.toLowerCase()===k).sort((a,b)=>a.fecha.localeCompare(b.fecha));
-  const total = round2(pend.reduce((a,r)=>a+r.monto,0));
-  if(!(monto>0)){ toast('Escribe una cantidad mayor a cero'); return false; }
-  if(monto>total){ toast('Es más de lo que debe ('+money(total)+')'); return false; }
-  if(monto===total){ fabOpen=''; cobrar(pend.map(r=>r.id)); return true; }
-  const h = hoy(), antes = JSON.stringify(rows); let resto = monto; const nuevos = [];
+/* Reparte "monto" entre las deudas de "pend" (de la más antigua a la más nueva); devuelve los registros nuevos de abono. */
+function abonoCore(pend, monto, h){
+  let resto = round2(monto); const nuevos = [];
   pend.forEach(r=>{
     if(resto<=0) return;
     if(r.monto<=resto){ resto = round2(resto-r.monto); r.cobro = h; }
@@ -4291,7 +4405,17 @@ function abonar(k, monto){
       r.monto = round2(r.monto-resto); resto = 0;
     }
   });
-  rows.push(...nuevos); saveRows(); fabOpen='';
+  return nuevos;
+}
+function abonar(k, monto){
+  monto = round2(monto);
+  const pend = fiadoPend().filter(r=>r.fiado.toLowerCase()===k).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  const total = round2(pend.reduce((a,r)=>a+r.monto,0));
+  if(!(monto>0)){ toast('Escribe una cantidad mayor a cero'); return false; }
+  if(monto>total){ toast('Es más de lo que debe ('+money(total)+')'); return false; }
+  if(monto===total){ fabOpen=''; cobrar(pend.map(r=>r.id)); return true; }
+  const antes = JSON.stringify(rows);
+  rows.push(...abonoCore(pend, monto, hoy())); saveRows(); fabOpen='';
   toast('Recibido '+money(monto)+' · '+pend[0].fiado+' · queda '+money(total-monto), ()=>{ rows = JSON.parse(antes); saveRows(); refresh(); });
   refresh(); return true;
 }
@@ -5091,7 +5215,7 @@ function diagDatos(){
   ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
   ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
   ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
-  ok('Versión', true, 'v92 · '+new Date().toLocaleString('es-MX'));
+  ok('Versión', true, 'v103 · '+new Date().toLocaleString('es-MX'));
   return R;
 }
 function diagAbrir(){
@@ -5112,48 +5236,79 @@ function calCerrar(){ fsCerrar($('v-cal')); }
 $('calAbrir').addEventListener('click', calAbrir);
 $('calCerrar').addEventListener('click', calCerrar);
 matchMedia('(min-width:1000px)').addEventListener('change', e=>{ if(e.matches) calCerrar(); });
-let ccart = {}, ccF = false;
+let ccart = {}, ccF = false, ccPay = '', ccHist = [];
 function ccOrden(){
   if(!aj.calcFreq) return inv.productos;
   const desde = isoD(addDays(parseD(hoy()),-60)), n = {};
   rows.forEach(r=>{ if(r.prod && r.tipo==='Ingreso' && r.fecha>=desde) n[r.prod] = (n[r.prod]||0) + (+r.cant||1); });
   return inv.productos.map((p,i)=>({p,i,n:n[p.id]||0})).sort((a,b)=>b.n-a.n || a.i-b.i).map(o=>o.p);
 }
+function ccTotal(){ const it = Object.entries(ccart).filter(([id,q])=>q>0 && prod(id)); return {it, tot: round2(it.reduce((a,[id,q])=>a+q*prod(id).precio,0)), n: it.reduce((a,[id,q])=>a+q,0)}; }
 function ccRender(){
   $('ccSub').textContent = cap(parseD(dia).toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,''));
   $('ccOrd').setAttribute('aria-checked', aj.calcFreq ? 'true' : 'false');
   $('ccList').innerHTML = inv.productos.length ? ccOrden().map(p=>{ const q = ccart[p.id]||0;
-    return `<div class="ccrow ${q?'on':''}"><div class="grow"><div class="tname">${esc(p.nombre)}</div><div class="tmeta">${pr(p.precio)}</div></div><button type="button" class="rb" data-cm="${esc(p.id)}" aria-label="Quitar una ${esc(p.nombre)}">−</button><span class="ccq">${q}</span><button type="button" class="rb plus" data-cp="${esc(p.id)}" aria-label="Agregar una ${esc(p.nombre)}">+</button><span class="sb">${q ? pr(q*p.precio) : '—'}</span></div>`; }).join('') : '<p class="empty">Aún no tienes productos. Agrégalos en Ajustes → Negocio.</p>';
-  const it = Object.entries(ccart).filter(([id,q])=>q>0 && prod(id)), tot = it.reduce((a,[id,q])=>a+q*prod(id).precio,0), n = it.reduce((a,[id,q])=>a+q,0);
+    return `<div class="kpw"><button type="button" class="kp${q?' on':''}" data-cp="${esc(p.id)}"><span class="kpn">${esc(p.nombre)}</span><span class="kpp">${pr(p.precio)}</span></button>${q?`<button type="button" class="kq" data-cm="${esc(p.id)}" aria-label="Quitar una ${esc(p.nombre)}">${q}</button>`:''}</div>`; }).join('') : '<p class="note">Agrega productos en Ajustes → Negocio.</p>';
+  const {it, tot, n} = ccTotal(), hay = it.length>0, pay = parseFloat(ccPay)||0, dif = round2(pay-tot);
+  const fia = ccF && !(pay>0 && pay>=tot), parcial = fia && pay>0 && pay<tot;
+  $('ccItems').textContent = hay ? it.map(([id,q])=>q+'× '+prod(id).nombre).join(' · ') : 'Toca los productos';
+  $('ccCli').hidden = !ccF; $('ccItems').hidden = ccF;
   $('ccPzas').textContent = n+' '+(n===1?'pieza':'piezas'); $('ccTot').textContent = pr(tot);
-  $('ccReg').disabled = !it.length; $('ccReg').textContent = ccF ? 'Fiar' : 'Registrar';
-  $('calcM').classList.toggle('fia', ccF); $('ccFPanel').classList.toggle('on', ccF); $('ccFtog').setAttribute('aria-checked', ccF ? 'true' : 'false');
+  $('kPayLine').hidden = !(pay>0 && hay);
+  $('kPay').textContent = '$'+ccPay; $('kRes').textContent = dif>=0 ? 'Cambio '+pr(dif) : 'Faltan '+pr(-dif); $('kRes').className = dif>=0 ? 'ok' : 'mal';
+  const sug = []; [Math.ceil((tot+0.001)/50)*50, Math.ceil((tot+0.001)/100)*100, 20,50,100,200,500,1000].forEach(b=>{ if(b>tot && !sug.includes(b)) sug.push(b); });
+  sug.sort((a,b)=>a-b); const bills = hay ? sug.slice(0, $('calcM').clientWidth>=420 ? 5 : 4) : [];
+  $('ccChips').innerHTML = bills.map(b=>`<button type="button" class="ccchip${pay===b?' on':''}" data-pg="${pay===b?'':b}" aria-pressed="${pay===b}">$${b}</button>`).join('')+`<button type="button" class="ccchip fia${ccF?' on':''}" id="ccFtog" role="switch" aria-checked="${ccF}">Fiado</button>`;
+  $('ccReg').disabled = !hay || (pay>0 && pay<tot && !ccF);
+  $('ccReg').textContent = parcial ? 'Fiar '+pr(tot-pay) : (fia ? 'Fiar' : 'Cobrar');
+  $('calcM').classList.toggle('fia', fia);
 }
-function ccAbrir(){ ccart = {}; ccF = false; $('ccCli').value = ''; ccRender(); fsAbrir($('calcM')); }
+function ccAbrir(){ ccart = {}; ccF = false; ccPay = ''; ccHist = []; $('ccCli').value = ''; ccRender(); fsAbrir($('calcM')); }
 function ccCerrar(){ fsCerrar($('calcM')); }
 $('calcBtn').addEventListener('click', ccAbrir);
 $('ccX').addEventListener('click', ccCerrar);
 $('ccOrd').addEventListener('click', ()=>{ aj.calcFreq = !aj.calcFreq; saveAj(); ccRender(); });
-$('ccLimp').addEventListener('click', ()=>{ ccart = {}; ccRender(); });
-$('ccFtog').addEventListener('click', ()=>{ ccF = !ccF; ccRender(); if(ccF) setTimeout(()=>{ try{ $('ccCli').focus({preventScroll:true}); }catch(_){} }, 260); });
-$('ccList').addEventListener('click', e=>{ const b = e.target.closest('button[data-cp],button[data-cm]'); if(!b) return; const k = b.dataset.cp || b.dataset.cm; ccart[k] = Math.max(0,(ccart[k]||0)+(b.dataset.cp ? 1 : -1)); if(!ccart[k]) delete ccart[k]; ccRender(); });
+$('ccLimp').addEventListener('click', ()=>{ ccart = {}; ccF = false; ccPay = ''; ccHist = []; $('ccCli').value=''; ccRender(); });
+$('ccList').addEventListener('click', e=>{ const b = e.target.closest('button[data-cp],button[data-cm]'); if(!b) return;
+  if(b.dataset.cp){ const id = b.dataset.cp; ccart[id] = (ccart[id]||0)+1; ccHist.push(id); }
+  else { const id = b.dataset.cm; ccart[id] = Math.max(0,(ccart[id]||0)-1); if(!ccart[id]) delete ccart[id]; const k = ccHist.lastIndexOf(id); if(k>=0) ccHist.splice(k,1); }
+  ccRender(); });
+$('ccChips').addEventListener('click', e=>{ const f = e.target.closest('#ccFtog');
+  if(f){ ccF = !ccF; if(!ccF) $('ccCli').value=''; ccRender(); if(ccF) setTimeout(()=>{ try{ $('ccCli').focus({preventScroll:true}); }catch(_){} },60); return; }
+  const b = e.target.closest('[data-pg]'); if(!b) return; ccPay = b.dataset.pg || ''; ccRender(); });
+$('kPad').addEventListener('click', e=>{ const b = e.target.closest('button[data-k]'); if(!b) return; const k = b.dataset.k;
+  if(k==='.' && ccPay.includes('.')) return; if(k==='00' && !ccPay) return; if(ccPay.replace('.','').length>=8) return;
+  if(ccPay==='0' && k!=='.') ccPay = ''; if(k==='.' && !ccPay) ccPay = '0';
+  const dec = ccPay.split('.')[1]; if(dec!==undefined && dec.length>=2 && k!=='.') return;
+  ccPay += k; ccRender(); });
+$('kBack').addEventListener('click', ()=>{
+  if(ccPay){ ccPay = ccPay.slice(0,-1); if(ccPay==='0') ccPay=''; }
+  else if(ccHist.length){ const id = ccHist.pop(); ccart[id] = Math.max(0,(ccart[id]||0)-1); if(!ccart[id]) delete ccart[id]; }
+  else if(ccF){ ccF = false; $('ccCli').value=''; }
+  ccRender(); });
+$('ccCli').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); e.target.blur(); } });
 $('ccReg').addEventListener('click', ()=>{
-  const it = Object.entries(ccart).filter(([id,q])=>q>0 && prod(id)); if(!it.length) return;
-  if(ccF){
+  const {it, tot} = ccTotal(); if(!it.length) return;
+  const pay = round2(parseFloat(ccPay)||0), fia = ccF && !(pay>0 && pay>=tot);
+  if(fia){
     const cli = $('ccCli').value.trim().slice(0,40);
-    if(!cli){ toast('Escribe a quién se le fía'); const p = $('ccFPanel'); p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); $('ccCli').focus(); return; }
+    if(!cli){ toast('Escribe a quién se le fía'); const p = $('kDisp'); p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); $('ccCli').focus(); return; }
     const nuevas = it.map(([id,q])=>{ const r = mkSale(dia, prod(id), q, prod(id).precio); r.fiado = cli; r.cobro = ''; return r; });
-    rows.push(...nuevas); saveRows(); const t = nuevas.reduce((a,r)=>a+r.monto,0);
+    const t = round2(nuevas.reduce((a,r)=>a+r.monto,0));
+    let extra = [];
+    if(pay>0 && pay<t) extra = abonoCore(nuevas, pay, hoy());
+    rows.push(...nuevas, ...extra); saveRows();
     ccCerrar(); refresh();
-    toast('Fiado anotado · '+cli+' · '+money(t), ()=>{ rows = rows.filter(r=>!nuevas.includes(r)); saveRows(); refresh(); });
+    toast(extra.length ? 'Recibido '+money(pay)+' · fiado '+money(t-pay)+' · '+cli : 'Fiado anotado · '+cli+' · '+money(t), ()=>{ rows = rows.filter(r=>!nuevas.includes(r) && !extra.includes(r)); saveRows(); refresh(); });
     return;
   }
   const prev = []; let t = 0;
   it.forEach(([id,q])=>{ const p = prod(id); let r = qNuevo(rows.filter(x=>x.q && x.fecha===dia && x.prod===id && x.precio===p.precio && !x.fiado && qOk(x))), nuevo = false;
     if(!r){ r = mkSale(dia,p,0,p.precio); r.q = true; rows.push(r); nuevo = true; }
     prev.push({r, antes:r.cant, nuevo}); r.cant += q; recalc(r,p); t += q*p.precio; });
+  const camb = round2(pay-t);
   saveRows(); ccCerrar(); refresh();
-  toast('Venta registrada · '+money(t), ()=>{ prev.forEach(o=>{ if(o.nuevo) rows = rows.filter(x=>x!==o.r); else { o.r.cant = o.antes; recalc(o.r, prod(o.r.prod)); } }); saveRows(); refresh(); });
+  toast(camb>0 ? 'Cambio '+money(camb)+' · venta '+money(t) : 'Venta registrada · '+money(t), ()=>{ prev.forEach(o=>{ if(o.nuevo) rows = rows.filter(x=>x!==o.r); else { o.r.cant = o.antes; recalc(o.r, prod(o.r.prod)); } }); saveRows(); refresh(); });
 });
 
 /* pista de scroll: flecha y degradado cuando hay más contenido abajo */
