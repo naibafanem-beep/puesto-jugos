@@ -1258,6 +1258,17 @@
   .tile.gq.z .tctl .rb:not(.plus),.tile.gq.z .tctl .tcount{display:none !important}
   .tile.gq .tmeta{white-space:normal}
   .fsheet.qin .sub:empty{display:none} .fsheet.qin .shhead{margin-bottom:2px;align-items:center} .fsheet.qin .shbody .empty{padding:8px 0;margin:0} .fsheet.qin{min-height:0 !important}
+  /* v87: stepper limpio */
+  .tctl .rb{width:40px !important;height:40px !important;min-width:40px !important;min-height:40px !important;max-width:40px !important;max-height:40px !important;box-shadow:none !important;border:0 !important}
+  .tctl .rb:not(.plus){background:var(--chip) !important;color:var(--text)}
+  .tctl .rb.plus{background:var(--accent) !important;color:var(--on-accent) !important}
+  .mtile .tctl .rb.plus{background:var(--warn) !important}
+  .tctl .rb::before{width:14px;height:2.4px;margin:-1.2px 0 0 -7px} .tctl .rb.plus::after{width:2.4px;height:14px;margin:-7px 0 0 -1.2px}
+  .tctl{gap:8px}
+  .tile .tctl input.tcount,.tile .tctl span.tcount{width:46px !important;height:40px;min-width:0;padding:0;border-radius:12px;background:var(--chip);font-size:1.15rem;font-weight:650;text-align:center;box-sizing:border-box;color:var(--text)}
+  .tile.nz .tctl .rb:not(.plus){display:none !important}
+  .tile .tctl span.tcount{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+  .tile .tname{font-size:1rem} .tile .tmeta{font-size:.8rem}
 </style>
 </head>
 <body>
@@ -2592,7 +2603,7 @@ function renderHoy(){
   $('tiles').innerHTML = inv.productos.length ? inv.productos.map(p=>{
     const total = list.filter(r=>r.prod===p.id).reduce((a,r)=>a+r.cant,0);
     const hasQ = list.some(r=>r.q && r.prod===p.id && r.precio===p.precio);
-    return `<div class="tile"><div class="grow"><div class="tname">${esc(p.nombre)}</div><div class="tmeta">${pr(p.precio)}${p.litros>0 ? ' · '+fmtL(p.litros) : ''}</div></div>
+    return `<div class="tile${hasQ?'':' nz'}"><div class="grow"><div class="tname">${esc(p.nombre)}</div><div class="tmeta">${pr(p.precio)}${p.litros>0 ? ' · '+fmtL(p.litros) : ''}</div></div>
       <div class="tctl"><button type="button" class="rb" data-q="${esc(p.id)}" data-d="-1" aria-label="Quitar una ${esc(p.nombre)}" ${hasQ?'':'disabled'}>−</button><input type="number" class="tcount" data-qn="${esc(p.id)}" value="${total}" min="0" step="1" inputmode="numeric" aria-label="Vendidas: ${esc(p.nombre)}"><button type="button" class="rb plus" data-q="${esc(p.id)}" data-d="1" aria-label="Agregar una ${esc(p.nombre)}">+</button></div></div>`;
   }).join('') : '<p class="empty">Aún no tienes productos. Agrégalos en Ajustes.</p>';
   $('tilesNota').textContent = inv.productos.length ? 'Toca + por cada venta o escribe el total del día.' : '';
@@ -5022,7 +5033,7 @@ function diagDatos(){
   ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
   ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
   ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
-  ok('Versión', true, 'v86 · '+new Date().toLocaleString('es-MX'));
+  ok('Versión', true, 'v87 · '+new Date().toLocaleString('es-MX'));
   return R;
 }
 function diagAbrir(){
