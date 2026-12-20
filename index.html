@@ -1390,23 +1390,57 @@
   #calcM .kl3 .ok{color:#5ee08a} #calcM .kl3 .mal{color:#8ab4ff}
   #calcM .kl1 input{color:#8ab4ff} #calcM .kl1 input::placeholder{color:rgba(255,247,239,.5)}
   #calcM .kp.on .kpn{padding-right:14px}
-  /* v99: mejor uso del espacio */
-  #calcM .kmid{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-  #calcM .kprods{flex:1 1 auto;min-height:0}
-  #calcM .kprods[hidden]{display:none}
-  #calcM .kpad{flex:1 1 auto;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr))}
-  #calcM .kpad[hidden]{display:none}
-  #calcM .kk.k0{grid-column:1 / span 2}
-  #calcM .kk.kok{background:var(--accent);color:var(--on-accent);font-size:1rem;font-weight:700}
-  #calcM .kk.go{grid-column:auto;grid-row:auto}
-  #calcM .kbills{margin:6px 0 6px}
-  #calcM .kbills .ccchip.ktog{font-weight:700} #calcM .kbills .ccchip.ktog.on{background:var(--text);border-color:var(--text);color:var(--surface)}
-  #calcM .kreg{flex:0 0 auto;box-sizing:border-box;width:100%;height:50px;min-height:50px;margin:0;border:0;border-radius:14px;background:var(--accent);color:var(--on-accent);font:inherit;font-size:1.1rem;font-weight:700;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation}
-  #calcM .kreg:disabled{opacity:.45}
-  #calcM.fia .kreg{background:#2563eb !important;color:#fff !important}
-  #calcM .kdisp{margin-bottom:6px;padding:6px 14px 8px}
-  #calcM .kdisp .kl2 b{font-size:2.1rem}
-  #calcM .kprods{grid-auto-rows:minmax(58px,1fr);max-height:100%} #calcM .kp{min-height:0} #calcM .kpn{font-size:.9rem} #calcM .kpp{font-size:.8rem}
+  /* v101: calculadora compacta */
+  #calcM .shhead{margin-bottom:4px;padding-bottom:0} #calcM .shhead h3{font-size:1rem;margin:0}
+  #calcM .ccsub{margin-top:2px;gap:6px} #calcM .ccsub small{font-size:.74rem} #calcM .ccord{font-size:.7rem;height:24px;padding:0 8px}
+  #calcM .shhead .calx{width:34px !important;height:34px !important;min-width:34px !important;min-height:34px !important;max-width:34px !important;max-height:34px !important}
+  #calcM .kdisp{margin:0 0 6px;padding:5px 12px 6px;border-radius:14px}
+  #calcM .kl1{min-height:18px;font-size:.7rem} #calcM .kl1 input{font-size:.82rem;height:18px !important}
+  #calcM .kl2 small{font-size:.62rem} #calcM .kl2 b{font-size:1.75rem !important;line-height:1.1}
+  #calcM .kl3{font-size:.76rem;margin-top:1px;padding-top:3px} #calcM .kl3>b{font-size:.95rem}
+  #calcM .kprods{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;grid-auto-rows:minmax(44px,auto);padding:4px 2px 2px}
+  #calcM .kp{min-height:44px;padding:5px 7px;border-radius:10px;gap:1px}
+  #calcM .kpn{font-size:.74rem;line-height:1.12} #calcM .kpp{font-size:.68rem}
+  #calcM .kq{min-width:26px;height:26px;font-size:.72rem;top:-6px;right:-4px;border-radius:13px}
+  #calcM .kbills{margin:5px 0;gap:5px} #calcM .kbills .ccchip{height:30px;padding:0 10px;font-size:.78rem;border-radius:10px}
+  #calcM .kpad{grid-template-rows:repeat(4,34px);gap:5px}
+  #calcM .kk{font-size:.98rem;border-radius:10px} #calcM .kk.kop{font-size:.9rem}
+  #calcM .kk.go{font-size:.9rem}
+  @media (max-height:640px){ #calcM .kpad{grid-template-rows:repeat(4,32px)} }
+  @media (max-width:340px){ #calcM .kprods{grid-template-columns:repeat(3,minmax(0,1fr))} #calcM .kbills .ccchip{padding:0 8px} }
+  #calcM .kprods{grid-auto-rows:minmax(46px,66px)} #calcM .kp{justify-content:space-between}
+  #calcM .kl3 #kRes.hint{color:rgba(255,247,239,.62);font-size:.8rem;font-weight:500}
+
+  /* cronómetro como botón de la app */
+  .jorpill{height:40px;border:0;background:var(--accent);color:var(--on-accent);box-shadow:0 1px 3px rgba(0,0,0,.28);padding:3px;gap:2px;align-items:center}
+  .jorpill.on{background:#d93a2f;color:#fff;border:0}
+  .jpi{width:34px;min-width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.28)}
+  .jorpill:not(.on) .jpi{background:rgba(255,255,255,.3)}
+  .jpt{height:34px;border-radius:99px;font-size:.9rem;font-weight:700;padding:0 12px 0 6px}
+  .jpi[hidden]+.jpt{padding-left:14px}
+  .jpi:not([hidden])+.jpt{border-left:0;padding-left:6px}
+  .jpi:active,.jpt:active{opacity:1;background:rgba(0,0,0,.18)}
+  .jorpill.on .jpi .jic.stop{width:10px;height:10px}
+  /* editor de horas */
+  #jorLista .jrow{display:block;padding:12px;margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+  .jrow .jtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .jrow .jtop .calx{width:34px;min-width:34px;max-width:34px;height:34px;min-height:34px;max-height:34px}
+  .jrow .jtm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .jrow label{font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);gap:4px}
+  .jrow input[type=time]{box-sizing:border-box;height:46px;min-height:46px;padding:0 12px;font-size:1.05rem;font-weight:650;font-variant-numeric:tabular-nums;border-radius:12px;background:var(--chip);border:1px solid var(--line);-webkit-appearance:none;appearance:none;color:var(--text);text-transform:none;letter-spacing:0}
+  .jrow input[type=time]:focus{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .jrow input[type=time]::-webkit-date-and-time-value{text-align:left}
+  .jadd{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;height:46px;min-height:46px;padding:0 16px;border:1.5px dashed var(--accent);background:transparent;color:var(--accent);box-shadow:none;-webkit-appearance:none;appearance:none;touch-action:manipulation}
+  #jorNota{font-size:.8rem;color:var(--muted);line-height:1.4}
+  .jadd svg{flex:0 0 14px;width:14px !important;height:14px !important;display:block} .jadd{white-space:nowrap}
+
+  /* merma rápida: mismos botones que gastos rápidos */
+  .mtile .tctl .rb.plus{background:var(--accent) !important;color:var(--on-accent) !important}
+  .mtile .tctl .rb:not(.plus){background:var(--chip) !important;color:var(--text) !important}
+  .tile.mtile .tctl input.tcount,.tile.mtile .tctl span.tcount,.tile.mtile .tctl .mval{color:var(--text) !important;width:auto;min-width:46px;padding:0 6px;height:40px;border-radius:12px;background:var(--chip);font-size:1.15rem;font-weight:650;text-align:center;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+  .tile.mtile .tctl input.tcount{width:46px !important;display:block}
+  #sheetFiado .shhead{align-items:center} #sheetFiado .shhead .eye{margin:0 8px 0 auto;flex:none}
+  .mtile.mz .tctl .rb:not(.plus),.mtile.mz .tctl .tcount{display:none !important}
 </style>
 </head>
 <body>
@@ -1451,8 +1485,8 @@
       <div class="shhead"><div><h3>Horas trabajadas</h3><p class="sub" id="jorDiaT"></p></div><button type="button" class="calx" data-sx aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
       <div class="shbody">
         <div id="jorLista"></div>
-        <div class="row" style="margin-top:8px"><button type="button" class="btn" id="jorAdd">＋ Agregar tramo</button></div>
-        <p class="note" id="jorNota" style="margin-top:8px">Cada tramo es un periodo de trabajo: «Preparar» (antes de abrir) o «Vender». Las horas del día son la suma de todos los tramos. Para un tramo en curso deja el fin vacío.</p>
+        <div class="row" style="margin-top:8px"><button type="button" class="btn jadd" id="jorAdd"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Agregar tramo</button></div>
+        <p class="note" id="jorNota" style="margin-top:8px">«Preparar» es antes de abrir; «Vender» es con el puesto abierto. Si el tramo sigue en curso, deja el fin vacío.</p>
       </div>
     </div>
     <div class="fsheet qsh" id="sheetVenta" role="dialog" aria-modal="true" aria-label="Venta rápida">
@@ -1477,7 +1511,7 @@
       </div>
     </div>
     <div class="fsheet qsh" id="sheetFiado" role="dialog" aria-modal="true" aria-label="Fiado">
-      <div class="shhead"><div><h3>Fiado</h3><p class="sub" id="fiadoTot"></p></div><button type="button" class="calx" data-sx aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+      <div class="shhead"><div><h3>Fiado</h3><p class="sub" id="fiadoTot"></p></div><button type="button" class="eye" id="privFBtn" aria-pressed="false" aria-label="Ocultar montos de fiado" title="Ocultar montos de fiado"></button><button type="button" class="calx" data-sx aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
       <div class="shbody">
         <datalist id="fCliList"></datalist>
         <div id="fiadoLista"></div>
@@ -2021,17 +2055,14 @@
     <div class="kl2"><small>TOTAL · <span id="ccPzas">0 piezas</span></small><b id="ccTot">$0.00</b></div>
     <div class="kl3" id="kPayLine" hidden><span>Pagan con <b id="kPay"></b></span><b id="kRes"></b></div>
   </div>
-  <div class="kmid">
-    <div class="cclist kprods" id="ccList"></div>
-    <div class="kpad" id="kPad" hidden>
-      <button type="button" class="kk" data-k="7">7</button><button type="button" class="kk" data-k="8">8</button><button type="button" class="kk" data-k="9">9</button><button type="button" class="kk kop" id="kBack" aria-label="Borrar">⌫</button>
-      <button type="button" class="kk" data-k="4">4</button><button type="button" class="kk" data-k="5">5</button><button type="button" class="kk" data-k="6">6</button><button type="button" class="kk kop" id="ccLimp" aria-label="Limpiar todo">C</button>
-      <button type="button" class="kk" data-k="1">1</button><button type="button" class="kk" data-k="2">2</button><button type="button" class="kk" data-k="3">3</button><button type="button" class="kk" data-k=".">.</button>
-      <button type="button" class="kk k0" data-k="0">0</button><button type="button" class="kk" data-k="00">00</button><button type="button" class="kk kok" id="kOk">Listo</button>
-    </div>
-  </div>
+  <div class="cclist kprods" id="ccList"></div>
   <div class="kbills" id="ccChips"></div>
-  <button type="button" class="kreg" id="ccReg" disabled>Cobrar</button>
+  <div class="kpad" id="kPad">
+    <button type="button" class="kk" data-k="7">7</button><button type="button" class="kk" data-k="8">8</button><button type="button" class="kk" data-k="9">9</button><button type="button" class="kk kop" id="kBack" aria-label="Borrar">⌫</button>
+    <button type="button" class="kk" data-k="4">4</button><button type="button" class="kk" data-k="5">5</button><button type="button" class="kk" data-k="6">6</button><button type="button" class="kk kop" id="ccLimp" aria-label="Limpiar todo">C</button>
+    <button type="button" class="kk" data-k="1">1</button><button type="button" class="kk" data-k="2">2</button><button type="button" class="kk" data-k="3">3</button><button type="button" class="kk go" id="ccReg" disabled>Cobrar</button>
+    <button type="button" class="kk" data-k="0">0</button><button type="button" class="kk" data-k="00">00</button><button type="button" class="kk" data-k=".">.</button>
+  </div>
 </div>
 <div class="fsheet" id="wizM" role="dialog" aria-modal="true" aria-labelledby="wizT">
   <div class="shhead"><div><h3 id="wizT">Configura tu negocio</h3><p class="sub" id="wizSub">Paso 1 de 3</p></div><button type="button" class="calx" id="wizX" aria-label="Cerrar asistente"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
@@ -2108,10 +2139,12 @@
 const $ = id => document.getElementById(id);
 /* Modo privado: todo monto se muestra como asteriscos, salvo los precios (pr) de productos e insumos. */
 let priv = false; try{ priv = JSON.parse(localStorage.getItem('puesto_jugos_priv_v1')) === true; }catch(_){}
-const CENSURA = '$∗';
+const mask = t => String(t).replace(/[0-9]/g,'∗'); /* 12.32 → ∗∗.∗∗ */
+let privF = false; try{ privF = JSON.parse(localStorage.getItem('puesto_jugos_privf_v1')) === true; }catch(_){}
 const pr = n => n.toLocaleString('es-MX',{style:'currency',currency:'MXN'});
-const money = n => priv ? CENSURA : pr(n);
-const short = n => priv ? CENSURA : (Math.abs(n)>=1000 ? (n/1000).toFixed(1).replace('.0','')+'k' : String(Math.round(n)));
+const money = n => priv ? mask(pr(n)) : pr(n);
+const moneyF = n => (priv || privF) ? mask(pr(n)) : pr(n);
+const short = n => { const t = Math.abs(n)>=1000 ? (n/1000).toFixed(1).replace('.0','')+'k' : String(Math.round(n)); return priv ? mask(t) : t; };
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pl = (n,s,p) => n===1 ? s : p;
 const round2 = n => Math.round(n*100)/100;
@@ -2670,7 +2703,7 @@ const hmMs = (f, v) => { const m = /^(\d{1,2}):(\d{2})/.exec(v||''); if(!m) retu
 function jorEditor(){
   const f = dia, S = jorDia(f);
   $('jorDiaT').textContent = cap(parseD(f).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}));
-  $('jorLista').innerHTML = S.length ? S.map((x,i)=>`<div class="jrow" data-i="${i}"><div class="seg mseg jk" role="group" aria-label="Tipo de tramo"><button type="button" data-k="p" class="${x.k==='p'?'on':''}">Preparar</button><button type="button" data-k="v" class="${x.k!=='p'?'on':''}">Vender</button></div><label>Inicio<input type="time" class="ji" value="${hmIn(x.a)}" data-o="${x.a}"></label><label>Fin<input type="time" class="jf" value="${x.c ? hmIn(x.c) : ''}" data-o="${x.c||''}" ${x.c?'':'placeholder="en curso"'}></label><button type="button" class="calx small" data-jdel aria-label="Quitar tramo"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>`).join('') : '<p class="empty">Sin horas registradas este día. Agrega un tramo o usa el cronómetro de Hoy.</p>';
+  $('jorLista').innerHTML = S.length ? S.map((x,i)=>`<div class="jrow" data-i="${i}"><div class="jtop"><div class="seg mseg jk" role="group" aria-label="Tipo de tramo"><button type="button" data-k="p" class="${x.k==='p'?'on':''}">Preparar</button><button type="button" data-k="v" class="${x.k!=='p'?'on':''}">Vender</button></div><button type="button" class="calx small" data-jdel aria-label="Quitar tramo"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div><div class="jtm"><label>Inicio<input type="time" class="ji" value="${hmIn(x.a)}" data-o="${x.a}"></label><label>Fin<input type="time" class="jf" value="${x.c ? hmIn(x.c) : ''}" data-o="${x.c||''}" ${x.c?'':'placeholder="en curso"'}></label></div></div>`).join('') : '<p class="empty">Sin horas registradas este día. Agrega un tramo o usa el cronómetro de Hoy.</p>';
   const tot = jorTotal(f, Date.now()), prep = S.filter(x=>x.k==='p').reduce((a,x)=>a+((x.c||Date.now())-x.a),0);
   $('jorNota').dataset.t = tot;
 }
@@ -2721,7 +2754,7 @@ function renderHoyBtns(list){
   $('qbG').textContent = g.length ? money(gt) : 'Sin gastos'; $('qbG').title = g.length ? g.length+' '+pl(g.length,'gasto','gastos') : '';
   const m = inv.ledger.filter(l=>l.tipo==='merma' && l.fecha===dia);
   $('qbM').textContent = m.length ? m.length+' '+pl(m.length,'registro','registros') : 'Sin merma';
-  const pend = fiadoPend(); $('qbF').textContent = pend.length ? money(pend.reduce((a,r)=>a+r.monto,0)) : 'Al corriente';
+  const pend = fiadoPend(); $('qbF').textContent = pend.length ? moneyF(pend.reduce((a,r)=>a+r.monto,0)) : 'Al corriente';
 }
 document.addEventListener('click', e=>{
   const q = e.target.closest('.qbtn'); if(q){ qToggle(q); return; }
@@ -2890,7 +2923,7 @@ function renderMermaTiles(){
     const ctl = unid(i)==='pza'
       ? `<div class="tctl"><button type="button" class="rb" data-mq="${id}" data-d="-1" aria-label="Quitar una merma de ${esc(i.nombre)}" ${hayQ?'':'disabled'}>−</button><input type="number" class="tcount" data-mn="${id}" value="${tot}" min="0" step="1" inputmode="numeric" aria-label="Merma de hoy: ${esc(i.nombre)}"><button type="button" class="rb plus" data-mq="${id}" data-d="1" aria-label="Sumar una merma de ${esc(i.nombre)}">+</button></div>`
       : `<div class="tctl"><span class="mval">${qtyTxt(i,tot)}</span><button type="button" class="rb plus" data-mk="${id}" aria-label="Registrar merma de ${esc(i.nombre)}">+</button></div>`;
-    return `<div class="tile mtile"><div class="grow"><div class="tname">${esc(i.nombre)}</div><div class="tmeta">${meta}</div></div>${ctl}</div>`;
+    return `<div class="tile mtile${unid(i)==='pza' && !tot ? ' mz' : ''}"><div class="grow"><div class="tname">${esc(i.nombre)}</div><div class="tmeta">${meta}</div></div>${ctl}</div>`;
   }).join('');
   const NH = narInfo();
   if(NH){
@@ -3110,7 +3143,7 @@ function renderResumen(){
 /* ================= ANÁLISIS ECONÓMICO ================= */
 const FIJO_RX = /renta|alquiler|sueldo|salari|n[oó]mina|luz|electric|agua|gas\b|internet|tel[eé]fono|permiso|licencia|seguro|publicidad|contador|impuesto|pr[eé]stamo|cr[eé]dito|intereses|mantenimiento|software|suscrip/i;
 const esFijo = cat => (aj.gTipo && aj.gTipo[cat]) ? aj.gTipo[cat]==='f' : FIJO_RX.test(cat||'');
-const m0 = n => priv ? CENSURA : (n<0?'−':'')+'$'+Math.round(Math.abs(n)).toLocaleString('es-MX');
+const m0 = n => { const t = (n<0?'−':'')+'$'+Math.round(Math.abs(n)).toLocaleString('es-MX'); return priv ? mask(t) : t; };
 const diasMes = (y,m) => new Date(y,m,0).getDate();
 const mesDe = f => f.slice(0,7);
 function anaMeses(){
@@ -4377,6 +4410,9 @@ function aplicarPriv(){
 }
 $('privBtn').addEventListener('click', ()=>{ priv = !priv; store(K.priv, priv); aplicarPriv(); refresh(); });
 aplicarPriv();
+function aplicarPrivF(){ const b = $('privFBtn'); b.innerHTML = privF ? ICO_EYEOFF : ICO_EYE; b.setAttribute('aria-pressed', privF ? 'true' : 'false'); b.title = b.ariaLabel = privF ? 'Mostrar montos de fiado' : 'Ocultar montos de fiado'; }
+$('privFBtn').addEventListener('click', ()=>{ privF = !privF; store('puesto_jugos_privf_v1', privF); aplicarPrivF(); refresh(); });
+aplicarPrivF();
 
 /* ================= FIADO: venta a crédito, se cobra después ================= */
 let fcart = {};
@@ -4385,11 +4421,11 @@ function renderFiado(){
   pend.forEach(r=>{ const k = r.fiado.toLowerCase(); (grupos[k] || (grupos[k] = {n:r.fiado, l:[]})).l.push(r); });
   const G = Object.values(grupos).sort((a,b)=>a.l[0].fecha.localeCompare(b.l[0].fecha) || a.n.localeCompare(b.n));
   const tot2 = pend.reduce((a,r)=>a+r.monto,0);
-  $('fiadoTot').textContent = pend.length ? 'Por cobrar '+money(tot2) : '';
+  $('fiadoTot').textContent = pend.length ? 'Por cobrar '+moneyF(tot2) : '';
   $('fCliList').innerHTML = [...new Set(rows.filter(r=>r.fiado).map(r=>r.fiado))].map(n=>`<option value="${esc(n)}">`).join('');
   $('fiadoLista').innerHTML = G.length ? G.map(g=>{
     const t = g.l.reduce((a,r)=>a+r.monto,0);
-    return `<div class="fgrp"><div class="fhead"><b>${esc(g.n)}</b><span class="mny"><b>${money(t)}</b></span></div><ul>${g.l.map(r=>`<li><div class="grow">${cap(parseD(r.fecha).toLocaleDateString('es-MX',{day:'numeric',month:'short'}).replace('.',''))} · ${r.prod ? fmtN(r.cant)+' × '+esc(pname(r)) : esc(r.desc||r.cat)}</div><span class="mny">${money(r.monto)}</span>${g.l.length>1 ? `<button type="button" class="btn small" data-cob="${esc(r.id)}">Cobrar</button>` : ''}<button type="button" class="x" data-del="${esc(r.id)}" title="Eliminar" aria-label="Eliminar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></li>`).join('')}</ul>${fabOpen===g.n.toLowerCase() ? `<div class="fabono"><label class="fabi"><i>$</i><input type="number" inputmode="decimal" min="0" step="any" max="${t}" placeholder="¿Cuánto te dieron?" data-abin="${esc(g.n.toLowerCase())}" aria-label="Cantidad recibida de ${esc(g.n)}"></label><button type="button" class="btn small primary" data-abok="${esc(g.n.toLowerCase())}">Recibir</button><button type="button" class="btn small" data-abno="1">Cancelar</button></div>` : `<div class="fabono"><button type="button" class="btn small primary" data-cobc="${esc(g.n.toLowerCase())}">Cobrar todo</button><button type="button" class="btn small" data-abre="${esc(g.n.toLowerCase())}">Otra cantidad</button></div>`}</div>`;
+    return `<div class="fgrp"><div class="fhead"><b>${esc(g.n)}</b><span class="mny"><b>${moneyF(t)}</b></span></div><ul>${g.l.map(r=>`<li><div class="grow">${cap(parseD(r.fecha).toLocaleDateString('es-MX',{day:'numeric',month:'short'}).replace('.',''))} · ${r.prod ? fmtN(r.cant)+' × '+esc(pname(r)) : esc(r.desc||r.cat)}</div><span class="mny">${moneyF(r.monto)}</span>${g.l.length>1 ? `<button type="button" class="btn small" data-cob="${esc(r.id)}">Cobrar</button>` : ''}<button type="button" class="x" data-del="${esc(r.id)}" title="Eliminar" aria-label="Eliminar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></li>`).join('')}</ul>${fabOpen===g.n.toLowerCase() ? `<div class="fabono"><label class="fabi"><i>$</i><input type="number" inputmode="decimal" min="0" step="any" max="${t}" placeholder="¿Cuánto te dieron?" data-abin="${esc(g.n.toLowerCase())}" aria-label="Cantidad recibida de ${esc(g.n)}"></label><button type="button" class="btn small primary" data-abok="${esc(g.n.toLowerCase())}">Recibir</button><button type="button" class="btn small" data-abno="1">Cancelar</button></div>` : `<div class="fabono"><button type="button" class="btn small primary" data-cobc="${esc(g.n.toLowerCase())}">Cobrar todo</button><button type="button" class="btn small" data-abre="${esc(g.n.toLowerCase())}">Otra cantidad</button></div>`}</div>`;
   }).join('') : '<p class="empty">Nadie te debe por ahora. Para fiar, abre la calculadora y activa «Fiado».</p>';
 }
 let fabOpen = '';
@@ -4413,18 +4449,18 @@ function abonar(k, monto){
   const pend = fiadoPend().filter(r=>r.fiado.toLowerCase()===k).sort((a,b)=>a.fecha.localeCompare(b.fecha));
   const total = round2(pend.reduce((a,r)=>a+r.monto,0));
   if(!(monto>0)){ toast('Escribe una cantidad mayor a cero'); return false; }
-  if(monto>total){ toast('Es más de lo que debe ('+money(total)+')'); return false; }
+  if(monto>total){ toast('Es más de lo que debe ('+moneyF(total)+')'); return false; }
   if(monto===total){ fabOpen=''; cobrar(pend.map(r=>r.id)); return true; }
   const antes = JSON.stringify(rows);
   rows.push(...abonoCore(pend, monto, hoy())); saveRows(); fabOpen='';
-  toast('Recibido '+money(monto)+' · '+pend[0].fiado+' · queda '+money(total-monto), ()=>{ rows = JSON.parse(antes); saveRows(); refresh(); });
+  toast('Recibido '+moneyF(monto)+' · '+pend[0].fiado+' · queda '+moneyF(total-monto), ()=>{ rows = JSON.parse(antes); saveRows(); refresh(); });
   refresh(); return true;
 }
 function cobrar(ids){
   const lista = rows.filter(r=>ids.includes(r.id) && r.fiado && !r.cobro); if(!lista.length) return;
   const h = hoy(); lista.forEach(r=>{ r.cobro = h; }); saveRows();
   const t = lista.reduce((a,r)=>a+r.monto,0);
-  toast('Cobrado '+money(t)+' · '+lista[0].fiado, ()=>{ lista.forEach(r=>{ r.cobro = ''; }); saveRows(); refresh(); });
+  toast('Cobrado '+moneyF(t)+' · '+lista[0].fiado, ()=>{ lista.forEach(r=>{ r.cobro = ''; }); saveRows(); refresh(); });
   refresh();
 }
 $('fiadoLista').addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.dataset.abin){ e.preventDefault(); abonar(e.target.dataset.abin, parseFloat(e.target.value)); } });
@@ -5037,6 +5073,7 @@ document.querySelectorAll('#v-aj .ajsec p').forEach(p=>{
 });
 
 /* ---- v57: hojas a pantalla (calendario, calculadora, locales) ---- */
+const FS_MODALES = () => [...document.querySelectorAll('.fsheet.open:not(.qin), #v-cal.open')];
 const FS_ABIERTAS = () => [...document.querySelectorAll('.fsheet.open, #v-cal.open')];
 
 const Q_COL={v:'var(--c1)',g:'var(--c4)',m:'var(--c5)',f:'var(--c3)'};
@@ -5052,11 +5089,12 @@ function qToggle(btn){
   const cx=sh.querySelector('.calx'); if(cx && !cx.dataset.chev){ cx.dataset.chev='1'; cx.innerHTML='<svg class="xi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'; cx.setAttribute('aria-label','Cerrar panel'); }
   const top=document.querySelector('.top,header'); const hh=(top&&['sticky','fixed'].includes(getComputedStyle(top).position))?Math.max(0,top.getBoundingClientRect().bottom):0;
   
-  grid.style.scrollMarginTop=(hh+8)+'px'; const goTop=()=>{ try{ grid.scrollIntoView({block:'start',behavior:'auto'}); }catch(_){ const y=grid.getBoundingClientRect().top+scrollY-hh-8; window.scrollTo(0,Math.max(0,y)); } }; goTop(); requestAnimationFrame(goTop); setTimeout(goTop,260);
+  
 }
-function fsAbrir(el){ el.classList.add('open'); $('mbk').classList.add('on'); document.body.classList.add('shopen'); }
-function fsCerrar(el){ if(CUE_DE[el.id]) cueMarcar(CUE_DE[el.id]); el.classList.remove('open'); if(el.classList.contains('qin')) document.querySelectorAll('.qbtn.on').forEach(b=>{b.classList.remove('on'); b.setAttribute('aria-expanded','false');}); if(!FS_ABIERTAS().length){ $('mbk').classList.remove('on'); document.body.classList.remove('shopen'); } }
-function fsCerrarTop(){ const l = FS_ABIERTAS(); if(l.length) fsCerrar(l[l.length-1]); }
+let FS_Y = 0;
+function fsAbrir(el){ if(!document.body.classList.contains('shopen')) FS_Y = window.scrollY; el.classList.add('open'); $('mbk').classList.add('on'); document.body.classList.add('shopen'); }
+function fsCerrar(el){ if(CUE_DE[el.id]) cueMarcar(CUE_DE[el.id]); el.classList.remove('open'); if(el.classList.contains('qin')) document.querySelectorAll('.qbtn.on').forEach(b=>{b.classList.remove('on'); b.setAttribute('aria-expanded','false');}); if(!FS_MODALES().length){ $('mbk').classList.remove('on'); document.body.classList.remove('shopen'); const y = FS_Y; if(Math.abs(window.scrollY-y)>2){ window.scrollTo(0,y); requestAnimationFrame(()=>window.scrollTo(0,y)); } } }
+function fsCerrarTop(){ const l = FS_MODALES(); if(l.length) fsCerrar(l[l.length-1]); }
 $('mbk').addEventListener('click', fsCerrarTop);
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !document.querySelector('.npop:not([hidden])')) fsCerrarTop(); });
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t, e=>e.preventDefault(), {passive:false}));
@@ -5216,7 +5254,7 @@ function diagDatos(){
   ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
   ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
   ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
-  ok('Versión', true, 'v100 · '+new Date().toLocaleString('es-MX'));
+  ok('Versión', true, 'v107 · '+new Date().toLocaleString('es-MX'));
   return R;
 }
 function diagAbrir(){
@@ -5237,7 +5275,7 @@ function calCerrar(){ fsCerrar($('v-cal')); }
 $('calAbrir').addEventListener('click', calAbrir);
 $('calCerrar').addEventListener('click', calCerrar);
 matchMedia('(min-width:1000px)').addEventListener('change', e=>{ if(e.matches) calCerrar(); });
-let ccart = {}, ccF = false, ccPay = '', ccHist = [], ccKey = false;
+let ccart = {}, ccF = false, ccPay = '', ccHist = [];
 function ccOrden(){
   if(!aj.calcFreq) return inv.productos;
   const desde = isoD(addDays(parseD(hoy()),-60)), n = {};
@@ -5255,17 +5293,16 @@ function ccRender(){
   $('ccItems').textContent = hay ? it.map(([id,q])=>q+'× '+prod(id).nombre).join(' · ') : 'Toca los productos';
   $('ccCli').hidden = !ccF; $('ccItems').hidden = ccF;
   $('ccPzas').textContent = n+' '+(n===1?'pieza':'piezas'); $('ccTot').textContent = pr(tot);
-  $('kPayLine').hidden = !(pay>0 && hay);
-  $('kPay').textContent = '$'+ccPay; $('kRes').textContent = dif>=0 ? 'Cambio '+pr(dif) : 'Faltan '+pr(-dif); $('kRes').className = dif>=0 ? 'ok' : 'mal';
+  $('kPayLine').hidden = !ccPay;
+  $('kPay').textContent = '$'+ccPay; $('kRes').textContent = !hay ? 'Elige productos' : (dif>=0 ? 'Cambio '+pr(dif) : 'Faltan '+pr(-dif)); $('kRes').className = !hay ? 'hint' : (dif>=0 ? 'ok' : 'mal');
   const sug = []; [Math.ceil((tot+0.001)/50)*50, Math.ceil((tot+0.001)/100)*100, 20,50,100,200,500,1000].forEach(b=>{ if(b>tot && !sug.includes(b)) sug.push(b); });
-  sug.sort((a,b)=>a-b); const bills = hay ? sug.slice(0, $('calcM').clientWidth>=420 ? 5 : 3) : [];
-  $('ccChips').innerHTML = bills.map(b=>`<button type="button" class="ccchip${pay===b?' on':''}" data-pg="${pay===b?'':b}" aria-pressed="${pay===b}">$${b}</button>`).join('')+(hay?`<button type="button" class="ccchip ktog${ccKey?' on':''}" id="kTog" aria-pressed="${ccKey}">123</button>`:'')+`<button type="button" class="ccchip fia${ccF?' on':''}" id="ccFtog" role="switch" aria-checked="${ccF}">Fiado</button>`;
-  $('ccList').hidden = ccKey; $('kPad').hidden = !ccKey;
+  sug.sort((a,b)=>a-b); const bills = hay ? sug.slice(0, $('calcM').clientWidth>=420 ? 5 : 4) : [];
+  $('ccChips').innerHTML = bills.map(b=>`<button type="button" class="ccchip${pay===b?' on':''}" data-pg="${pay===b?'':b}" aria-pressed="${pay===b}">$${b}</button>`).join('')+`<button type="button" class="ccchip fia${ccF?' on':''}" id="ccFtog" role="switch" aria-checked="${ccF}">Fiado</button>`;
   $('ccReg').disabled = !hay || (pay>0 && pay<tot && !ccF);
   $('ccReg').textContent = parcial ? 'Fiar '+pr(tot-pay) : (fia ? 'Fiar' : 'Cobrar');
   $('calcM').classList.toggle('fia', fia);
 }
-function ccAbrir(){ ccart = {}; ccF = false; ccPay = ''; ccHist = []; ccKey = false; $('ccCli').value = ''; ccRender(); fsAbrir($('calcM')); }
+function ccAbrir(){ ccart = {}; ccF = false; ccPay = ''; ccHist = []; $('ccCli').value = ''; ccRender(); fsAbrir($('calcM')); }
 function ccCerrar(){ fsCerrar($('calcM')); }
 $('calcBtn').addEventListener('click', ccAbrir);
 $('ccX').addEventListener('click', ccCerrar);
@@ -5275,7 +5312,7 @@ $('ccList').addEventListener('click', e=>{ const b = e.target.closest('button[da
   if(b.dataset.cp){ const id = b.dataset.cp; ccart[id] = (ccart[id]||0)+1; ccHist.push(id); }
   else { const id = b.dataset.cm; ccart[id] = Math.max(0,(ccart[id]||0)-1); if(!ccart[id]) delete ccart[id]; const k = ccHist.lastIndexOf(id); if(k>=0) ccHist.splice(k,1); }
   ccRender(); });
-$('ccChips').addEventListener('click', e=>{ if(e.target.closest('#kTog')){ ccKey = !ccKey; ccRender(); return; } const f = e.target.closest('#ccFtog');
+$('ccChips').addEventListener('click', e=>{ const f = e.target.closest('#ccFtog');
   if(f){ ccF = !ccF; if(!ccF) $('ccCli').value=''; ccRender(); if(ccF) setTimeout(()=>{ try{ $('ccCli').focus({preventScroll:true}); }catch(_){} },60); return; }
   const b = e.target.closest('[data-pg]'); if(!b) return; ccPay = b.dataset.pg || ''; ccRender(); });
 $('kPad').addEventListener('click', e=>{ const b = e.target.closest('button[data-k]'); if(!b) return; const k = b.dataset.k;
@@ -5283,7 +5320,6 @@ $('kPad').addEventListener('click', e=>{ const b = e.target.closest('button[data
   if(ccPay==='0' && k!=='.') ccPay = ''; if(k==='.' && !ccPay) ccPay = '0';
   const dec = ccPay.split('.')[1]; if(dec!==undefined && dec.length>=2 && k!=='.') return;
   ccPay += k; ccRender(); });
-$('kOk').addEventListener('click', ()=>{ ccKey = false; ccRender(); });
 $('kBack').addEventListener('click', ()=>{
   if(ccPay){ ccPay = ccPay.slice(0,-1); if(ccPay==='0') ccPay=''; }
   else if(ccHist.length){ const id = ccHist.pop(); ccart[id] = Math.max(0,(ccart[id]||0)-1); if(!ccart[id]) delete ccart[id]; }
