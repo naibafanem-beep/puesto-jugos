@@ -1379,7 +1379,8 @@
   #calcM .kk{box-sizing:border-box;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;margin:0;padding:0;border-radius:14px;border:0;background:var(--chip);color:var(--text);font:inherit;font-size:1.3rem;font-weight:600;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation;display:flex;align-items:center;justify-content:center}
   #calcM .kk:active{filter:brightness(.93)}
   #calcM .kk.kop{background:var(--chip2,var(--chip));color:var(--accent);font-size:1.2rem}
-  #calcM .kk.go{grid-column:4;grid-row:3 / span 2;background:var(--accent);color:var(--on-accent);font-size:1.05rem;font-weight:700;padding:0 4px;white-space:normal;line-height:1.15;text-align:center}
+  #calcM .kk.kfia{grid-column:4;grid-row:3;background:transparent;border:1.5px dashed #2563eb;color:#2563eb;font-size:.95rem;font-weight:700} #calcM .kk.kfia.on{background:#2563eb;border-style:solid;color:#fff}
+  #calcM .kk.go{grid-column:4;grid-row:4;background:var(--accent);color:var(--on-accent);font-size:1.05rem;font-weight:700;padding:0 4px;white-space:normal;line-height:1.15;text-align:center}
   #calcM .kk.go:disabled{opacity:.45}
   #calcM.fia .kk.go{background:#2563eb !important;color:#fff !important}
   @media (max-height:640px){ #calcM .kpad{grid-template-rows:repeat(4,40px)} #calcM .kdisp .kl2 b{font-size:2rem} }
@@ -1454,6 +1455,8 @@
   .mvh select.mvf{box-sizing:border-box;width:auto !important;min-width:0;max-width:60%;height:30px !important;min-height:30px !important;padding:0 28px 0 12px !important;font-size:.78rem !important;line-height:1;font-weight:600;border-radius:99px !important}
   #hoyLista .mhr{min-width:0;width:36px;margin-right:2px}
   .mvh .dd{display:inline-block;width:auto;max-width:70%} .mvh .ddb{width:auto;max-width:100%;height:30px;min-height:30px;padding:0 10px 0 12px;font-size:.78rem;font-weight:600;border-radius:99px;gap:6px}
+  #calcM .kk.kfia{font-size:.85rem} #calcM .kk.go{font-size:.9rem}
+  #calcM .kpad{grid-template-rows:repeat(4,40px) !important}
 </style>
 </head>
 <body>
@@ -2074,8 +2077,8 @@
   <div class="kpad" id="kPad">
     <button type="button" class="kk" data-k="7">7</button><button type="button" class="kk" data-k="8">8</button><button type="button" class="kk" data-k="9">9</button><button type="button" class="kk kop" id="kBack" aria-label="Borrar">⌫</button>
     <button type="button" class="kk" data-k="4">4</button><button type="button" class="kk" data-k="5">5</button><button type="button" class="kk" data-k="6">6</button><button type="button" class="kk kop" id="ccLimp" aria-label="Limpiar todo">C</button>
-    <button type="button" class="kk" data-k="1">1</button><button type="button" class="kk" data-k="2">2</button><button type="button" class="kk" data-k="3">3</button><button type="button" class="kk go" id="ccReg" disabled>Cobrar</button>
-    <button type="button" class="kk" data-k="0">0</button><button type="button" class="kk" data-k="00">00</button><button type="button" class="kk" data-k=".">.</button>
+    <button type="button" class="kk" data-k="1">1</button><button type="button" class="kk" data-k="2">2</button><button type="button" class="kk" data-k="3">3</button><button type="button" class="kk kfia" id="ccFtog" role="switch" aria-checked="false">Fiado</button>
+    <button type="button" class="kk" data-k="00">00</button><button type="button" class="kk" data-k="0">0</button><button type="button" class="kk" data-k=".">.</button><button type="button" class="kk go" id="ccReg" disabled>Cobrar</button>
   </div>
 </div>
 <div class="fsheet" id="wizM" role="dialog" aria-modal="true" aria-labelledby="wizT">
@@ -5281,7 +5284,7 @@ function diagDatos(){
   ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
   ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
   ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
-  ok('Versión', true, 'v109 · '+new Date().toLocaleString('es-MX'));
+  ok('Versión', true, 'v110 · '+new Date().toLocaleString('es-MX'));
   return R;
 }
 function diagAbrir(){
@@ -5314,7 +5317,7 @@ function ccRender(){
   $('ccSub').textContent = cap(parseD(dia).toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,''));
   $('ccOrd').setAttribute('aria-checked', aj.calcFreq ? 'true' : 'false');
   $('ccList').innerHTML = inv.productos.length ? ccOrden().map(p=>{ const q = ccart[p.id]||0;
-    return `<div class="kpw"><button type="button" class="kp${q?' on':''}" data-cp="${esc(p.id)}"><span class="kpn">${esc(p.nombre)}</span><span class="kpp">${pr(p.precio)}</span></button>${q?`<button type="button" class="kq" data-cm="${esc(p.id)}" aria-label="Quitar una ${esc(p.nombre)}">${q}</button>`:''}</div>`; }).join('')+`<div class="kpw"><button type="button" class="kp kfia${ccF?' on':''}" id="ccFtog" role="switch" aria-checked="${ccF}"><span class="kpn">Fiado</span><span class="kpp">${ccF?'Activado':'Cobrar después'}</span></button></div>` : '<p class="note">Agrega productos en Ajustes → Negocio.</p>';
+    return `<div class="kpw"><button type="button" class="kp${q?' on':''}" data-cp="${esc(p.id)}"><span class="kpn">${esc(p.nombre)}</span><span class="kpp">${pr(p.precio)}</span></button>${q?`<button type="button" class="kq" data-cm="${esc(p.id)}" aria-label="Quitar una ${esc(p.nombre)}">${q}</button>`:''}</div>`; }).join('') : '<p class="note">Agrega productos en Ajustes → Negocio.</p>';
   const {it, tot, n} = ccTotal(), hay = it.length>0, pay = parseFloat(ccPay)||0, dif = round2(pay-tot);
   const fia = ccF && !(pay>0 && pay>=tot), parcial = fia && pay>0 && pay<tot;
   $('ccItems').textContent = hay ? it.map(([id,q])=>q+'× '+prod(id).nombre).join(' · ') : 'Toca los productos';
@@ -5325,6 +5328,7 @@ function ccRender(){
   const sug = []; [Math.ceil((tot+0.001)/50)*50, Math.ceil((tot+0.001)/100)*100, 20,50,100,200,500,1000].forEach(b=>{ if(b>tot && !sug.includes(b)) sug.push(b); });
   sug.sort((a,b)=>a-b); const bills = hay ? sug.slice(0, $('calcM').clientWidth>=420 ? 5 : 4) : [];
   $('ccChips').innerHTML = bills.map(b=>`<button type="button" class="ccchip${pay===b?' on':''}" data-pg="${pay===b?'':b}" aria-pressed="${pay===b}">$${b}</button>`).join('');
+  { const ft = $('ccFtog'); ft.classList.toggle('on', ccF); ft.setAttribute('aria-checked', ccF); }
   $('ccReg').disabled = !hay || (pay>0 && pay<tot && !ccF);
   $('ccReg').textContent = parcial ? 'Fiar '+pr(tot-pay) : (fia ? 'Fiar' : 'Cobrar');
   $('calcM').classList.toggle('fia', fia);
@@ -5335,8 +5339,8 @@ $('calcBtn').addEventListener('click', ccAbrir);
 $('ccX').addEventListener('click', ccCerrar);
 $('ccOrd').addEventListener('click', ()=>{ aj.calcFreq = !aj.calcFreq; saveAj(); ccRender(); });
 $('ccLimp').addEventListener('click', ()=>{ ccart = {}; ccF = false; ccPay = ''; ccHist = []; $('ccCli').value=''; ccRender(); });
+$('ccFtog').addEventListener('click', ()=>{ ccF = !ccF; if(!ccF) $('ccCli').value=''; ccRender(); if(ccF) setTimeout(()=>{ try{ $('ccCli').focus({preventScroll:true}); }catch(_){} },60); });
 $('ccList').addEventListener('click', e=>{
-  if(e.target.closest('#ccFtog')){ ccF = !ccF; if(!ccF) $('ccCli').value=''; ccRender(); if(ccF) setTimeout(()=>{ try{ $('ccCli').focus({preventScroll:true}); }catch(_){} },60); return; }
   const b = e.target.closest('button[data-cp],button[data-cm]'); if(!b) return;
   if(b.dataset.cp){ const id = b.dataset.cp; ccart[id] = (ccart[id]||0)+1; ccHist.push(id); }
   else { const id = b.dataset.cm; ccart[id] = Math.max(0,(ccart[id]||0)-1); if(!ccart[id]) delete ccart[id]; const k = ccHist.lastIndexOf(id); if(k>=0) ccHist.splice(k,1); }
