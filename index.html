@@ -1380,7 +1380,7 @@
   #calcM .kk:active{filter:brightness(.93)}
   #calcM .kk.kop{background:var(--chip2,var(--chip));color:var(--accent);font-size:1.2rem}
   #calcM .kk.kfia{grid-column:4;grid-row:3;background:transparent;border:1.5px dashed #2563eb;color:#2563eb;font-size:.95rem;font-weight:700} #calcM .kk.kfia.on{background:#2563eb;border-style:solid;color:#fff}
-  #calcM .kk.go{grid-column:4;grid-row:4;background:var(--accent);color:var(--on-accent);font-size:1.05rem;font-weight:700;padding:0 4px;white-space:normal;line-height:1.15;text-align:center}
+  #calcM .kk.go{grid-column:4;grid-row:3 / span 2;background:var(--accent);color:var(--on-accent);font-size:1.05rem;font-weight:700;padding:0 4px;white-space:normal;line-height:1.15;text-align:center}
   #calcM .kk.go:disabled{opacity:.45}
   #calcM.fia .kk.go{background:#2563eb !important;color:#fff !important}
   @media (max-height:640px){ #calcM .kpad{grid-template-rows:repeat(4,40px)} #calcM .kdisp .kl2 b{font-size:2rem} }
@@ -1455,8 +1455,18 @@
   .mvh select.mvf{box-sizing:border-box;width:auto !important;min-width:0;max-width:60%;height:30px !important;min-height:30px !important;padding:0 28px 0 12px !important;font-size:.78rem !important;line-height:1;font-weight:600;border-radius:99px !important}
   #hoyLista .mhr{min-width:0;width:36px;margin-right:2px}
   .mvh .dd{display:inline-block;width:auto;max-width:70%} .mvh .ddb{width:auto;max-width:100%;height:30px;min-height:30px;padding:0 10px 0 12px;font-size:.78rem;font-weight:600;border-radius:99px;gap:6px}
-  #calcM .kk.kfia{font-size:.85rem} #calcM .kk.go{font-size:.9rem}
-  #calcM .kpad{grid-template-rows:repeat(4,40px) !important}
+  #calcM .kk.go{font-size:.9rem}
+  #calcM .fsw{flex:0 0 auto;margin:0 0 0 auto;box-sizing:border-box;display:inline-flex;align-items:center;gap:7px;height:26px;min-height:26px;max-height:26px;padding:0 4px 0 9px;border-radius:13px;border:0;background:rgba(255,247,239,.12);color:rgba(255,247,239,.8);font:inherit;font-size:.74rem;font-weight:650;-webkit-appearance:none;appearance:none;touch-action:manipulation;cursor:pointer}
+  #calcM .fsw i{position:relative;display:block;width:30px;height:18px;border-radius:9px;background:rgba(255,247,239,.3);transition:background .15s}
+  #calcM .fsw i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}
+  #calcM .fsw.on{background:#2563eb;color:#fff} #calcM .fsw.on i{background:rgba(255,255,255,.35)} #calcM .fsw.on i::after{transform:translateX(12px)}
+  #calcM .kl1{min-height:28px;margin-bottom:3px}
+  #calcM .fsw{height:26px;min-height:26px;max-height:26px;padding:0 4px 0 11px;gap:8px;margin-top:-2px}
+  #calcM .kl1{min-height:22px;margin-bottom:2px}
+  #calcM .fsw{height:20px;min-height:20px;max-height:20px;padding:0 3px 0 8px;gap:6px;margin-top:0;font-size:.66rem;border-radius:10px}
+  #calcM .fsw i{width:24px;height:14px;border-radius:7px}
+  #calcM .fsw i::after{top:2px;left:2px;width:10px;height:10px}
+  #calcM .fsw.on i::after{transform:translateX(10px)}
 </style>
 </head>
 <body>
@@ -2068,7 +2078,7 @@
 <div class="fsheet" id="calcM" role="dialog" aria-modal="true" aria-labelledby="ccTit">
   <div class="shhead"><div><h3 id="ccTit">Calculadora</h3><div class="ccsub"><small id="ccSub"></small><button type="button" class="ccord" id="ccOrd" role="switch" aria-checked="false" title="Ordenar por lo más vendido"><i aria-hidden="true"></i>Más vendidos</button></div></div><div class="fhr"><button type="button" class="calx" id="ccX" aria-label="Cerrar calculadora"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
   <div class="kdisp" id="kDisp">
-    <div class="kl1"><span class="kitems" id="ccItems">Toca los productos</span><input type="text" id="ccCli" maxlength="40" placeholder="¿A quién se le fía?" autocomplete="off" aria-label="Nombre del cliente" hidden></div>
+    <div class="kl1"><span class="kitems" id="ccItems">Toca los productos</span><input type="text" id="ccCli" maxlength="40" placeholder="¿A quién se le fía?" autocomplete="off" aria-label="Nombre del cliente" hidden><button type="button" class="fsw" id="ccFtog" role="switch" aria-checked="false"><span>Fiado</span><i aria-hidden="true"></i></button></div>
     <div class="kl2"><small>TOTAL · <span id="ccPzas">0 piezas</span></small><b id="ccTot">$0.00</b></div>
     <div class="kl3" id="kPayLine" hidden><span>Pagan con <b id="kPay"></b></span><b id="kRes"></b></div>
   </div>
@@ -2077,8 +2087,8 @@
   <div class="kpad" id="kPad">
     <button type="button" class="kk" data-k="7">7</button><button type="button" class="kk" data-k="8">8</button><button type="button" class="kk" data-k="9">9</button><button type="button" class="kk kop" id="kBack" aria-label="Borrar">⌫</button>
     <button type="button" class="kk" data-k="4">4</button><button type="button" class="kk" data-k="5">5</button><button type="button" class="kk" data-k="6">6</button><button type="button" class="kk kop" id="ccLimp" aria-label="Limpiar todo">C</button>
-    <button type="button" class="kk" data-k="1">1</button><button type="button" class="kk" data-k="2">2</button><button type="button" class="kk" data-k="3">3</button><button type="button" class="kk kfia" id="ccFtog" role="switch" aria-checked="false">Fiado</button>
-    <button type="button" class="kk" data-k="00">00</button><button type="button" class="kk" data-k="0">0</button><button type="button" class="kk" data-k=".">.</button><button type="button" class="kk go" id="ccReg" disabled>Cobrar</button>
+    <button type="button" class="kk" data-k="1">1</button><button type="button" class="kk" data-k="2">2</button><button type="button" class="kk" data-k="3">3</button><button type="button" class="kk go" id="ccReg" disabled>Cobrar</button>
+    <button type="button" class="kk" data-k="00">00</button><button type="button" class="kk" data-k="0">0</button><button type="button" class="kk" data-k=".">.</button>
   </div>
 </div>
 <div class="fsheet" id="wizM" role="dialog" aria-modal="true" aria-labelledby="wizT">
@@ -5284,7 +5294,7 @@ function diagDatos(){
   ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
   ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
   ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
-  ok('Versión', true, 'v110 · '+new Date().toLocaleString('es-MX'));
+  ok('Versión', true, 'v114 · '+new Date().toLocaleString('es-MX'));
   return R;
 }
 function diagAbrir(){
