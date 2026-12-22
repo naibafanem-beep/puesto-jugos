@@ -1515,6 +1515,180 @@
   #calcM .kprods,#calcM .kprods{grid-auto-rows:auto !important} #calcM .kpw{height:auto;min-height:0} #calcM .kp{height:auto;min-height:54px}
   @media (max-height:640px){ #calcM .kp{min-height:46px} }
   #calcM .kprods{padding:9px 6px 2px 0 !important;margin-right:-6px} #calcM .kp.on{padding-left:14px;padding-right:14px}
+  /* Resumen: Días trabajados y Apartado = dos tarjetas lado a lado */
+  .litk{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin:2px 0 10px;padding:8px 12px;border-radius:12px;background:var(--chip)}
+  .litk small{color:var(--muted);font-size:.74rem;flex:0 0 auto} .litk b{font-size:1.05rem;font-weight:650;color:var(--c3)} .litk em{font-style:normal;color:var(--muted);font-size:.74rem}
+  .litk[hidden]{display:none}
+  .cols2.rcards{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:10px !important;align-items:stretch;background:none;box-shadow:none;border:0;padding:0}
+  .rcards .rpan{margin:0;padding:12px 11px;min-width:0;display:flex;flex-direction:column;gap:6px}
+  .rcards .bh{display:flex;flex-direction:column;align-items:stretch !important;gap:6px !important;margin:0 !important}
+  .rcards .bh h3{margin:0;font-size:.82rem;letter-spacing:.05em}
+  .rcards .mseg{display:flex;width:100%;box-sizing:border-box}
+  .rcards .mseg button{flex:1 1 0;min-width:0;padding:5px 2px;font-size:.66rem}
+  .rcards .pcts{display:flex;width:100%;justify-content:space-between;gap:3px}
+  .rcards .pcts button{width:28px;height:28px;min-width:28px;max-width:28px;min-height:28px}
+  .rcards .pcts input{flex:1 1 auto;min-width:0;width:auto;min-height:28px;font-size:.88rem}
+  .rcards .rbig{margin:0}
+  .rcards .rbig b{font-size:1.5rem} .rcards .rbig span{font-size:.74rem}
+  .rcards .apbar{margin:0}
+  .rcards .rtiles,.rcards .rtiles.t2{display:flex;flex-direction:column;gap:0}
+  .rcards .rtiles>div{display:flex;align-items:baseline;justify-content:space-between;gap:6px;background:none;border-radius:0;padding:5px 0;border-top:1px solid var(--line)}
+  .rcards .rtiles small{flex:0 1 auto;font-size:.7rem;overflow:visible;text-overflow:clip}
+  .rcards .rtiles b{font-size:.82rem;white-space:nowrap;text-align:right}
+  .rcards .rbest{margin:0;font-size:.72rem;line-height:1.3;color:var(--muted)}
+  .rcards .bh h3{font-size:.76rem;letter-spacing:.03em;min-height:26px;white-space:nowrap}
+  .rcards .colh{gap:4px;min-height:26px} .rcards .colh::after{width:8px;height:8px;border-width:2.5px;margin:0 3px 0 4px}
+  .rcards .mseg{height:auto} .rcards .mseg button{padding:6px 2px}
+  /* tarjetas minimalistas: lo necesario, detalle al tocar */
+  .rcards .rtap{box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:6px;width:100%;text-align:left;font:inherit;color:var(--text);border:0;cursor:pointer;position:relative;padding:12px 12px 12px;-webkit-appearance:none;appearance:none;touch-action:manipulation;min-height:98px}
+  .rcards .rtap:active{filter:brightness(.96)}
+  .rcards .rtap::after{content:"";position:absolute;top:13px;right:12px;width:7px;height:7px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:rotate(45deg);opacity:.7}
+  .rcards .rtt{font-size:.74rem;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);display:block;padding-right:16px}
+  .rcards .rtt em{font-style:normal;color:var(--muted);letter-spacing:0;text-transform:none;font-weight:600;margin-left:2px}
+  .rcards .rbig{display:flex;align-items:baseline;gap:6px;margin:0;min-width:0}
+  .rcards .rbig b{font-size:1.65rem}
+  .rcards .rsub{font-size:.72rem;color:var(--muted);display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
+  .rcards .rsub b{font-weight:650;color:var(--text)}
+  .rcards .apbar{display:block;margin:0}
+  .rsh .rtiles{display:flex;flex-direction:column;gap:0;margin-top:10px}
+  .rsh .rtiles>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;background:none;border-radius:0;padding:10px 0;border-top:1px solid var(--line)}
+  .rsh .rtiles small{font-size:.86rem;color:var(--muted);overflow:visible}
+  .rsh .rtiles b{font-size:1rem}
+  .rsh .mseg{display:flex;width:100%;box-sizing:border-box;margin-top:6px} .rsh .mseg button{flex:1;padding:9px 6px;font-size:.85rem}
+  .rsh .pcts{display:flex;width:100%;justify-content:space-between;gap:8px;margin-top:6px;font-size:.95rem}
+  .rsh .pcts button{width:40px;height:40px;min-width:40px;max-width:40px;min-height:40px} .rsh .pcts input{flex:1;min-height:40px;font-size:1.1rem}
+  .rsh .rbest{margin:6px 0 0;font-size:.82rem}
+  /* tarjetas con color y formas de la app */
+  .rcards{--rt-bg:var(--chip);--rt-fg:var(--accent);--rt-on:var(--on-accent)}
+  .rcards .rtap{border-radius:22px !important;padding:12px !important;gap:10px;min-height:112px;background:var(--rt-bg) !important;box-shadow:none !important;border:1.5px solid transparent;overflow:hidden}
+  .rcards .rtap::after{display:none}
+  .rcards .rt-d{--rt-bg:var(--chip);--rt-fg:var(--accent);--rt-on:var(--on-accent)}
+  .rcards .rt-a{--rt-bg:#e1f2e6;--rt-fg:#17803f;--rt-on:#fff}
+  :root[data-theme="dark"] .rcards .rt-a{--rt-bg:#1f3a2b;--rt-fg:#74d6a0;--rt-on:#0f2418}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .rcards .rt-a{--rt-bg:#1f3a2b;--rt-fg:#74d6a0;--rt-on:#0f2418} }
+  .rcards .rhd{display:flex;align-items:center;gap:7px;min-width:0}
+  .rcards .rbadge{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--rt-fg);color:var(--rt-on);display:grid;place-items:center}
+  .rcards .rbadge svg{width:16px !important;height:16px !important;display:block}
+  .rcards .rtt{flex:1;min-width:0;padding:0;font-size:.7rem;letter-spacing:.03em;color:var(--rt-fg);line-height:1.15;overflow-wrap:anywhere}
+  .rcards .rgo{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.55);position:relative}
+  :root[data-theme="dark"] .rcards .rgo{background:rgba(255,255,255,.1)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .rcards .rgo{background:rgba(255,255,255,.1)} }
+  .rcards .rgo::before{content:"";position:absolute;left:7px;top:7px;width:6px;height:6px;border-top:2px solid var(--rt-fg);border-right:2px solid var(--rt-fg);transform:rotate(45deg);margin-left:-1px}
+  .rcards .rbig b{font-size:1.75rem;color:var(--text)}
+  .rcards .rbig span{color:var(--muted)}
+  .rcards .rsub{color:var(--muted);font-size:.72rem;white-space:normal;display:block}
+  .rcards .rsub b{color:var(--rt-fg)}
+  .rcards .rt-d .rsub{display:flex;white-space:nowrap}
+  .rcards .rtt{overflow-wrap:normal;word-break:normal} @media (max-width:340px){ .rcards .rgo{display:none} .rcards .rtt{font-size:.66rem} .rcards .rbadge{flex-basis:24px;width:24px;height:24px} }
+  /* web: calculadora y ventanas de Resumen */
+  @media (min-width:1000px){
+    #calcM{left:50% !important;right:auto !important;width:460px !important;max-width:460px !important;margin:0 !important;transform:translate(-50%,calc(-50% + 40px)) !important;align-items:stretch !important}
+    #calcM.open{transform:translate(-50%,-50%) !important}
+    #calcM .shp{max-width:none}
+    #sheetDias .shhead .calx,#sheetAp .shhead .calx{display:inline-grid !important}
+    #sheetDias,#sheetAp{left:50%;right:auto;width:420px;max-width:420px;margin:0;transform:translate(-50%,calc(-50% + 40px)) !important}
+    #sheetDias.open,#sheetAp.open{transform:translate(-50%,-50%) !important}
+  }
+  .rcards .rbig b{font-size:1.35rem} .rcards .rbig span{font-size:.72rem}
+  .rcards .rtap{min-height:96px}
+  @media (min-width:1000px){
+    #v-resumen .kpis{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:14px 28px}
+    .rsheets{grid-template-columns:minmax(0,1fr) !important} #chLinea{max-width:640px}
+  }
+
+  /* v125 tarjetas acordeón */
+  .cols2.rcards{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:10px !important;align-items:start}
+  .rx{border-radius:20px;background:var(--rt-bg);border:1.5px solid var(--rt-fg);border-bottom-width:4px;min-width:0;overflow:hidden;transition:transform .12s}
+  .rx.open{grid-column:1/-1;order:-1}
+  .rxh{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;width:100%;padding:12px 13px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .rx:active:not(.open){transform:translateY(2px)}
+  .rx-t{font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--rt-fg);white-space:nowrap}
+  .rx-n{display:flex;align-items:baseline;gap:6px;min-width:0}
+  .rx-n b{font-size:1.35rem;color:var(--text);font-weight:700;white-space:nowrap}
+  .rx-n span{font-size:.72rem;color:var(--muted)}
+  .rx-s{font-size:.72rem;color:var(--muted);display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
+  .rx-s b{color:var(--rt-fg);font-weight:700}
+  .rxb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+  .rx.open .rxb{grid-template-rows:1fr}
+  .rxi{overflow:hidden;min-height:0;padding:0 13px;opacity:0;transition:opacity .25s ease,padding .3s ease;display:flex;flex-direction:column;gap:10px}
+  .rx.open .rxi{opacity:1;padding:2px 13px 14px}
+  .rx .mseg{display:flex;width:100%}
+  .rxt2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .rxt2>div{background:rgba(255,255,255,.55);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+  :root[data-theme="dark"] .rxt2>div{background:rgba(255,255,255,.08)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .rxt2>div{background:rgba(255,255,255,.08)} }
+  .rxt2 small{font-size:.68rem;color:var(--muted)} .rxt2 b{font-size:.95rem;white-space:nowrap}
+  .rx .rbest{margin:0;font-size:.74rem}
+  .rx .pcts{display:flex;align-items:center;gap:8px;width:100%}
+  .rx .pcts input{flex:1;min-width:0}
+  .rt-a .rx-s{display:block;white-space:normal}
+
+  /* v126 sin contorno, expande en su columna */
+  .rx{border:0 !important;box-shadow:0 1px 2px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.06);border-radius:20px}
+  .rx.open{grid-column:auto !important;order:0 !important}
+  .rxh{padding:13px}
+  .rxi{gap:8px}
+  .rx.open .rxi{padding:0 13px 13px}
+  .rxt2{display:flex;flex-direction:column;gap:0}
+  .rxt2>div{background:none !important;border-radius:0;padding:7px 0;flex-direction:row;align-items:baseline;justify-content:space-between;gap:6px;border-top:1px solid rgba(0,0,0,.09)}
+  :root[data-theme="dark"] .rxt2>div{border-top-color:rgba(255,255,255,.12)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .rxt2>div{border-top-color:rgba(255,255,255,.12)} }
+  .rxt2 small{font-size:.72rem} .rxt2 b{font-size:.85rem}
+  .rx .mseg button{font-size:.66rem;padding:6px 2px}
+  .rx .pcts{gap:5px} .rx .pcts button{width:30px;height:30px;min-width:30px;max-width:30px;min-height:30px;flex:0 0 30px}
+  .rx .pcts span{font-size:.8rem}
+  .rx .rbest{font-size:.72rem;line-height:1.3;color:var(--muted)}
+
+  /* v127 expansión horizontal, mismo tamaño */
+  .cols2.rcards{display:flex !important;flex-direction:row;gap:10px !important;align-items:stretch !important}
+  .rcards .rx{flex:1 1 0;min-width:0;transition:flex-grow .35s ease,transform .12s;display:flex;flex-direction:column}
+  .rcards .rx.open{flex-grow:1.5}
+  .rcards.hasopen .rx:not(.open) .rx-n span,.rcards.hasopen .rx:not(.open) .rx-s{display:none}
+  .rcards.hasopen .rx:not(.open) .rx-n b{font-size:1.1rem}
+  .rx .rxb{flex:0 0 auto}
+  @media (min-width:1000px){ .rcards .rx{max-width:none} }
+  .rcards.hasopen .rx:not(.open) .rxh{padding:13px 10px} .rcards.hasopen .rx:not(.open) .rx-t{font-size:.6rem;letter-spacing:0;overflow:hidden;text-overflow:ellipsis}
+
+  /* v128 resumen */
+  .perbar{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .perbar::-webkit-scrollbar{display:none}
+  .perbar button{flex:0 0 auto;-webkit-appearance:none;appearance:none;touch-action:manipulation;border:0;border-radius:999px;background:var(--chip);color:var(--text);font:inherit;font-size:.84rem;font-weight:600;padding:0 14px;height:36px;min-height:36px;cursor:pointer;white-space:nowrap}
+  .perbar button.on{background:var(--accent);color:var(--on-accent)}
+  #v-resumen .kpis .kpi{border-left:0;border-radius:16px;padding:10px 12px;background:rgba(46,160,90,.13)}
+  #v-resumen .kpis .kpi:nth-child(2){background:rgba(52,120,220,.13)}
+  #v-resumen .kpis .kpi:nth-child(3){background:rgba(224,170,40,.17)}
+  #v-resumen .kpis{gap:8px !important}
+  #v-resumen .kpis{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+  #v-resumen .kpis .kbars{grid-column:1/-1;margin-top:6px}
+  #v-resumen .kpis .kpi small{font-weight:600}
+  @media (max-width:360px){ #v-resumen .kpis .kpi{padding:8px} }
+
+  /* v129 */
+  .rx.rxfull{margin:0 0 12px;display:block}
+  .rt-u{--rt-bg:#fbf0d4;--rt-fg:#9a6a08}
+  .rt-v{--rt-bg:#e3ecfa;--rt-fg:#2a62b8}
+  :root[data-theme="dark"] .rt-u{--rt-bg:#3a3217;--rt-fg:#e8c36a}
+  :root[data-theme="dark"] .rt-v{--rt-bg:#1f2d45;--rt-fg:#8ab4f0}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .rt-u{--rt-bg:#3a3217;--rt-fg:#e8c36a} :root:not([data-theme="light"]) .rt-v{--rt-bg:#1f2d45;--rt-fg:#8ab4f0} }
+  .rt-u .rbmini{display:block;height:34px} .rt-u .rbmini svg{display:block;width:100%;height:34px}
+  .rx-two{display:flex;gap:22px;flex-wrap:wrap;align-items:baseline}
+  .rt-v .rx-n b{font-size:1.5rem} .rt-u .rx-n b{font-size:1.5rem}
+  .rt-u .rx-n b.pos{color:var(--ing)} .rt-u .rx-n b.neg{color:var(--gas)}
+  .rx.rxfull .rxi{padding-top:0}
+  .rx.open .rbmini{display:none}
+  .rxfull .scroll{background:rgba(255,255,255,.5);border-radius:14px;padding:4px 10px}
+  :root[data-theme="dark"] .rxfull .scroll{background:rgba(255,255,255,.06)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .rxfull .scroll{background:rgba(255,255,255,.06)} }
+  .cols2.rcards{margin-bottom:16px !important}
+  #chLinea{max-width:640px}
+
+  /* v131 gráficas */
+  svg .gl{stroke-dasharray:2 5;opacity:.8}
+  .legend{margin-top:8px}
+  .legend li{padding:7px 0;border-top:1px solid var(--line);gap:10px}
+  .legend li:first-child{border-top:0}
+  .legend i{width:11px;height:11px;border-radius:4px}
+  .legend span:last-child{font-weight:650}
 </style>
 </head>
 <body>
@@ -1624,65 +1798,71 @@
   <!-- ============ RESUMEN ============ -->
   <section class="view" id="v-resumen" hidden>
     <div class="hoygrid"><div class="hoymain">
+    <div class="perbar" id="perBar" role="tablist" aria-label="Periodo"></div>
     <div class="kpis">
       <div class="kpi"><small>Ingresos</small><b id="kIng">—</b></div>
       <div class="kpi"><small>Gastos</small><b id="kGas">—</b></div>
       <div class="kpi"><small>Utilidad</small><b id="kUtil">—</b><em id="kMar"></em></div>
-      <div class="kpi"><small>Litros vendidos</small><b id="kLit">—</b><em id="kLitSub"></em></div>
       <div id="kBars" class="kbars"></div>
     </div>
 
-    <div class="rbtns" id="rBtns">
-      <button type="button" class="rbtn" id="rbUt" aria-label="Ver utilidad acumulada">
-        <small>Utilidad · <span id="rbUtR">30 días</span></small>
+    <div class="rx rt-u rxfull" id="rxU">
+      <button type="button" class="rxh" id="rbUt" aria-expanded="false" aria-controls="rxUb">
+        <span class="rx-t">Utilidad · <span id="rbUtR">30 días</span></span>
+        <span class="rx-n"><b id="rbUtv">—</b></span>
         <span class="rbmini" id="rbUtm"></span>
-        <b id="rbUtv">—</b>
       </button>
-    </div>
-    <div class="rsheets">
-      <div class="fsheet rsh" id="sheetUt" role="dialog" aria-modal="true" aria-labelledby="shUtt">
-        <div class="shhead"><div><h3 id="shUtt">Utilidad acumulada</h3></div><button type="button" class="calx" id="shUtx" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+      <div class="rxb" id="rxUb"><div class="rxi">
         <div class="seg utchips" id="utChips" role="tablist" aria-label="Rango de días"><button type="button" data-ur="7">7 días</button><button type="button" data-ur="14">14 días</button><button type="button" data-ur="30">Mes</button><button type="button" data-ur="all">Total</button></div>
         <div id="chLinea"></div>
-      </div>
+      </div></div>
     </div>
 
-    <div class="cols2 blk rsm">
-      <div class="rpan">
-        <div class="bh"><h3>Días trabajados</h3>
+    <div class="cols2 rsm rcards">
+      <div class="rx rt-d" id="rxD">
+        <button type="button" class="rxh" id="rcDias" aria-expanded="false" aria-controls="rxDb">
+          <span class="rx-t">Días trabajados</span>
+          <span class="rx-n"><b id="dTrabN">0</b><span>días</span></span>
+          <span class="rx-s">Utilidad / día <b id="pUtil">—</b></span>
+        </button>
+        <div class="rxb" id="rxDb"><div class="rxi">
           <div class="seg mseg" id="modoDiasSeg" role="tablist" aria-label="Cómo contar los días"><button type="button" data-md="ventas">Con ventas</button><button type="button" data-md="todos">Con movim.</button></div>
-        </div>
-        <div class="rbig"><b id="dTrabN">0</b><span>días</span></div>
-        <div class="rtiles">
-          <div><small>Utilidad / día</small><b id="pUtil">—</b></div>
-          <div><small>Ingreso / día</small><b id="pIng">—</b></div>
-          <div><small>Gasto / día</small><b id="pGas">—</b></div>
-        </div>
-        <p class="note rbest">Mejor día: <b id="mejor">—</b></p>
+          <div class="rxt2"><div><small>Ingreso / día</small><b id="pIng">—</b></div><div><small>Gasto / día</small><b id="pGas">—</b></div></div>
+          <p class="note rbest">Mejor día: <b id="mejor">—</b></p>
+        </div></div>
       </div>
-      <div class="rpan">
-        <div class="bh"><h3>Apartado</h3>
+      <div class="rx rt-a" id="rxA">
+        <button type="button" class="rxh" id="rcAp" aria-expanded="false" aria-controls="rxAb">
+          <span class="rx-t">Apartado</span>
+          <span class="rx-n"><b id="pctAp">$0</b><span>para apartar</span></span>
+          <span class="rx-s">Del <b id="pctTag"></b> de tu utilidad<i id="apBar" hidden></i></span>
+        </button>
+        <div class="rxb" id="rxAb"><div class="rxi">
           <div class="pcts"><button type="button" id="pctM" aria-label="Bajar porcentaje">−</button><input type="number" id="pct" min="0" max="100" step="0.5" aria-label="Porcentaje"><span>%</span><button type="button" id="pctP" aria-label="Subir porcentaje">+</button></div>
-        </div>
-        <div class="rbig"><b id="pctAp">$0.00</b><span>para apartar</span></div>
-        <div class="apbar" aria-hidden="true"><i id="apBar"></i></div>
-        <div class="rtiles t2">
-          <div><small>Por día</small><b id="pctDia">—</b></div>
-          <div><small>Te queda</small><b id="pctResto">—</b></div>
-        </div>
-        <p class="note rbest" id="pctNota"></p>
+          <div class="rxt2"><div><small>Por día</small><b id="pctDia">—</b></div><div><small>Te queda</small><b id="pctResto">—</b></div></div>
+          <p class="note rbest" id="pctNota"></p>
+        </div></div>
       </div>
     </div>
 
     <div class="seg full resseg" id="resSeg" role="tablist" aria-label="Ver ventas o costos"><button type="button" data-rs="ventas" role="tab">Ventas</button><button type="button" data-rs="costos" role="tab">Costos</button><button type="button" data-rs="analisis" role="tab">Análisis</button></div>
     <div data-rs="ventas">
-    <div class="blk">
-      <h3>Ventas por producto</h3>
-      <div class="scroll" id="litTabla"></div>
-      <p class="note mt8" id="litNota"></p>
+    <div class="rx rt-v rxfull" id="rxV">
+      <button type="button" class="rxh rxh2" id="rcVen" aria-expanded="false" aria-controls="rxVb">
+        <span class="rx-t">Ventas por producto</span>
+        <span class="rx-two">
+          <span class="rx-n"><b id="kPzas">0</b><span>productos</span></span>
+          <span class="rx-n" id="litK" hidden><b id="kLit">—</b><span>litros</span></span>
+        </span>
+      </button>
+      <div class="rxb" id="rxVb"><div class="rxi">
+        <p class="note rbest" id="kLitSub"></p>
+        <div class="scroll" id="litTabla"></div>
+        <p class="note rbest" id="litNota"></p>
+      </div></div>
     </div>
-    <div class="blk"><h3>¿Qué día vendes más?</h3><div id="chSemana"></div></div>
-    <div class="blk"><h3>Ventas por categoría</h3><div id="chDonaIng"></div></div>
+    <div class="blk nocol"><h3>¿Qué día vendes más?</h3><div id="chSemana"></div></div>
+    <div class="blk nocol"><h3>Ventas por categoría</h3><div id="chDonaIng"></div></div>
     </div>
     <div data-rs="analisis" hidden id="anaOut"></div>
     <div data-rs="costos" hidden>
@@ -2678,7 +2858,7 @@ function showTab(t){ setTimeout(setTabsH,0);
   tab = t; store(K.tab, t);
   Object.keys(VIEWS).forEach(k=>{ $('v-'+k).hidden = k!==t; });
   $('tabs').querySelectorAll('button[data-tab]').forEach(b=>{ b.classList.toggle('on', b.dataset.tab===t); b.setAttribute('aria-current', b.dataset.tab===t ? 'page' : 'false'); });
-  $('periodoBox').hidden = t!=='resumen';
+  $('periodoBox').hidden = true;
   $('ajBtn').classList.toggle('on', t==='aj'); $('ajBtn').setAttribute('aria-pressed', t==='aj' ? 'true' : 'false');
   refresh();
   window.scrollTo(0,0);
@@ -2700,7 +2880,13 @@ function fillPeriodos(){
   if(periodo!=='all' && !ms.includes(periodo)) periodo = 'all';
   $('periodo').innerHTML = '<option value="all">Todo el historial</option>' + ms.map(m=>`<option value="${m}">${monthLabel(m)}</option>`).join('');
   $('periodo').value = periodo;
+  const yr = String(new Date().getFullYear()), mh = hoy().slice(0,7);
+  const nm = m => { const l = monthLabel(m); return l; };
+  let h = `<button type="button" role="tab" data-per="all" class="${periodo==='all'?'on':''}">Todo</button>`;
+  ms.forEach(m=>{ h += `<button type="button" role="tab" data-per="${m}" class="${periodo===m?'on':''}">${m===mh?'Este mes':esc(nm(m))}</button>`; });
+  const pb = $('perBar'); if(pb){ pb.innerHTML = h; const on = pb.querySelector('.on'); if(on && pb.scrollWidth>pb.clientWidth){ pb.scrollLeft = on.offsetLeft - 12; } }
 }
+document.addEventListener('click', e=>{ const b = e.target.closest('#perBar [data-per]'); if(b){ periodo = b.dataset.per; refresh(); } });
 const filtered = () => rows.filter(r => periodo==='all' || r.fecha.startsWith(periodo));
 $('periodo').addEventListener('change', e=>{ periodo = e.target.value; refresh(); });
 
@@ -3068,16 +3254,16 @@ function pie(data, colors, o={}){
   data = data.filter(([,v])=>v>0);
   const total = data.reduce((a,[,v])=>a+v,0);
   if(!total) return '<p class="empty">Sin datos en este periodo</p>';
-  const col = i => (colors||COLORS)[i%(colors||COLORS).length], R = 78, cx = 90, cy = 90;
-  let s = `<svg viewBox="0 0 180 180" style="max-width:190px;display:block;margin:4px auto 8px" role="img" aria-label="${esc(o.label||'Gráfica de pastel')}">`;
-  if(data.length===1) s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${col(0)}"><title>${esc(data[0][0])}: ${money(data[0][1])}</title></circle>`;
-  else { let a0 = -Math.PI/2;
+  const col = i => (colors||COLORS)[i%(colors||COLORS).length], Rr = 62, SW = 28, C = 2*Math.PI*Rr, cx = 90, cy = 90;
+  let s = `<svg viewBox="0 0 180 180" style="max-width:200px;display:block;margin:4px auto 8px" role="img" aria-label="${esc(o.label||'Gráfica de dona')}">`;
+  if(data.length===1) s += `<circle cx="${cx}" cy="${cy}" r="${Rr}" fill="none" stroke="${col(0)}" stroke-width="${SW}"><title>${esc(data[0][0])}: ${money(data[0][1])}</title></circle>`;
+  else { let off = 0;
     data.forEach(([k,v],i)=>{
-      const a1 = a0 + 2*Math.PI*v/total, large = (a1-a0)>Math.PI ? 1 : 0;
-      s += `<path d="M${cx},${cy} L${cx+R*Math.cos(a0)},${cy+R*Math.sin(a0)} A${R},${R} 0 ${large} 1 ${cx+R*Math.cos(a1)},${cy+R*Math.sin(a1)} Z" fill="${col(i)}" stroke="var(--surface)" stroke-width="2"><title>${esc(k)}: ${money(v)} (${(v*100/total).toFixed(0)}%)</title></path>`;
-      a0 = a1; });
+      const len = C*v/total, gap = Math.min(3, len*.4);
+      s += `<circle cx="${cx}" cy="${cy}" r="${Rr}" fill="none" stroke="${col(i)}" stroke-width="${SW}" stroke-dasharray="${(len-gap).toFixed(2)} ${(C-len+gap).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"><title>${esc(k)}: ${money(v)} (${(v*100/total).toFixed(0)}%)</title></circle>`;
+      off += len; });
   }
-  s += '</svg>';
+  s += `<text x="${cx}" y="${cy+1}" text-anchor="middle" style="font-size:19px;font-weight:700;fill:var(--text)">${short(total)}</text><text x="${cx}" y="${cy+17}" text-anchor="middle" style="font-size:10px">total</text></svg>`;
   return s + '<ul class="legend">' + data.map(([k,v],i)=>`<li><i style="background:${col(i)}"></i><span>${esc(k)}</span><span>${money(v)} · ${(v*100/total).toFixed(0)}%</span></li>`).join('') + '</ul>';
 }
 function pieIngGas(ing, gas){
@@ -3120,17 +3306,20 @@ function lineDias(pts){
   for(let i=0;i<=3;i++){ const v = mn+(mx-mn)*i/3, y = Y(v); g += `<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" class="gl"/><text x="${L-6}" y="${y+4}" text-anchor="end">${short(v)}</text>`; }
   if(mn<0) g += `<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>`;
   const d = pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ');
-  if(pts.length>1) g += `<path d="${d} L${X(pts.length-1)},${Y(0)} L${X(0)},${Y(0)} Z" fill="var(--c5)" opacity=".55"/>`;
-  g += `<path d="${d}" fill="none" stroke="var(--c2)" stroke-width="2" stroke-linejoin="round"/>`;
+  g += `<defs><linearGradient id="ugf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c2);stop-opacity:.38"/><stop offset="1" style="stop-color:var(--c2);stop-opacity:.02"/></linearGradient></defs>`;
+  if(pts.length>1) g += `<path d="${d} L${X(pts.length-1)},${Y(0)} L${X(0)},${Y(0)} Z" fill="url(#ugf)"/>`;
+  g += `<path d="${d}" fill="none" stroke="var(--c2)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>`;
   const dots = pts.length<=62, step = Math.max(1, Math.ceil(pts.length/6));
   pts.forEach((p,i)=>{
     const tip = `${cap(parseD(p.f).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}))}: ${p.mov ? (p.dv>=0?'+':'−')+money(Math.abs(p.dv))+' ese día · ' : 'sin movimientos · '}acumulado ${money(p.v)}`;
-    if(dots || p.mov) g += `<circle cx="${X(i)}" cy="${Y(p.v)}" r="${p.mov ? 3.4 : 2}" fill="${p.mov ? (p.dv>=0 ? 'var(--c2)' : 'var(--c4)') : 'var(--muted)'}"><title>${tip}</title></circle>`;
+    const last = i===pts.length-1, loss = p.mov && p.dv<0;
+    if(last) g += `<circle cx="${X(i)}" cy="${Y(p.v)}" r="8" fill="var(--c2)" opacity=".22"/><circle cx="${X(i)}" cy="${Y(p.v)}" r="4.4" fill="var(--c2)" stroke="var(--surface)" stroke-width="2"><title>${tip}</title></circle>`;
+    else if(loss && pts.length<=62) g += `<circle cx="${X(i)}" cy="${Y(p.v)}" r="3" fill="var(--c4)" stroke="var(--surface)" stroke-width="1.5"><title>${tip}</title></circle>`;
     else g += `<circle cx="${X(i)}" cy="${Y(p.v)}" r="5" fill="transparent"><title>${tip}</title></circle>`;
-    if(i%step===0 || i===pts.length-1 && pts.length>1 && (pts.length-1)%step>=step*.8) g += `<text x="${X(i)}" y="${H-8}" text-anchor="${i===0 && pts.length>1 ? 'start' : i===pts.length-1 && pts.length>1 ? 'end' : 'middle'}">${lbl(p.f)}</text>`;
+    if((pts.length-1-i)%step===0) g += `<text x="${X(i)}" y="${H-8}" text-anchor="${i===pts.length-1 && pts.length>1 ? 'end' : i===0 && pts.length>1 ? 'start' : 'middle'}">${lbl(p.f)}</text>`;
   });
   const fin = pts[pts.length-1];
-  return g + `</svg><p class="note" style="margin-top:6px">${pts.length} ${pl(pts.length,'día','días')} · acumulado <b class="${fin.v>=0?'pos':'neg'}">${money(fin.v)}</b>. Verde: día de ganancia · rojo: día de pérdida.</p>`;
+  return g + `</svg><p class="note" style="margin-top:6px">${pts.length} ${pl(pts.length,'día','días')} · acumulado <b class="${fin.v>=0?'pos':'neg'}">${money(fin.v)}</b>. Los puntos rojos son días de pérdida.</p>`;
 }
 function sparkUt(pts){
   if(pts.length<2 || pts.every(p=>!p.mov)) return '';
@@ -3155,16 +3344,18 @@ function weekdayChart(list){
   const order = [1,2,3,4,5,6,0], avg = order.map(w=>acc[w].n ? acc[w].s/acc[w].n : 0), mx = Math.max(...avg);
   if(!mx) return '<p class="empty">Sin datos para graficar</p>';
   const top = niceMax(mx), best = avg.indexOf(mx);
-  const W=CW(720), H=230, L=40, R=4, T=16, B=42, iw=W-L-R, ih=H-T-B, gw=iw/7, bw=Math.min(40, gw*.55);
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ingreso promedio por día de la semana">`;
+  const W=CW(720), H=230, L=40, R=4, T=16, B=42, iw=W-L-R, ih=H-T-B, gw=iw/7, bw=Math.min(44, gw*.64);
+  const act = avg.filter(v=>v>0), mean = act.reduce((a,b)=>a+b,0)/(act.length||1);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ingreso promedio por día de la semana"><defs><linearGradient id="wbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:.72"/></linearGradient></defs>`;
   for(let i=0;i<=3;i++){ const y = T+ih-ih*i/3; s += `<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" class="gl"/><text x="${L-8}" y="${y+4}" text-anchor="end">${short(top*i/3)}</text>`; }
+  if(mean>0){ const ym = T+ih-ih*mean/top; s += `<line x1="${L}" x2="${W-R}" y1="${ym}" y2="${ym}" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="2 4" opacity=".7"/>`; }
   order.forEach((w,i)=>{
     const cx = L+gw*i+gw/2, hh = ih*avg[i]/top, n = acc[w].n;
-    s += `<rect x="${cx-bw/2}" y="${T+ih-hh}" width="${bw}" height="${hh}" rx="2" fill="${i===best?'var(--accent)':'var(--chip2)'}"><title>${NOM[w]}: ${money(avg[i])} de promedio en ${n} ${pl(n,'día','días')}</title></rect>`;
-    if(avg[i]) s += `<text x="${cx}" y="${T+ih-hh-5}" text-anchor="middle">${short(avg[i])}</text>`;
+    s += `<rect x="${cx-bw/2}" y="${T+ih-hh}" width="${bw}" height="${Math.max(hh,0)}" rx="${Math.min(9,bw/2)}" fill="${i===best?'url(#wbg)':'var(--chip2)'}"><title>${NOM[w]}: ${money(avg[i])} de promedio en ${n} ${pl(n,'día','días')}</title></rect>`;
+    if(avg[i]) s += `<text x="${cx}" y="${T+ih-hh-6}" text-anchor="middle" style="${i===best?'font-weight:700;fill:var(--accent)':'font-size:10px'}">${short(avg[i])}</text>`;
     s += `<text x="${cx}" y="${H-22}" text-anchor="middle">${DIAS[w]}</text><text x="${cx}" y="${H-8}" text-anchor="middle" style="font-size:10px">${n} ${pl(n,'día','días')}</text>`;
   });
-  return s + `</svg><p class="note" style="margin-top:6px">Mejor día: <b>${NOM[order[best]]}</b> (promedio ${money(avg[best])}).</p>`;
+  return s + `</svg><p class="note" style="margin-top:6px">Mejor día: <b>${NOM[order[best]]}</b> (promedio ${money(avg[best])}). La línea punteada es tu promedio: ${money(mean)}.</p>`;
 }
 
 /* ================= RESUMEN ================= */
@@ -3189,7 +3380,7 @@ function renderResumen(){
 
   let p = parseFloat(aj.pct); if(!(p>0)) p = 0; if(p>100) p = 100;
   const ap = Math.max(0,util)*p/100;
-  $('pct').value = aj.pct;
+  $('pct').value = aj.pct; $('pctTag').textContent = (+aj.pct||0)+'%';
   $('pctAp').textContent = money(ap);
   $('pctDia').textContent = n ? money(ap/n) : '—';
   $('pctResto').textContent = money(util-ap);
@@ -3198,7 +3389,7 @@ function renderResumen(){
 
   const vs = list.filter(r=>r.prod), litros = vs.reduce((a,r)=>a+r.litros,0), pzas = vs.reduce((a,r)=>a+r.cant,0);
   const diasV = new Set(vs.map(r=>r.fecha)).size;
-  $('kLit').textContent = fmtL(litros); $('kLit').closest('.kpi').hidden = !(litros>0);
+  $('kLit').textContent = fmtL(litros); $('litK').hidden = !(litros>0); $('kPzas').textContent = fmtN(pzas);
   const lnR = vs.reduce((a,r)=>a+lnarRow(r),0);
   $('kLitSub').textContent = diasV ? 'Promedio '+fmtL(litros/diasV)+' por día'+(Math.abs(lnR-litros)>0.004 ? ' · '+fmtL(lnR)+' de naranja' : '') : 'Sin ventas por producto';
   const g = {};
@@ -3379,8 +3570,13 @@ $('modoDiasSeg').addEventListener('click', e=>{ const b = e.target.closest('butt
 const pctSet = v => { aj.pct = Math.max(0, Math.min(100, Math.round(v*2)/2)); saveAj(); renderResumen(); };
 $('pctM').addEventListener('click', ()=>pctSet((parseFloat(aj.pct)||0)-1));
 $('pctP').addEventListener('click', ()=>pctSet((parseFloat(aj.pct)||0)+1));
-$('rbUt').addEventListener('click', ()=>fsAbrir($('sheetUt')));
-$('shUtx').addEventListener('click', ()=>fsCerrar($('sheetUt')));
+[['rbUt','rxU'],['rcVen','rxV'],['rcDias','rxD'],['rcAp','rxA']].forEach(([b,w])=>{
+  $(b).addEventListener('click', ()=>{
+    const el=$(w), open=!el.classList.contains('open');
+    document.querySelectorAll('.rx.open').forEach(x=>{ if(x!==el && !(x.parentNode!==el.parentNode)){ x.classList.remove('open'); x.querySelector('.rxh').setAttribute('aria-expanded','false'); x.parentNode.classList.remove('hasopen'); } });
+    el.classList.toggle('open',open); $(b).setAttribute('aria-expanded',String(open)); if(el.parentNode.classList.contains('rcards')) el.parentNode.classList.toggle('hasopen',open);
+  });
+});
 $('utChips').addEventListener('click', e=>{ const b = e.target.closest('button[data-ur]'); if(!b) return; utR = b.dataset.ur; try{ localStorage.setItem(UTR_K, utR); }catch(_){} renderUt(); });
 $('pct').addEventListener('input', e=>{ aj.pct = e.target.value; saveAj(); renderResumen(); $('pct').focus(); });
 
@@ -4981,7 +5177,9 @@ enhAll();
 
 /* ================= apartados que se contraen ================= */
 var COL_K = 'puesto_jugos_col_v1', colSet = new Set(load(COL_K, ['v-hoy:Merma rápida','v-insumos:Historial'])), colRaf = 0;
-function colHeads(){ return [...document.querySelectorAll('#v-hoy h3, #v-resumen h3, #v-insumos h3, #v-aj h3, #calTit')].filter(h=>!h.closest('details') && !h.closest('.sbm') && !h.closest('.shhead')); }
+(function(){ try{ if(!localStorage.getItem('puesto_jugos_col_v128')){ ['v-resumen:Gastos por categoría','v-resumen:Costo y margen por producto'].forEach(k=>colSet.add(k)); localStorage.setItem(COL_K, JSON.stringify([...colSet])); localStorage.setItem('puesto_jugos_col_v128','1'); } }catch(_){} })();
+(function(){ try{ if(!localStorage.getItem('puesto_jugos_col_v130')){ ['v-resumen:Registro por día','v-resumen:¿Qué día vendes más?','v-resumen:Ventas por categoría'].forEach(k=>colSet.delete(k)); localStorage.setItem(COL_K, JSON.stringify([...colSet])); localStorage.setItem('puesto_jugos_col_v130','1'); } }catch(_){} })();
+function colHeads(){ return [...document.querySelectorAll('#v-hoy h3, #v-resumen h3, #v-insumos h3, #v-aj h3, #calTit')].filter(h=>!h.closest('details') && !h.closest('.sbm') && !h.closest('.shhead') && !h.closest('.nocol')); }
 function colBox(h){ const b = h.closest('.bh'); return b ? b.parentElement : h.parentElement; }
 function colKey(h){ const v = h.closest('section'); return h.id==='calTit' ? 'calendario' : (v ? v.id : '')+':'+h.textContent.trim().replace(/\s+/g,' ').slice(0,40); }
 function applyCol(){
@@ -5332,7 +5530,7 @@ function diagDatos(){
   ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
   ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
   ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
-  ok('Versión', true, 'v120 · '+new Date().toLocaleString('es-MX'));
+  ok('Versión', true, 'v131 · '+new Date().toLocaleString('es-MX'));
   return R;
 }
 function diagAbrir(){
