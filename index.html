@@ -1689,6 +1689,93 @@
   .legend li:first-child{border-top:0}
   .legend i{width:11px;height:11px;border-radius:4px}
   .legend span:last-child{font-weight:650}
+
+  /* v132 tarjetas delgadas */
+  .rstack{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
+  .rstack .rx,.rx.rxfull{margin:0;display:block}
+  .rx.rxfull{margin-bottom:12px}
+  .rxh.thin{flex-direction:row;align-items:center;gap:14px;padding:12px 15px;min-height:50px}
+  .rxh.thin .rx-n b{font-size:1.2rem;line-height:1.1}
+  .rxh.thin .rx-n span{font-size:.8rem;color:var(--text);opacity:.75}
+  .rx-side{margin-left:auto;font-size:.76rem;color:var(--muted);white-space:nowrap;text-align:right}
+  .rx-side b{color:var(--rt-fg);font-weight:700;font-size:.88rem}
+  .rt-h{--rt-bg:#ece6fa;--rt-fg:#6a45c2}
+  :root[data-theme="dark"] .rt-h{--rt-bg:#2c2545;--rt-fg:#b9a2f0}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .rt-h{--rt-bg:#2c2545;--rt-fg:#b9a2f0} }
+  .rx .rxi{padding-left:15px;padding-right:15px} .rx.open .rxi{padding:0 15px 14px}
+  .rt-h .an-t{width:100%;font-size:.8rem}
+  .rt-h .scroll{background:rgba(255,255,255,.5);border-radius:14px;padding:4px 8px}
+  :root[data-theme="dark"] .rt-h .scroll{background:rgba(255,255,255,.06)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .rt-h .scroll{background:rgba(255,255,255,.06)} }
+  .rxt2{flex-direction:column}
+  .rx .pcts{max-width:260px}
+  .rcards.rstack .rx{flex:0 0 auto !important;width:100%}
+  .rcards.rstack.hasopen .rx:not(.open) .rx-n span,.rcards.rstack.hasopen .rx:not(.open) .rx-side{display:inline !important}
+  .rcards.rstack.hasopen .rx:not(.open) .rx-n b{font-size:1.2rem}
+  .rcards.rstack.hasopen .rx:not(.open) .rxh{padding:12px 15px}
+  .rt-d{--rt-bg:#fde3d6;--rt-fg:#c2501a}
+  :root[data-theme="dark"] .rcards .rt-d,:root[data-theme="dark"] .rt-d{--rt-bg:#41281c;--rt-fg:#f4a37a}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .rcards .rt-d,:root:not([data-theme="light"]) .rt-d{--rt-bg:#41281c;--rt-fg:#f4a37a} }
+
+  .gmsg{margin:0;padding:9px 12px;border-radius:12px;font-size:.84rem;line-height:1.3;background:var(--chip)}
+  .gmsg b{font-weight:700}
+  .gmsg.ok{background:rgba(46,160,90,.15);color:#17803f}
+  .gmsg.mid{background:rgba(224,170,40,.2);color:#8a5d00}
+  .gmsg.bad{background:rgba(214,70,60,.15);color:#c0392b}
+  :root[data-theme="dark"] .gmsg.ok{color:#74d6a0} :root[data-theme="dark"] .gmsg.mid{color:#e8c36a} :root[data-theme="dark"] .gmsg.bad{color:#f19088}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .gmsg.ok{color:#74d6a0} :root:not([data-theme="light"]) .gmsg.mid{color:#e8c36a} :root:not([data-theme="light"]) .gmsg.bad{color:#f19088} }
+  .rt-u .rxh .rbmini{display:block}
+
+  /* v134 */
+  .rcards.rstack > .rx{flex:0 0 auto !important;width:100%}
+  .rrow{display:flex;gap:8px;align-items:stretch}
+  .rrow .rx{flex:1 1 0;min-width:0;width:auto;transition:flex-grow .38s cubic-bezier(.4,0,.2,1)}
+  .rrow .rx.open{flex-grow:1.7}
+  .rxh.half{flex-direction:column;align-items:flex-start;gap:3px;padding:12px 14px}
+  .rxh.half .rx-side{margin-left:0;text-align:left}
+  .rxh.half .rx-n{flex-wrap:wrap;column-gap:6px}
+  .rrow.hasopen .rx:not(.open) .rx-n span,.rrow.hasopen .rx:not(.open) .rx-side{display:none}
+  .rrow .rx-n span{font-size:.74rem}
+  .gmsg,.gmsg.ok,.gmsg.mid,.gmsg.bad{background:none;padding:2px 4px;font-size:.86rem;color:var(--muted)}
+  .gmsg b{font-weight:800;font-size:1.02em}
+  .gmsg.ok b{color:#17803f} .gmsg.mid b{color:#b07800} .gmsg.bad b{color:#c0392b}
+  .gmsg b.mi{color:var(--text)}
+  :root[data-theme="dark"] .gmsg.ok b{color:#74d6a0} :root[data-theme="dark"] .gmsg.mid b{color:#e8c36a} :root[data-theme="dark"] .gmsg.bad b{color:#f19088}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .gmsg.ok b{color:#74d6a0} :root:not([data-theme="light"]) .gmsg.mid b{color:#e8c36a} :root:not([data-theme="light"]) .gmsg.bad b{color:#f19088} }
+  .gmsg b.mi,:root[data-theme="dark"] .gmsg b.mi{color:var(--text)}
+  .rt-u .rxh{flex-direction:row;align-items:center;gap:14px;padding:10px 15px}
+  .rx-l{display:flex;flex-direction:column;gap:2px;min-width:0;flex:0 0 auto}
+  .rt-u .rx-n b{font-size:1.3rem;line-height:1.05}
+  .rt-u .rbmini{flex:1 1 auto;min-width:0;height:30px !important} .rt-u .rbmini svg{height:30px !important}
+  .rx{background-image:linear-gradient(135deg,rgba(255,255,255,.38),rgba(255,255,255,0) 60%);box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05)}
+  :root[data-theme="dark"] .rx{background-image:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,0) 60%)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .rx{background-image:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,0) 60%)} }
+  .rx-n b{font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .rxh{transition:background .15s} .rx:active .rxh{opacity:.85}
+  .rxb{transition:grid-template-rows .38s cubic-bezier(.4,0,.2,1)}
+  .rcards.rstack .rrow .rx{flex:1 1 0 !important;width:auto !important}
+  .rcards.rstack .rrow .rx.open{flex-grow:1.7 !important}
+  .rrow.hasopen{align-items:flex-start}
+  .rcards.rstack .rrow .rx.open{flex-grow:2 !important}
+
+  /* v135 carrusel */
+  .rcar{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start;transition:height .3s ease;overscroll-behavior-x:contain}
+  .rcar::-webkit-scrollbar{display:none}
+  .rcar>.rpane{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box}
+
+  /* v136 tarjetas por sección */
+  .rpane{display:flex;flex-direction:column;gap:8px}
+  .rpane .rx,.rpane .rx.rxfull{margin:0}
+  .rx[hidden]{display:none !important}
+  .rpane>.rx .rxh .rx-n span.only{font-size:.95rem;font-weight:700;color:var(--text);opacity:1}
+  .rpane .rxi{font-size:.92rem}
+  .rpane .rxi .an-k,.rpane .rxi dl.stats{margin-top:2px}
+  .rpane .rxi>.bh:empty{display:none}
+  .rpane .rxi h3{font-size:.82rem;margin:8px 0 4px}
+  .rpane .rxi svg{max-width:100%}
+  .rpane .rxi .an-t{width:100%}
+  .rpane>.row{margin:6px 0}
+  .rcar{transition:none !important}
 </style>
 </head>
 <body>
@@ -1802,40 +1889,36 @@
     <div class="kpis">
       <div class="kpi"><small>Ingresos</small><b id="kIng">—</b></div>
       <div class="kpi"><small>Gastos</small><b id="kGas">—</b></div>
-      <div class="kpi"><small>Utilidad</small><b id="kUtil">—</b><em id="kMar"></em></div>
+      <div class="kpi"><small>Utilidad</small><b id="kUtil">—</b></div>
       <div id="kBars" class="kbars"></div>
     </div>
 
-    <div class="rx rt-u rxfull" id="rxU">
-      <button type="button" class="rxh" id="rbUt" aria-expanded="false" aria-controls="rxUb">
-        <span class="rx-t">Utilidad · <span id="rbUtR">30 días</span></span>
-        <span class="rx-n"><b id="rbUtv">—</b></span>
-        <span class="rbmini" id="rbUtm"></span>
-      </button>
-      <div class="rxb" id="rxUb"><div class="rxi">
-        <div class="seg utchips" id="utChips" role="tablist" aria-label="Rango de días"><button type="button" data-ur="7">7 días</button><button type="button" data-ur="14">14 días</button><button type="button" data-ur="30">Mes</button><button type="button" data-ur="all">Total</button></div>
-        <div id="chLinea"></div>
-      </div></div>
-    </div>
-
-    <div class="cols2 rsm rcards">
+    <div class="rstack rcards">
+      <div class="rx rt-u" id="rxU">
+        <button type="button" class="rxh" id="rbUt" aria-expanded="false" aria-controls="rxUb">
+          <span class="rx-l"><span class="rx-t">Utilidad · <span id="rbUtR">Mes</span></span><span class="rx-n"><b id="rbUtv">—</b></span></span>
+          <span class="rbmini" id="rbUtm"></span>
+        </button>
+        <div class="rxb" id="rxUb"><div class="rxi">
+          <div class="seg utchips" id="utChips" role="tablist" aria-label="Rango de días"><button type="button" data-ur="7">7 días</button><button type="button" data-ur="14">14 días</button><button type="button" data-ur="30">Mes</button><button type="button" data-ur="all">Total</button></div>
+          <div id="chLinea"></div>
+        </div></div>
+      </div>
+      <div class="rrow" id="rrow">
       <div class="rx rt-d" id="rxD">
-        <button type="button" class="rxh" id="rcDias" aria-expanded="false" aria-controls="rxDb">
-          <span class="rx-t">Días trabajados</span>
-          <span class="rx-n"><b id="dTrabN">0</b><span>días</span></span>
-          <span class="rx-s">Utilidad / día <b id="pUtil">—</b></span>
+        <button type="button" class="rxh thin half" id="rcDias" aria-expanded="false" aria-controls="rxDb">
+          <span class="rx-n"><b id="dTrabN">0</b><span>días trabajados</span></span>
+          <span class="rx-side"><b id="pUtil">—</b> /día</span>
         </button>
         <div class="rxb" id="rxDb"><div class="rxi">
           <div class="seg mseg" id="modoDiasSeg" role="tablist" aria-label="Cómo contar los días"><button type="button" data-md="ventas">Con ventas</button><button type="button" data-md="todos">Con movim.</button></div>
-          <div class="rxt2"><div><small>Ingreso / día</small><b id="pIng">—</b></div><div><small>Gasto / día</small><b id="pGas">—</b></div></div>
-          <p class="note rbest">Mejor día: <b id="mejor">—</b></p>
+          <div class="rxt2"><div><small>Ingreso / día</small><b id="pIng">—</b></div><div><small>Gasto / día</small><b id="pGas">—</b></div><div><small>Mejor día</small><b id="mejor">—</b></div></div>
         </div></div>
       </div>
       <div class="rx rt-a" id="rxA">
-        <button type="button" class="rxh" id="rcAp" aria-expanded="false" aria-controls="rxAb">
-          <span class="rx-t">Apartado</span>
-          <span class="rx-n"><b id="pctAp">$0</b><span>para apartar</span></span>
-          <span class="rx-s">Del <b id="pctTag"></b> de tu utilidad<i id="apBar" hidden></i></span>
+        <button type="button" class="rxh thin half" id="rcAp" aria-expanded="false" aria-controls="rxAb">
+          <span class="rx-n"><b id="pctAp">$0</b><span>apartado</span></span>
+          <span class="rx-side"><b id="pctTag"></b> de tu utilidad<i id="apBar" hidden></i></span>
         </button>
         <div class="rxb" id="rxAb"><div class="rxi">
           <div class="pcts"><button type="button" id="pctM" aria-label="Bajar porcentaje">−</button><input type="number" id="pct" min="0" max="100" step="0.5" aria-label="Porcentaje"><span>%</span><button type="button" id="pctP" aria-label="Subir porcentaje">+</button></div>
@@ -1843,17 +1926,23 @@
           <p class="note rbest" id="pctNota"></p>
         </div></div>
       </div>
+      </div>
+      <div class="rx rt-h" id="rxH">
+        <button type="button" class="rxh thin" id="rcHor" aria-expanded="false" aria-controls="rxHb">
+          <span class="rx-n"><b id="hrN">—</b><span>trabajadas</span></span>
+          <span class="rx-side"><b id="hrSide">—</b></span>
+        </button>
+        <div class="rxb" id="rxHb"><div class="rxi" id="hrBody"></div></div>
+      </div>
     </div>
 
     <div class="seg full resseg" id="resSeg" role="tablist" aria-label="Ver ventas o costos"><button type="button" data-rs="ventas" role="tab">Ventas</button><button type="button" data-rs="costos" role="tab">Costos</button><button type="button" data-rs="analisis" role="tab">Análisis</button></div>
-    <div data-rs="ventas">
+    <div class="rcar" id="resCar">
+    <div data-rs="ventas" class="rpane">
     <div class="rx rt-v rxfull" id="rxV">
-      <button type="button" class="rxh rxh2" id="rcVen" aria-expanded="false" aria-controls="rxVb">
-        <span class="rx-t">Ventas por producto</span>
-        <span class="rx-two">
-          <span class="rx-n"><b id="kPzas">0</b><span>productos</span></span>
-          <span class="rx-n" id="litK" hidden><b id="kLit">—</b><span>litros</span></span>
-        </span>
+      <button type="button" class="rxh thin" id="rcVen" aria-expanded="false" aria-controls="rxVb">
+        <span class="rx-n"><b id="kPzas">0</b><span>productos</span></span>
+        <span class="rx-n" id="litK" hidden><b id="kLit">—</b><span>litros</span></span>
       </button>
       <div class="rxb" id="rxVb"><div class="rxi">
         <p class="note rbest" id="kLitSub"></p>
@@ -1864,8 +1953,7 @@
     <div class="blk nocol"><h3>¿Qué día vendes más?</h3><div id="chSemana"></div></div>
     <div class="blk nocol"><h3>Ventas por categoría</h3><div id="chDonaIng"></div></div>
     </div>
-    <div data-rs="analisis" hidden id="anaOut"></div>
-    <div data-rs="costos" hidden>
+    <div data-rs="costos" class="rpane">
     <div class="blk narOnly">
       <h3>Costales de naranja</h3>
       <div id="narOut"></div>
@@ -1875,6 +1963,8 @@
       <div id="costoOut"></div>
     </div>
     <div class="blk"><h3>Gastos por categoría</h3><div id="chDonaGas"></div></div>
+    </div>
+    <div data-rs="analisis" class="rpane" id="anaOut"></div>
     </div>
     </div>
     <aside class="calpane regpane" id="v-movs" aria-label="Registro">
@@ -3268,13 +3358,9 @@ function pie(data, colors, o={}){
 }
 function pieIngGas(ing, gas){
   if(!(ing>0) && !(gas>0)) return '';
-  const R = 44, C = 2*Math.PI*R;
-  const tot = ing+gas, gPct = gas*100/tot, uPct = 100-gPct; /* uPct = parte de ingresos */
-  const arc = (p,off,c) => p>0 ? `<circle cx="50" cy="50" r="${R}" fill="none" stroke="${c}" stroke-width="${R*2}" stroke-dasharray="${(C*p/100).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-C*off/100).toFixed(2)}" transform="rotate(-90 50 50)"/>` : '';
-  const svg = `<svg class="kpie" viewBox="0 0 100 100" width="84" height="84" role="img" aria-label="Ingresos ${uPct.toFixed(0)}% y gastos ${gPct.toFixed(0)}% del movimiento"><clipPath id="kpc"><circle cx="50" cy="50" r="${R}"/></clipPath><g clip-path="url(#kpc)">${arc(uPct,0,'var(--c2)')}${arc(gPct,uPct,'var(--c4)')}</g></svg>`;
-  const nota = ing>0 ? `Por cada $100 que entran, ${money(gas*100/ing)} se van en gastos${gas>ing ? ' (gastas más de lo que entra)' : ''}.` : 'Aún no hay ingresos en este periodo.';
-  const lg = `<ul class="klg"><li><i style="background:var(--c2)"></i>Ingresos <b>${uPct.toFixed(0)}%</b></li><li><i style="background:var(--c4)"></i>Gastos <b>${gPct.toFixed(0)}%</b></li></ul>`;
-  return `<div class="rpw">${svg}<div class="kpt">${lg}<p>${nota}</p></div></div>`;
+  const r = ing>0 ? gas*100/ing : 0, cls = !(ing>0) ? '' : r<=60 ? 'ok' : r<=90 ? 'mid' : 'bad';
+  const nota = ing>0 ? `Por cada <b class="mi">$100</b> que entran, <b>${money(r)}</b> se van en gastos${gas>ing ? ' <b>(gastas más de lo que entra)</b>' : ''}.` : 'Aún no hay ingresos en este periodo.';
+  return `<p class="gmsg ${cls}">${nota}</p>`;
 }
 /* utilidad acumulada día por día (todos los días del rango, también los sin movimientos) */
 const UTR_K = 'puesto_jugos_utr_v1'+SUF; let utR = '30'; try{ utR = localStorage.getItem(UTR_K) || '30'; }catch(_){} if(!['7','14','30','all'].includes(utR)) utR = '30';
@@ -3319,7 +3405,7 @@ function lineDias(pts){
     if((pts.length-1-i)%step===0) g += `<text x="${X(i)}" y="${H-8}" text-anchor="${i===pts.length-1 && pts.length>1 ? 'end' : i===0 && pts.length>1 ? 'start' : 'middle'}">${lbl(p.f)}</text>`;
   });
   const fin = pts[pts.length-1];
-  return g + `</svg><p class="note" style="margin-top:6px">${pts.length} ${pl(pts.length,'día','días')} · acumulado <b class="${fin.v>=0?'pos':'neg'}">${money(fin.v)}</b>. Los puntos rojos son días de pérdida.</p>`;
+  return g + `</svg><p class="note" style="margin-top:6px">Los puntos rojos son días de pérdida.</p>`;
 }
 function sparkUt(pts){
   if(pts.length<2 || pts.every(p=>!p.mov)) return '';
@@ -3342,8 +3428,10 @@ function weekdayChart(list){
   const acc = Array.from({length:7}, ()=>({s:0,n:0}));
   Object.keys(per).forEach(f=>{ const w = parseD(f).getDay(); acc[w].s += per[f]; acc[w].n++; });
   const order = [1,2,3,4,5,6,0], avg = order.map(w=>acc[w].n ? acc[w].s/acc[w].n : 0), mx = Math.max(...avg);
+  delete RXK['¿Qué día vendes más?'];
   if(!mx) return '<p class="empty">Sin datos para graficar</p>';
   const top = niceMax(mx), best = avg.indexOf(mx);
+  RXK['¿Qué día vendes más?'] = {k:NOM[order[best]], l:'es tu mejor día', s:money(mx)+' prom.'};
   const W=CW(720), H=230, L=40, R=4, T=16, B=42, iw=W-L-R, ih=H-T-B, gw=iw/7, bw=Math.min(44, gw*.64);
   const act = avg.filter(v=>v>0), mean = act.reduce((a,b)=>a+b,0)/(act.length||1);
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ingreso promedio por día de la semana"><defs><linearGradient id="wbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:.72"/></linearGradient></defs>`;
@@ -3355,9 +3443,44 @@ function weekdayChart(list){
     if(avg[i]) s += `<text x="${cx}" y="${T+ih-hh-6}" text-anchor="middle" style="${i===best?'font-weight:700;fill:var(--accent)':'font-size:10px'}">${short(avg[i])}</text>`;
     s += `<text x="${cx}" y="${H-22}" text-anchor="middle">${DIAS[w]}</text><text x="${cx}" y="${H-8}" text-anchor="middle" style="font-size:10px">${n} ${pl(n,'día','días')}</text>`;
   });
-  return s + `</svg><p class="note" style="margin-top:6px">Mejor día: <b>${NOM[order[best]]}</b> (promedio ${money(avg[best])}). La línea punteada es tu promedio: ${money(mean)}.</p>`;
+  return s + `</svg><p class="note" style="margin-top:6px">Mejor día: <b>${NOM[order[best]]}</b> · línea punteada = tu promedio (${money(mean)}).</p>`;
 }
 
+
+/* ===== tarjetas desplegables (Ventas / Costos / Análisis) ===== */
+const RXK = {}, RXOPEN = new Set();
+function rxCardify(root, cls){
+  [...root.children].forEach(el=>{
+    if(!el.classList.contains('blk')) return;
+    const h3 = el.querySelector('h3'); if(!h3) return;
+    const title = h3.textContent.trim(), bh = h3.parentElement;
+    h3.remove(); if(bh!==el && bh.classList.contains('bh') && !bh.textContent.trim() && !bh.children.length) bh.remove();
+    const c = document.createElement('div'); c.className = 'rx '+cls+(el.classList.contains('narOnly')?' narOnly':''); c.dataset.rxt = title;
+    c.innerHTML = '<button type="button" class="rxh thin" aria-expanded="false"><span class="rx-n"><b></b><span></span></span><span class="rx-side"></span></button><div class="rxb"><div class="rxi"></div></div>';
+    const body = c.querySelector('.rxi'); while(el.firstChild) body.appendChild(el.firstChild);
+    el.replaceWith(c);
+  });
+}
+function rxApply(root){
+  root.querySelectorAll('.rx[data-rxt]').forEach(c=>{
+    const t = c.dataset.rxt, k = RXK[t], b = c.querySelector('.rxh b'), l = c.querySelector('.rx-n span'), sd = c.querySelector('.rx-side');
+    if(k){ b.hidden = false; b.textContent = k.k; l.textContent = k.l || t; sd.textContent = k.s || ''; }
+    else { b.hidden = true; l.textContent = t; sd.textContent = ''; l.classList.add('only'); }
+    if(k) l.classList.remove('only');
+    c.querySelector('.rxh').setAttribute('aria-label', t+(k ? ': '+k.k+' '+(k.l||'') : ''));
+    const o = RXOPEN.has(t); c.classList.toggle('open', o); c.querySelector('.rxh').setAttribute('aria-expanded', String(o));
+  });
+}
+function rxApplyAll(){ const car = $('resCar'); if(car) rxApply(car); }
+(function(){
+  const car = $('resCar'); if(!car) return;
+  ['ventas','costos'].forEach(t=>{ const p = car.querySelector('[data-rs="'+t+'"]'); if(p) rxCardify(p, t==='ventas' ? 'rt-v' : 'rt-d'); });
+  car.addEventListener('click', e=>{
+    const h = e.target.closest('.rx[data-rxt] > .rxh'); if(!h) return;
+    const c = h.parentNode, t = c.dataset.rxt, o = !c.classList.contains('open');
+    c.classList.toggle('open', o); h.setAttribute('aria-expanded', String(o)); if(o) RXOPEN.add(t); else RXOPEN.delete(t);
+  });
+})();
 /* ================= RESUMEN ================= */
 function renderResumen(){
   fillPeriodos();
@@ -3365,7 +3488,6 @@ function renderResumen(){
   const ing = sumT(list,'Ingreso'), gas = sumT(list,'Gasto'), util = ing-gas;
   $('kIng').textContent = m0(ing); $('kGas').textContent = m0(gas);
   $('kUtil').textContent = m0(util); $('kUtil').className = util>=0 ? 'pos' : 'neg';
-  $('kMar').textContent = ing ? 'Margen neto '+(util*100/ing).toFixed(0)+'%' : 'Margen neto —';
 
   const pd = {};
   list.forEach(r=>{ const o = pd[r.fecha] || (pd[r.fecha] = {ing:0,gas:0,venta:false}); if(r.tipo==='Ingreso'){ o.ing += r.monto; o.venta = true; } else o.gas += r.monto; });
@@ -3384,14 +3506,15 @@ function renderResumen(){
   $('pctAp').textContent = money(ap);
   $('pctDia').textContent = n ? money(ap/n) : '—';
   $('pctResto').textContent = money(util-ap);
-  $('pctNota').innerHTML = util>0 ? `El ${p}% de tu utilidad del periodo (${money(util)}).` : 'Sin utilidad positiva en este periodo: nada que apartar.';
+  $('pctNota').textContent = util>0 ? '' : 'Sin utilidad positiva en este periodo: nada que apartar.'; $('pctNota').hidden = util>0;
   $('apBar').style.width = (util>0 ? p : 0)+'%';
 
+  renderHorasRes(list);
   const vs = list.filter(r=>r.prod), litros = vs.reduce((a,r)=>a+r.litros,0), pzas = vs.reduce((a,r)=>a+r.cant,0);
   const diasV = new Set(vs.map(r=>r.fecha)).size;
   $('kLit').textContent = fmtL(litros); $('litK').hidden = !(litros>0); $('kPzas').textContent = fmtN(pzas);
   const lnR = vs.reduce((a,r)=>a+lnarRow(r),0);
-  $('kLitSub').textContent = diasV ? 'Promedio '+fmtL(litros/diasV)+' por día'+(Math.abs(lnR-litros)>0.004 ? ' · '+fmtL(lnR)+' de naranja' : '') : 'Sin ventas por producto';
+  $('kLitSub').textContent = diasV ? 'Promedio '+fmtL(litros/diasV)+' por día'+'' : 'Sin ventas por producto';
   const g = {};
   vs.forEach(r=>{ const o = g[r.prod] || (g[r.prod] = {n:pname(r), u:0, l:0, m:0}); o.u += r.cant; o.l += r.litros; o.m += r.monto; });
   const gl = Object.values(g).sort((a,b)=>b.l-a.l), totM = vs.reduce((a,r)=>a+r.monto,0);
@@ -3407,7 +3530,9 @@ function renderResumen(){
   renderUt();
   $('chSemana').innerHTML = weekdayChart(list);
   renderNaranja(); renderCosto(); try{ renderAnalisis(); }catch(e){ $('anaOut').innerHTML = '<p class="empty">No se pudo calcular el análisis.</p>'; console.error(e); }
-  [['Ingreso','chDonaIng'],['Gasto','chDonaGas']].forEach(([t,id])=>{ const m = {}; list.filter(r=>r.tipo===t).forEach(r=>{ m[r.cat] = (m[r.cat]||0)+r.monto; }); $(id).innerHTML = pie(Object.entries(m).sort((a,b)=>b[1]-a[1])); });
+  [['Ingreso','chDonaIng','Ventas por categoría'],['Gasto','chDonaGas','Gastos por categoría']].forEach(([t,id,ti])=>{ const m = {}; list.filter(r=>r.tipo===t).forEach(r=>{ m[r.cat] = (m[r.cat]||0)+r.monto; }); const en = Object.entries(m).sort((a,b)=>b[1]-a[1]), tot = en.reduce((a,x)=>a+x[1],0); $(id).innerHTML = pie(en); const cd = $(id).closest('.rx'); if(cd) cd.hidden = en.length<(t==='Gasto'?1:2);
+    delete RXK[ti]; if(en.length){ RXK[ti] = t==='Gasto' ? {k:m0(tot), l:'en gastos', s:en[0][0].replace(/ \(.*/,'')+' '+Math.round(en[0][1]*100/tot)+'%'} : {k:Math.round(en[0][1]*100/tot)+'%', l:'en '+en[0][0].replace(/ \(.*/,''), s:en.length+' categorías'}; } });
+  rxApplyAll();
   showResTab();
 }
 
@@ -3450,21 +3575,22 @@ function horasPorDia(list){
   Object.keys(J).forEach(f=>{ const S = (J[f] && J[f].s) || []; if(!S.length || S.some(x=>!x.c) || !fs.has(f)) return; const tot = S.reduce((a,x)=>a+x.c-x.a,0); m[f] = {ini:Math.min(...S.map(x=>x.a)), fin:Math.max(...S.map(x=>x.c)), h:Math.max(1/12,tot/36e5), man:true}; });
   return m;
 }
-function horasCard(list){
-  const H = horasPorDia(list), dias = Object.keys(H).sort().reverse();
-  let h = '<div class="blk c-venta"><div class="bh"><h3>Ganancia por hora</h3></div>';
-  if(!dias.length) return h+'<p class="empty">Aún no hay datos de horario. Se calcula con la hora a la que registras cada venta: desde ahora, anótalas en el momento y aquí verás cuánto ganas por hora.</p></div>';
+function renderHorasRes(list){
+  const H = horasPorDia(list), dias = Object.keys(H).sort().reverse(), box = $('hrBody');
+  if(!dias.length){ $('hrN').textContent = '0 h'; $('hrSide').textContent = 'Sin horario'; box.innerHTML = '<p class="note rbest">Se calcula con la hora de cada venta o con el cronómetro de jornada (Abrir y Cerrar). Anota tus ventas en el momento y aquí verás cuánto ganas por hora.</p>'; return; }
   const util = f => list.filter(r=>r.fecha===f).reduce((a,r)=>a+(r.tipo==='Ingreso' ? r.monto : -r.monto),0), vta = f => list.filter(r=>r.fecha===f && r.tipo==='Ingreso').reduce((a,r)=>a+r.monto,0);
   let tu = 0, th = 0, tv = 0; dias.forEach(f=>{ tu += util(f); tv += vta(f); th += H[f].h; });
-    h += `<div class="an-k"><div><small>Utilidad por hora</small><b class="${tu>=0?'pos':'neg'}">${money(tu/th)}</b></div><div><small>Ventas por hora</small><b>${money(tv/th)}</b></div><div><small>Horas medidas</small><b>${fmtN(th)} h</b><span class="sub" style="display:block">${dias.length} ${pl(dias.length,'día','días')}</span></div></div>`;
-  h += '<table class="an-t"><thead><tr><th>Día</th><th>Horario</th><th>Horas</th><th>Utilidad</th><th>$ / hora</th></tr></thead><tbody>';
+  $('hrN').textContent = fmtN(th)+' h'; $('hrSide').textContent = money(tu/th)+' /h';
+  let h = `<div class="rxt2"><div><small>Utilidad por hora</small><b class="${tu>=0?'pos':'neg'}">${money(tu/th)}</b></div><div><small>Ventas por hora</small><b>${money(tv/th)}</b></div><div><small>Días medidos</small><b>${dias.length}</b></div></div>`;
+  h += '<div class="scroll"><table class="an-t"><thead><tr><th>Día</th><th>Horario</th><th>Horas</th><th>$ / hora</th></tr></thead><tbody>';
   dias.slice(0,10).forEach(f=>{ const o = H[f], u = util(f), d = parseD(f);
-    h += `<tr><td>${DIAS[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}</td><td>${hm(o.ini)}–${hm(o.fin)}${o.man?' ✓':''}</td><td>${fmtN(o.h)}</td><td class="${u>=0?'pos':'neg'}">${money(u)}</td><td><b>${money(u/o.h)}</b></td></tr>`; });
-  h += '</tbody></table><p class="note">Con ✓: horario que marcaste con Abrir y Cerrar. Sin ✓: se toma de tu primera a tu última venta del día (mínimo 1 h), y tu ganancia real por hora es algo menor si abres antes o cierras después. Solo cuentan días con ventas anotadas el mismo día.</p></div>';
-  return h;
+    h += `<tr><td>${DIAS[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}</td><td>${hm(o.ini)}–${hm(o.fin)}${o.man?' ✓':''}</td><td>${fmtN(o.h)}</td><td class="${u>=0?'pos':'neg'}"><b>${money(u/o.h)}</b></td></tr>`; });
+  h += '</tbody></table></div><p class="note rbest">✓ = horario marcado con Abrir y Cerrar. Sin ✓: de tu primera a tu última venta del día (mínimo 1 h).</p>';
+  box.innerHTML = h;
 }
 function renderAnalisis(){
   const box = $('anaOut'), hoyS = hoy();
+  ['Estado de resultados','Punto de equilibrio','Flujo de efectivo','Proyección del mes','Si cambias precios','Inversión y recuperación','Inventario'].forEach(k=>delete RXK[k]);
   if(!rows.length){ box.innerHTML = '<p class="empty">Aquí verás tu análisis económico en cuanto registres ventas y gastos.</p>'; return; }
   const M = anaMeses(), meses = Object.keys(M).sort(), list = filtered();
   const V = sumT(list,'Ingreso'), G = list.filter(r=>r.tipo==='Gasto');
@@ -3479,7 +3605,8 @@ function renderAnalisis(){
   let h = '';
   // 1. Estado de resultados
   const cxc = fiadoPend(), cxcT = cxc.reduce((a,r)=>a+r.monto,0);
-  h += `<div class="blk c-venta"><div class="bh"><h3>Estado de resultados</h3><span class="sub">${periodo==='all' ? 'Todo el historial' : esc(monthLabel(periodo))}</span></div>
+  RXK['Estado de resultados'] = {k:m0(UO), l:'utilidad operativa', s:V>0 ? 'margen '+(UO*100/V).toFixed(0)+'%' : ''};
+  h += `<div class="blk c-venta"><div class="bh"><h3>Estado de resultados</h3></div>
     <table class="an-t"><tbody>
       <tr><td>Ventas</td><td>${money(V)}</td></tr>
       <tr><td>− Costos variables</td><td>${money(GV)}</td></tr>
@@ -3487,8 +3614,7 @@ function renderAnalisis(){
       <tr><td>− Costos fijos</td><td>${money(GF)}</td></tr>
       <tr class="tot"><td>Utilidad operativa</td><td class="${UO>=0?'pos':'neg'}">${money(UO)}${V>0 ? ' · margen neto '+(UO*100/V).toFixed(0)+'%' : ''}</td></tr>
     </tbody></table>
-    <p class="note mt8"><b>Ojo con los «márgenes»:</b> el <b>neto</b> es lo que te queda de cada peso vendido después de <i>todos</i> tus gastos; el de <b>contribución</b> descuenta solo los costos variables, por eso es más alto; el <b>bruto</b> (Resumen → Costos) y el <b>por pieza</b> (Ajustes, «¿Cómo voy?») usan el costo estimado de cada producto, no tus gastos reales. Son cifras distintas y es normal que no coincidan.</p>
-    <p class="note mt8">Costos variables = lo que sube con lo que vendes (ingredientes, empaques, comisiones). Fijos = lo que pagas aunque no vendas (renta, sueldos, luz). Marca cada categoría de gasto:</p>
+    <p class="note mt8">Variable = sube con lo que vendes. Fijo = lo pagas aunque no vendas. Marca cada gasto:</p>
     <div class="an-chips">${cats.map(c=>`<button type="button" class="an-chip${esFijo(c)?' f':''}" data-gt="${esc(c)}" aria-pressed="${esFijo(c)}">${esFijo(c)?'Fijo':'Variable'} · ${esc(c.length>26?c.slice(0,25)+'…':c)}</button>`).join('')}</div></div>`;
   // 2. Punto de equilibrio
   const fm = GF/mEq, vEq = CMp>0 ? fm/CMp : null, dTrab = (()=>{ const ds = new Set(list.filter(r=>r.tipo==='Ingreso').map(r=>r.fecha)); return ds.size; })();
@@ -3498,8 +3624,8 @@ function renderAnalisis(){
   if(vEq===null || GF===0){ h += `<p class="note">${GF===0 ? 'Aún no hay costos fijos marcados. Marca arriba cuáles de tus gastos son fijos (renta, sueldos, luz…) para calcular cuánto necesitas vender para no perder.' : 'Tu margen de contribución es cero o negativo: cada venta cuesta tanto o más de lo que deja. Revisa precios y costos variables.'}</p>`; }
   else {
     const mesAct = hoyS.slice(0,7), vMes = (M[mesAct]||{v:0}).v, pr_ = Math.min(100, vMes*100/vEq);
-    h += `<div class="an-k"><div><small>Costos fijos al mes</small><b>${money(fm)}</b></div><div><small>Margen de contribución</small><b>${(CMp*100).toFixed(0)}%</b></div>
-      <div><small>Ventas para no perder (mes)</small><b>${money(vEq)}</b></div><div><small>Por día trabajado</small><b>${diasXMes>0 ? money(vEq/diasXMes) : '—'}</b></div>
+    RXK['Punto de equilibrio'] = {k:m0(vEq), l:'para no perder', s:pr_.toFixed(0)+'% este mes'};
+    h += `<div class="an-k"><div><small>Ventas para no perder (mes)</small><b>${money(vEq)}</b></div><div><small>Por día trabajado</small><b>${diasXMes>0 ? money(vEq/diasXMes) : '—'}</b></div>
       <div><small>Piezas al mes</small><b>${pm>0 ? fmtN(Math.ceil(vEq/pm)) : '—'}</b></div><div><small>Colchón de seguridad</small><b class="${V>vEq*mEq?'pos':'neg'}">${V>0 ? ((V-vEq*mEq)*100/V).toFixed(0)+'%' : '—'}</b></div></div>
       <p class="note">Este mes llevas ${money(vMes)} de ${money(vEq)} (${pr_.toFixed(0)}%).</p><div class="an-bar" role="img" aria-label="Avance al punto de equilibrio"><i class="${vMes>=vEq?'ok':''}" style="width:${pr_}%"></i></div>
       <p class="note">Por debajo de ${money(vEq)} al mes pierdes dinero; arriba, cada peso extra deja ${(CMp*100).toFixed(0)} centavos.</p>`;
@@ -3519,11 +3645,13 @@ function renderAnalisis(){
       <p class="note">Mayores deudas: ${top.map(t=>esc(t.n)+' '+money(t.m)+' ('+t.d+' d)').join(' · ')}.</p>`;
   }
   h += '</div>';
+  { const oL = M[ult[ult.length-1]]; if(oL) RXK['Flujo de efectivo'] = {k:m0(oL.cob-oL.gf-oL.gv), l:'neto · '+monthLabel(ult[ult.length-1]).replace(' 20',' ’'), s:'últimos '+ult.length+' '+pl(ult.length,'mes','meses')}; }
   // 4. Proyección del mes
   const mA = hoyS.slice(0,7), oA = M[mA], dT = +hoyS.slice(8), dM = diasMes(+mA.slice(0,4), +mA.slice(5));
   if(oA && oA.v>0 && dT>=3){
     const proy = oA.v/dT*dM, util = proy*(CMp>0?CMp:0)-fm;
-    h += `<div class="blk c-venta"><div class="bh"><h3>Proyección del mes</h3></div><div class="an-k"><div><small>Llevas (día ${dT} de ${dM})</small><b>${money(oA.v)}</b></div><div><small>Cierre proyectado</small><b>${money(proy)}</b></div>${vEq!==null && GF>0 ? `<div><small>Equilibrio del mes</small><b>${money(vEq)}</b></div><div><small>Utilidad proyectada</small><b class="${util>=0?'pos':'neg'}">${money(util)}</b></div>` : ''}</div>
+    RXK['Proyección del mes'] = {k:m0(proy), l:'cierre proyectado', s:'día '+dT+' de '+dM};
+    h += `<div class="blk c-venta"><div class="bh"><h3>Proyección del mes</h3></div><div class="an-k"><div><small>Llevas (día ${dT} de ${dM})</small><b>${money(oA.v)}</b></div><div><small>Cierre proyectado</small><b>${money(proy)}</b></div>${vEq!==null && GF>0 ? `<div><small>Utilidad proyectada</small><b class="${util>=0?'pos':'neg'}">${money(util)}</b></div>` : ''}</div>
       <p class="note">Supone que el resto del mes vendes igual que el promedio diario de lo que va. Es una estimación, no una promesa.</p></div>`;
   }
   // 5. Sensibilidad de precios
@@ -3531,6 +3659,7 @@ function renderAnalisis(){
   const SP = Object.keys(gp).map(id=>{ const p = prod(id), c = p ? costoPza(p) : null; return p && c!==null && p.precio>0 ? {p, c, q:gp[id], m:p.precio-c} : null; }).filter(Boolean).sort((a,b)=>b.q*b.m-a.q*a.m).slice(0,8);
   if(SP.length){
     const cel = (x,pc) => { const dp = x.p.precio*pc/100, m = x.m; const ex = x.q*dp, tol = m+dp>0 ? dp*100/(m+dp) : 0; return `<td>+${m0(ex)}<br><small>aguanta −${tol.toFixed(0)}%</small></td>`; };
+    RXK['Si cambias precios'] = {k:'+'+m0(SP.reduce((a,x)=>a+x.q*x.p.precio*.05,0)), l:'si subes 5%', s:SP.length+' '+pl(SP.length,'producto','productos')};
     h += `<div class="blk c-gasto"><div class="bh"><h3>Si cambias precios</h3></div><div class="an-sc"><table class="an-t"><thead><tr><th>Producto</th><th>Margen</th><th>+5%</th><th>+10%</th></tr></thead><tbody>${SP.map(x=>`<tr><td>${esc(x.p.nombre)}</td><td class="${x.m>=0?'pos':'neg'}">${pr(x.m)}<br><small>${(x.m*100/x.p.precio).toFixed(0)}%</small></td>${cel(x,5)}${cel(x,10)}</tr>`).join('')}</tbody></table></div>
       <p class="note mt8">«+$» es lo que ganarías extra en el periodo si vendes las mismas piezas. «Aguanta» es cuánto podrían bajar tus ventas de ese producto antes de que subir el precio te deje peor que ahora. Es un cálculo, no una predicción: tus clientes pueden reaccionar distinto.</p></div>`;
   }
@@ -3539,16 +3668,17 @@ function renderAnalisis(){
   h += `<div class="blk c-venta"><div class="bh"><h3>Inversión y recuperación</h3></div><label class="f">Inversión inicial ($): equipo, local, primer inventario<div class="an-in"><input type="number" id="anaInv" inputmode="decimal" min="0" step="any" value="${inv0||''}" placeholder="0"></div></label>`;
   if(inv0>0){
     const rec = Math.min(100, Math.max(0,uTot)*100/inv0), meses_ = uMes>0 ? Math.max(0,(inv0-Math.max(0,uTot))/uMes) : null;
+    RXK['Inversión y recuperación'] = {k:rec.toFixed(0)+'%', l:'recuperado', s:uTot>=inv0 ? '✔ recuperada' : meses_===null ? '' : 'faltan '+fmtN(meses_)+' '+pl(Math.round(meses_),'mes','meses')};
     h += `<div class="an-k"><div><small>Utilidad promedio al mes</small><b class="${uMes>=0?'pos':'neg'}">${money(uMes)}</b></div><div><small>Rendimiento anual (ROI)</small><b class="${uMes>=0?'pos':'neg'}">${(uMes*12*100/inv0).toFixed(0)}%</b></div>
       <div><small>Recuperado hasta hoy</small><b>${money(Math.max(0,uTot))}</b></div><div><small>${uTot>=inv0 ? 'Ya la recuperaste' : 'Faltan'}</small><b>${uTot>=inv0 ? '✔' : meses_===null ? '—' : fmtN(meses_)+' '+pl(Math.round(meses_),'mes','meses')}</b></div></div><div class="an-bar"><i class="${rec>=100?'ok':''}" style="width:${rec}%"></i></div>`;
   }
   h += `<p class="note">Utilidad = ventas − todos los gastos registrados, desde tu primer registro. No descuenta lo que sacas para ti ni depreciación.</p></div>`;
   // 7. Capital en inventario
-  h += horasCard(list);
   const VI = valorInv();
+  if(VI.valor>0) RXK['Inventario'] = {k:m0(VI.valor), l:'en inventario', s:''};
   if(VI.valor>0) h += `<div class="blk c-gasto"><div class="bh"><h3>Inventario</h3></div><div class="an-k"><div><small>Valor de lo que tienes</small><b>${money(VI.valor)}</b></div><div><small>Insumos con costo conocido</small><b>${VI.n}</b></div></div><p class="note">Es el mismo valor que ves en Insumos: existencias × último costo de compra${naranjaOn() ? ' (incluye los costales de naranja)' : ''}. Es dinero detenido: compra lo justo para no inmovilizarlo.</p></div>`;
   h += `<div class="row" style="margin:4px 0 14px"><button type="button" class="btn" id="anaCsv">Descargar análisis (CSV)</button></div>`;
-  box.innerHTML = h;
+  box.innerHTML = h; rxCardify(box,'rt-u'); rxApply(box);
 }
 $('anaOut').addEventListener('click', e=>{
   const c = e.target.closest('button[data-gt]'); if(c){ const k = c.dataset.gt; aj.gTipo = aj.gTipo || {}; aj.gTipo[k] = esFijo(k) ? 'v' : 'f'; saveAj(); renderAnalisis(); return; }
@@ -3563,18 +3693,27 @@ let resTab = load(K.restab, 'ventas');
 function showResTab(){
   if(resTab!=='costos' && resTab!=='analisis') resTab = 'ventas';
   document.querySelectorAll('#resSeg button').forEach(b=>b.classList.toggle('on', b.dataset.rs===resTab));
-  document.querySelectorAll('#v-resumen [data-rs]:not(button)').forEach(x=>{ x.hidden = x.dataset.rs!==resTab; });
+  const car = $('resCar'), idx = ['ventas','costos','analisis'].indexOf(resTab);
+  if(car && car.clientWidth){ const first = !showResTab.done; showResTab.done = true; const x = idx*car.clientWidth; if(Math.abs(car.scrollLeft-x)>2){ car.scrollTo({left:x, behavior: first ? 'auto' : 'smooth'}); } carH(); }
 }
+function carH(){ const car = $('resCar'); if(!car) return; const i = ['ventas','costos','analisis'].indexOf(resTab), p = car.children[i]; if(p) car.style.height = p.offsetHeight+'px'; }
+(function(){
+  const car = $('resCar'); if(!car) return; let tm = 0;
+  car.addEventListener('scroll', ()=>{ clearTimeout(tm); tm = setTimeout(()=>{ const i = Math.round(car.scrollLeft/Math.max(1,car.clientWidth)), t = ['ventas','costos','analisis'][i]; if(t && t!==resTab){ resTab = t; store(K.restab, resTab); document.querySelectorAll('#resSeg button').forEach(b=>b.classList.toggle('on', b.dataset.rs===resTab)); carH(); } },90); },{passive:true});
+  if(window.ResizeObserver){ const ro = new ResizeObserver(carH); [...car.children].forEach(p=>ro.observe(p)); }
+  addEventListener('resize', ()=>{ const i = ['ventas','costos','analisis'].indexOf(resTab); car.scrollLeft = i*car.clientWidth; carH(); });
+})();
 $('resSeg').addEventListener('click', e=>{ const b = e.target.closest('button[data-rs]'); if(b){ resTab = b.dataset.rs; store(K.restab, resTab); showResTab(); } });
 $('modoDiasSeg').addEventListener('click', e=>{ const b = e.target.closest('button[data-md]'); if(!b) return; aj.modoDias = b.dataset.md; saveAj(); renderResumen(); });
 const pctSet = v => { aj.pct = Math.max(0, Math.min(100, Math.round(v*2)/2)); saveAj(); renderResumen(); };
 $('pctM').addEventListener('click', ()=>pctSet((parseFloat(aj.pct)||0)-1));
 $('pctP').addEventListener('click', ()=>pctSet((parseFloat(aj.pct)||0)+1));
-[['rbUt','rxU'],['rcVen','rxV'],['rcDias','rxD'],['rcAp','rxA']].forEach(([b,w])=>{
+[['rbUt','rxU'],['rcVen','rxV'],['rcDias','rxD'],['rcAp','rxA'],['rcHor','rxH']].forEach(([b,w])=>{
   $(b).addEventListener('click', ()=>{
     const el=$(w), open=!el.classList.contains('open');
     document.querySelectorAll('.rx.open').forEach(x=>{ if(x!==el && !(x.parentNode!==el.parentNode)){ x.classList.remove('open'); x.querySelector('.rxh').setAttribute('aria-expanded','false'); x.parentNode.classList.remove('hasopen'); } });
-    el.classList.toggle('open',open); $(b).setAttribute('aria-expanded',String(open)); if(el.parentNode.classList.contains('rcards')) el.parentNode.classList.toggle('hasopen',open);
+    if(el.parentNode.classList.contains('rrow') && !open) el.parentNode.classList.remove('hasopen');
+    el.classList.toggle('open',open); $(b).setAttribute('aria-expanded',String(open)); if(el.parentNode.classList.contains('rrow')) el.parentNode.classList.toggle('hasopen',open);
   });
 });
 $('utChips').addEventListener('click', e=>{ const b = e.target.closest('button[data-ur]'); if(!b) return; utR = b.dataset.ur; try{ localStorage.setItem(UTR_K, utR); }catch(_){} renderUt(); });
@@ -3594,7 +3733,7 @@ function narClass(){ document.body.classList.toggle('nar', naranjaOn()); }
 const litEntre = (a,b) => rows.reduce((s,r)=> s + ((r.prod && r.fecha>=a && (!b || r.fecha<b)) ? lnarRow(r) : 0), 0);
 let narPorL = null;
 function renderNaranja(){
-  const box = $('narOut'); narPorL = null;
+  const box = $('narOut'); narPorL = null; delete RXK['Costales de naranja'];
   const todos = rows.filter(esNaranja).sort((a,b)=>a.fecha.localeCompare(b.fecha));
   const vis = todos.filter(r=>periodo==='all' || r.fecha.startsWith(periodo));
   if(!vis.length){
@@ -3616,6 +3755,7 @@ function renderNaranja(){
   const litFin = fin.reduce((a,r)=>a+info[r.fecha].lit,0), monFin = fin.reduce((a,r)=>a+r.monto,0);
   const porL = litFin>0 ? monFin/litFin : null;
   narPorL = porL;
+  RXK['Costales de naranja'] = {k:String(vis.length), l:pl(vis.length,'costal','costales'), s:money(prom)+' c/u'};
   let h = `<dl class="stats mb14">
     <div><dt>Costales comprados</dt><dd>${vis.length}</dd></div>
     <div><dt>Gastado en naranja</dt><dd>${money(total)}${gasT>0 ? ' · '+(total*100/gasT).toFixed(0)+'% de tus gastos' : ''}</dd></div>
@@ -3666,7 +3806,7 @@ function prodCostoHtml(p){
 /* Costo de lo vendido = naranja por litro (solo productos que la llevan) + insumos a su costo promedio de compra
    + merma (repartida entre los productos que usan ese insumo). */
 function renderCosto(){
-  const box = $('costoOut'), list = filtered(), vs = list.filter(r=>r.prod);
+  const box = $('costoOut'), list = filtered(), vs = list.filter(r=>r.prod); delete RXK['Costo y margen por producto'];
   if(!vs.length){ box.innerHTML = '<p class="empty">Aún no hay ventas por producto en este periodo. Regístralas en «Hoy».</p>'; return; }
   const litros = vs.reduce((a,r)=>a+lnarRow(r),0);
   let porLitro = narPorL, estim = false;
@@ -3710,6 +3850,7 @@ function renderCosto(){
   const T = L.reduce((a,o)=>({v:a.v+o.v, nar:a.nar+o.nar, ins:a.ins+o.ins, mer:a.mer+o.mer}), {v:0,nar:0,ins:0,mer:0});
   const row = (o,b) => { const c = o.nar+o.ins+o.mer, u = o.v-c; return `<li class="crow${b?' tot':''}"><div class="cr1"><b>${esc(o.n)}</b><span class="amt ${u>=0?'pos':'neg'}">${u<0?'−':''}${money(Math.abs(u))}</span></div><div class="sub">${o.v>0 ? 'Margen '+(u*100/o.v).toFixed(0)+'% · ' : ''}Costo total ${money(c)}</div><div class="sub">${o.v>0 || b ? 'Ventas '+money(o.v)+' · ' : ''}naranja ${money(o.nar)} · insumos ${money(o.ins)}${conMer ? ' · merma '+money(o.mer) : ''}</div></li>`; };
   const cT = T.nar+T.ins+T.mer, uT = T.v-cT;
+  RXK['Costo y margen por producto'] = {k:(uT<0?'−':'')+m0(Math.abs(uT)), l:'utilidad bruta', s:T.v>0 ? 'margen '+(uT*100/T.v).toFixed(0)+'%' : ''};
   let h = `<dl class="stats mb14">
     <div><dt>Ventas por producto</dt><dd>${money(T.v)}</dd></div>
     <div><dt>Costo total de lo vendido</dt><dd>${money(cT)}</dd></div>
@@ -5179,7 +5320,7 @@ enhAll();
 var COL_K = 'puesto_jugos_col_v1', colSet = new Set(load(COL_K, ['v-hoy:Merma rápida','v-insumos:Historial'])), colRaf = 0;
 (function(){ try{ if(!localStorage.getItem('puesto_jugos_col_v128')){ ['v-resumen:Gastos por categoría','v-resumen:Costo y margen por producto'].forEach(k=>colSet.add(k)); localStorage.setItem(COL_K, JSON.stringify([...colSet])); localStorage.setItem('puesto_jugos_col_v128','1'); } }catch(_){} })();
 (function(){ try{ if(!localStorage.getItem('puesto_jugos_col_v130')){ ['v-resumen:Registro por día','v-resumen:¿Qué día vendes más?','v-resumen:Ventas por categoría'].forEach(k=>colSet.delete(k)); localStorage.setItem(COL_K, JSON.stringify([...colSet])); localStorage.setItem('puesto_jugos_col_v130','1'); } }catch(_){} })();
-function colHeads(){ return [...document.querySelectorAll('#v-hoy h3, #v-resumen h3, #v-insumos h3, #v-aj h3, #calTit')].filter(h=>!h.closest('details') && !h.closest('.sbm') && !h.closest('.shhead') && !h.closest('.nocol')); }
+function colHeads(){ return [...document.querySelectorAll('#v-hoy h3, #v-resumen h3, #v-insumos h3, #v-aj h3, #calTit')].filter(h=>!h.closest('details') && !h.closest('.sbm') && !h.closest('.shhead') && !h.closest('.nocol') && !h.closest('.rxi')); }
 function colBox(h){ const b = h.closest('.bh'); return b ? b.parentElement : h.parentElement; }
 function colKey(h){ const v = h.closest('section'); return h.id==='calTit' ? 'calendario' : (v ? v.id : '')+':'+h.textContent.trim().replace(/\s+/g,' ').slice(0,40); }
 function applyCol(){
@@ -5530,7 +5671,7 @@ function diagDatos(){
   ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
   ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
   ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
-  ok('Versión', true, 'v131 · '+new Date().toLocaleString('es-MX'));
+  ok('Versión', true, 'v136 · '+new Date().toLocaleString('es-MX'));
   return R;
 }
 function diagAbrir(){
