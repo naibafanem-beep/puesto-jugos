@@ -1882,6 +1882,43 @@
     :root:not([data-theme="light"]) body.ajl #v-aj .ajnav button[data-s="datos"]{background-color:#2c2545 !important}
     :root:not([data-theme="light"]) body.ajl #v-aj .ajnav button[data-s="nube"]{background-color:#3a3217 !important}
   }
+
+  /* v146 asistente y novedades */
+  .wizdots{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding-bottom:2px}
+  .wizdots::-webkit-scrollbar{display:none}
+  .wizdots button{flex:0 0 auto;-webkit-appearance:none;appearance:none;touch-action:manipulation;border:0;border-radius:999px;background:var(--chip);color:var(--text);font:inherit;font-size:.78rem;font-weight:600;height:32px;min-height:32px;padding:0 12px;cursor:pointer}
+  .wizdots button.on{background:var(--accent);color:var(--on-accent)}
+  .wzcard{background:var(--chip);border-radius:16px;padding:12px;margin:0 0 8px}
+  .wzcard input,.wzcard select{background:var(--surface)}
+  .wzhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px}
+  .wzhead b{min-width:0;overflow-wrap:anywhere}
+  .wzlink{border:0;background:none;color:var(--accent);font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;padding:6px 2px;touch-action:manipulation;white-space:nowrap}
+  .wzgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .wzgrid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wzf{display:flex;flex-direction:column;gap:3px;min-width:0;margin:0}
+  .wzf span{font-size:.72rem;color:var(--muted)}
+  .wzf input,.wzf select,.wzf .dd{width:100%;min-width:0;box-sizing:border-box}
+  .wzf .ddb{width:100%;box-sizing:border-box;background:var(--surface) !important;border:1px solid var(--line) !important;border-radius:12px;min-height:44px}
+  .wzfull{margin:0 0 10px}
+  .wzlbl{font-size:.76rem;color:var(--muted);margin:0 0 5px}
+  .wzchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+  .wzchip{-webkit-appearance:none;appearance:none;touch-action:manipulation;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font:inherit;font-size:.82rem;padding:6px 12px;min-height:34px;box-sizing:border-box;cursor:pointer}
+  .wzchip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:650}
+  .wzchip.fija{cursor:default;display:inline-flex;align-items:center}
+  .wizbody>.wzchips{margin-bottom:12px}
+  .wzqty{display:flex;align-items:center;gap:8px;margin:6px 0 0}
+  .wzqty span{flex:1;min-width:0;font-size:.85rem}
+  .wzqty input{width:84px;flex:0 0 84px}
+  .wzqty small{width:28px;color:var(--muted)}
+  .wizbody .wzcard .wizrow{margin-bottom:8px}
+  .wizfoot{align-items:center}
+  #wizM{height:min(88vh,760px)}
+  .wzgo{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;font:inherit;border:0;border-radius:20px;background:var(--accent);color:var(--on-accent);padding:14px 16px;margin:0 0 8px;cursor:pointer;touch-action:manipulation;box-shadow:var(--e1)}
+  .wzgo span{font-size:.8rem;opacity:.9}
+  .novl{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .novl li{background:var(--chip);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+  .novl span{font-size:.84rem;color:var(--muted);line-height:1.35}
+  .novf{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -2222,6 +2259,7 @@
           </div>
         </div>
         <div class="ajsec" data-s="negocio" hidden>
+    <button type="button" class="wzgo" id="bWiz"><b>Asistente de configuración</b><span>Productos, receta, insumos, gastos y categorías, paso a paso</span></button>
     <details class="more" open>
       <summary>Productos y precios</summary>
       <div class="dbody">
@@ -2296,6 +2334,7 @@
           </div>
         </div>
         <div class="ajsec" data-s="ayuda" hidden>
+          <button type="button" class="btn" id="bNov" style="margin-bottom:12px">Ver novedades</button>
           <div class="acard"><h3>Para empezar</h3>
             <ol class="guia">
               <li>La primera vez eliges un <b>tipo de negocio</b> (tacos, panadería, tamales, tintorería, cafetería, fonda, jugos, tienda o en blanco): la app carga productos, insumos, categorías y gastos rápidos típicos. Los <b>precios son de ejemplo</b>: ajústalos en <b>Ajustes → Negocio</b>.</li>
@@ -2453,7 +2492,7 @@
       <summary>Plantilla del negocio</summary>
       <div class="dbody">
         <p class="note mb14">Cambia las categorías, productos e insumos por los de una plantilla. Solo se puede con la app vacía (sin movimientos ni inventario); si ya tienes datos, usa «Borrar todo» primero.</p>
-        <button type="button" class="btn primary" id="bWiz">Asistente de configuración</button> <button type="button" class="btn" id="bTpl">Elegir plantilla…</button>
+        <button type="button" class="btn" id="bTpl">Elegir plantilla…</button>
         <label class="f mt8" style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" id="narSw" style="width:auto"> <span>Seguimiento de naranja por costales (para quien compra fruta por costal)</span></label>
       </div>
     </details>
@@ -2510,9 +2549,9 @@
 </div>
 <div class="fsheet" id="wizM" role="dialog" aria-modal="true" aria-labelledby="wizT">
   <div class="shhead"><div><h3 id="wizT">Configura tu negocio</h3><p class="sub" id="wizSub">Paso 1 de 3</p></div><button type="button" class="calx" id="wizX" aria-label="Cerrar asistente"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
-  <div class="wizdots" id="wizDots" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wizdots" id="wizDots" role="tablist" aria-label="Pasos"></div>
   <div class="wizbody" id="wizBody"></div>
-  <div class="wizfoot"><button type="button" class="btn" id="wizBack">Atrás</button><button type="button" class="btn primary" id="wizNext">Siguiente</button></div>
+  <div class="wizfoot"><button type="button" class="btn" id="wizBack">Atrás</button><button type="button" class="wzlink" id="wizYa" hidden>Guardar ya</button><button type="button" class="btn primary" id="wizNext">Siguiente</button></div>
 </div>
 <div class="fsheet" id="diagM" role="dialog" aria-modal="true" aria-labelledby="diagT">
   <div class="shhead"><div><h3 id="diagT">Diagnóstico</h3><p class="sub">Si algo se ve raro en tu celular, manda esta pantalla.</p></div><button type="button" class="calx" id="diagX" aria-label="Cerrar diagnóstico"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
@@ -2521,6 +2560,15 @@
 </div>
 <div class="gpill" id="guardado" hidden role="status">Guardado ✓</div>
 <div class="toast" id="toast" hidden></div>
+<div class="sbm" id="novM" hidden role="dialog" aria-modal="true" aria-labelledby="novT"><div class="sbc">
+  <h3 id="novT">Novedades</h3>
+  <ul class="novl">
+    <li><b>Asistente completo</b><span>Ahora también arma recetas, insumos, gastos rápidos y categorías, y sirve para editar lo que ya tienes. Está en Ajustes → Negocio.</span></li>
+    <li><b>Resumen en tarjetas</b><span>Toca cada tarjeta para ver el detalle. Desliza entre Ventas, Costos y Análisis.</span></li>
+    <li><b>Ajustes renovado</b><span>Colores por sección y cuántas cosas tienes en cada lista.</span></li>
+  </ul>
+  <div class="novf"><button type="button" class="btn" id="novWiz">Abrir asistente</button><button type="button" class="btn primary" id="novOk">Entendido</button></div>
+</div></div>
 <div class="sbm" id="tplM" hidden role="dialog" aria-labelledby="tplT">
   <div class="sbc">
     <h3 id="tplT">¿Cómo quieres empezar?</h3>
@@ -5633,7 +5681,7 @@ function qToggle(btn){
 let FS_Y = 0;
 function fsAbrir(el){ if(!document.body.classList.contains('shopen')) FS_Y = window.scrollY; el.classList.add('open'); $('mbk').classList.add('on'); document.body.classList.add('shopen'); }
 function fsCerrar(el){ if(el.classList.contains('qin')) keepY(window.scrollY); if(CUE_DE[el.id]) cueMarcar(CUE_DE[el.id]); el.classList.remove('open'); if(el.classList.contains('qin')) document.querySelectorAll('.qbtn.on').forEach(b=>{b.classList.remove('on'); b.setAttribute('aria-expanded','false');}); if(!FS_MODALES().length){ $('mbk').classList.remove('on'); document.body.classList.remove('shopen'); const y = FS_Y; if(Math.abs(window.scrollY-y)>2){ window.scrollTo(0,y); requestAnimationFrame(()=>window.scrollTo(0,y)); } } }
-function fsCerrarTop(){ const l = FS_MODALES(); if(l.length) fsCerrar(l[l.length-1]); }
+function fsCerrarTop(){ const l = [...FS_MODALES()]; const u = l[l.length-1]; if(u && u.id!=='wizM') fsCerrar(u); }
 $('mbk').addEventListener('click', fsCerrarTop);
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !document.querySelector('.npop:not([hidden])')) fsCerrarTop(); });
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t, e=>e.preventDefault(), {passive:false}));
@@ -5701,73 +5749,162 @@ try{ const pn = localStorage.getItem('puesto_jugos_locnom_v1'); if(pn!==null){ l
 
 
 /* ================= ASISTENTE DE CONFIGURACIÓN (3 pasos) ================= */
-const WIZ = {n:1, nombre:'', prods:[], fondo:'', fijo:false};
+const WIZ = {n:1, nombre:'', P:[], I:[], G:[], C:{Ingreso:[], Gasto:[]}};
+const WIZ_PASOS = ['Productos','Precios','Insumos','Receta','Gastos','Categorías'];
+const WIZ_X = '<svg class="xi" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
 const wizPend = () => { try{ return localStorage.getItem('wiz_pend'+SUF)==='1'; }catch(_){ return false; } };
+const wizNum = v => v>0 ? String(v) : '';
+const wizVacio = () => ({id:uid(), n:'', p:'', c:'', l:'', uso:{}, est:{}, nuevo:true});
 function wizAbrir(){
-  WIZ.n = 1; WIZ.nombre = (aj.nombre||'').trim(); WIZ.prods = [{n:'',p:'',c:''},{n:'',p:'',c:''},{n:'',p:'',c:''}]; WIZ.fondo = aj.fondoCaja||''; WIZ.fijo = aj.fondoFijo===true;
+  WIZ.n = 1; WIZ.nombre = (aj.nombre||'').trim();
+  WIZ.P = inv.productos.map(p=>({id:p.id, n:p.nombre, p:wizNum(p.precio), c:wizNum(p.costo), l:wizNum(p.litros), uso:{...p.uso}, est:{...(p.est||{})}}));
+  if(!WIZ.P.length) WIZ.P = [wizVacio(), wizVacio(), wizVacio()];
+  WIZ.I = inv.insumos.map(i=>({id:i.id, n:i.nombre, u:i.unidad, m:i.modo}));
+  WIZ.G = (inv.gastos||[]).map(g=>({id:g.id, n:g.nombre, monto:wizNum(g.monto), cat:g.cat, ins:g.ins||'', cant:wizNum(g.cant)}));
+  WIZ.C = {Ingreso:[...CATS.Ingreso], Gasto:[...CATS.Gasto]};
   wizRender(); fsAbrir($('wizM'));
 }
 function wizLeer(){
   const b = $('wizBody');
-  if(WIZ.n===1){ const n = b.querySelector('#wzNom'); if(n) WIZ.nombre = n.value; b.querySelectorAll('[data-wn]').forEach(el=>{ WIZ.prods[+el.dataset.wn].n = el.value; }); }
-  if(WIZ.n===2){ b.querySelectorAll('[data-wp]').forEach(el=>{ WIZ.prods[+el.dataset.wp].p = el.value; }); b.querySelectorAll('[data-wc]').forEach(el=>{ WIZ.prods[+el.dataset.wc].c = el.value; }); }
-  if(WIZ.n===3){ const f = b.querySelector('#wzFondo'); if(f) WIZ.fondo = f.value; const k = b.querySelector('#wzFijo'); if(k) WIZ.fijo = k.checked; }
+  const n = b.querySelector('#wzNom'); if(n) WIZ.nombre = n.value;
+  b.querySelectorAll('[data-arr]').forEach(el=>{ const o = WIZ[el.dataset.arr].find(x=>x.id===el.dataset.id); if(o) o[el.dataset.k] = el.value; });
+  b.querySelectorAll('[data-qty]').forEach(el=>{ const p = WIZ.P.find(x=>x.id===el.dataset.id); if(p) p.uso[el.dataset.qty] = el.value; });
 }
+const wizNombrados = () => WIZ.P.filter(p=>p.n.trim());
+const wizIn = (arr,o,k,attrs) => `<input data-arr="${arr}" data-id="${esc(o.id)}" data-k="${k}" value="${esc(o[k]||'')}" ${attrs}>`;
+const wizNumIn = (arr,o,k,label,ph) => `<label class="wzf"><span>${label}</span>${wizIn(arr,o,k,`type="number" inputmode="decimal" min="0" step="any" placeholder="${ph||'0'}"`)}</label>`;
+const wizSel = (arr,o,k,label,opts) => `<label class="wzf"><span>${label}</span><select data-arr="${arr}" data-id="${esc(o.id)}" data-k="${k}">${opts.map(([v,t])=>`<option value="${esc(v)}"${String(o[k]||'')===String(v)?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
+const wizDel = (arr,o) => o.nuevo ? `<button type="button" class="wdel" data-del="${arr}" data-id="${esc(o.id)}" aria-label="Quitar">${WIZ_X}</button>` : '';
 function wizRender(){
-  const b = $('wizBody'), n = WIZ.n; $('wizSub').textContent = 'Paso '+n+' de 3';
-  $('wizDots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on', i<n));
-  $('wizBack').style.visibility = n===1 ? 'hidden' : 'visible'; $('wizNext').textContent = n===3 ? 'Listo' : 'Siguiente';
+  const b = $('wizBody'), n = WIZ.n;
+  $('wizSub').textContent = 'Paso '+n+' de 6 · '+WIZ_PASOS[n-1];
+  $('wizDots').innerHTML = WIZ_PASOS.map((t,i)=>`<button type="button" data-paso="${i+1}" class="${i+1===n?'on':''}">${t}</button>`).join('');
+  $('wizBack').style.visibility = n===1 ? 'hidden' : 'visible';
+  $('wizNext').textContent = n===6 ? 'Guardar' : 'Siguiente';
+  $('wizYa').hidden = n===6 || !inv.productos.length;
+  let h = '';
   if(n===1){
-    b.innerHTML = `<h4>¿Qué vendes?</h4><p class="note">Escribe el nombre de tus productos o servicios, uno por renglón. Después les pones precio.</p>
-      <label class="f" style="margin-bottom:10px">Nombre de tu negocio (opcional)<input type="text" id="wzNom" maxlength="40" value="${esc(WIZ.nombre)}" placeholder="Ej. Tacos El Güero"></label>
-      ${WIZ.prods.map((p,i)=>`<div class="wizrow"><input type="text" data-wn="${i}" maxlength="40" value="${esc(p.n)}" placeholder="${['Ej. Taco de pastor','Ej. Refresco','Ej. Corte de pelo'][i%3]}" aria-label="Producto ${i+1}"><button type="button" class="wdel" data-wdel="${i}" aria-label="Quitar renglón"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>`).join('')}
-      <button type="button" class="btn small" id="wizAdd">＋ Agregar otro</button>`;
+    h = `<h4>¿Qué vendes?</h4><p class="note">Productos o servicios, uno por renglón.</p>
+      <label class="wzf wzfull"><span>Nombre de tu negocio (opcional)</span><input type="text" id="wzNom" maxlength="40" value="${esc(WIZ.nombre)}" placeholder="Ej. Tacos El Güero"></label>
+      <p class="wzlbl">Cargar ideas de un giro (luego las ajustas)</p>
+      <div class="wzchips">${Object.keys(TPLS).filter(k=>k!=='blanco').map(k=>`<button type="button" class="wzchip" data-giro="${k}">${esc(TPLS[k].n)}</button>`).join('')}</div>
+      ${WIZ.P.map((p,i)=>`<div class="wizrow">${wizIn('P',p,'n',`type="text" maxlength="40" placeholder="${['Ej. Taco de pastor','Ej. Refresco','Ej. Corte de pelo'][i%3]}" aria-label="Producto ${i+1}"`)}${wizDel('P',p)}</div>`).join('')}
+      <button type="button" class="btn small" data-add="P">＋ Agregar producto</button>`;
   } else if(n===2){
-    const L = WIZ.prods.map((p,i)=>({p,i})).filter(x=>x.p.n.trim());
-    b.innerHTML = `<h4>¿A qué precio?</h4><p class="note">Pon el precio de venta. El costo es opcional: lo que te cuesta hacer o comprar una pieza. Con él la app te dice cuánto deja cada producto.</p>
-      <div class="wizcols"><span>Producto</span><span>Precio $</span><span>Costo $</span></div>
-      ${L.map(({p,i})=>`<div class="wizrow"><span class="wn">${esc(p.n.trim())}</span><input class="wp" type="number" inputmode="decimal" min="0" step="any" data-wp="${i}" value="${esc(p.p)}" placeholder="0" aria-label="Precio de ${esc(p.n)}"><input class="wp" type="number" inputmode="decimal" min="0" step="any" data-wc="${i}" value="${esc(p.c)}" placeholder="opcional" aria-label="Costo de ${esc(p.n)}"></div>`).join('')}`;
+    const L = wizNombrados();
+    h = `<h4>¿A qué precio?</h4><p class="note">El costo es opcional: con él ves cuánto deja cada uno. Los litros, solo si vendes líquidos.</p>
+      ${L.map(p=>`<div class="wzcard"><div class="wzhead"><b>${esc(p.n.trim())}</b><button type="button" class="wzlink" data-tam="${esc(p.id)}">＋ Otro tamaño</button></div>
+        <div class="wzgrid">${wizNumIn('P',p,'p','Precio $')}${wizNumIn('P',p,'c','Costo $')}${wizNumIn('P',p,'l','Litros')}</div></div>`).join('') || '<p class="empty">Primero escribe tus productos en el paso 1.</p>'}`;
+  } else if(n===3){
+    h = `<h4>¿Qué insumos usas?</h4><p class="note">Lo que se gasta al vender. «Por pieza»: tú dices cuánto lleva cada producto. «Por consumo»: para carne, masa o salsas; la app aprende cuánto rinde.</p>
+      ${WIZ.I.map(i=>`<div class="wzcard"><div class="wizrow">${wizIn('I',i,'n','type="text" maxlength="40" placeholder="Ej. Vasos, Harina, Leche" aria-label="Insumo"')}${wizDel('I',i)}</div>
+        <div class="wzgrid g2">${wizSel('I',i,'u','Se mide en',[['pza','Piezas'],['kg','Kilos'],['L','Litros']])}${wizSel('I',i,'m','Cómo se cuenta',[['fijo','Por pieza'],['consumo','Por consumo']])}</div></div>`).join('')}
+      <button type="button" class="btn small" data-add="I">＋ Agregar insumo</button>`;
+  } else if(n===4){
+    const L = wizNombrados(), I = WIZ.I.filter(i=>i.n.trim());
+    h = `<h4>¿Qué lleva cada producto?</h4><p class="note">Toca los insumos que usa. Puedes dejarlo para después.</p>` + (!I.length || !L.length ? '<p class="empty">Agrega al menos un producto y un insumo.</p>' :
+      L.map(p=>`<div class="wzcard"><div class="wzhead"><b>${esc(p.n.trim())}</b></div>
+        <div class="wzchips">${I.map(i=>{ const on = i.m==='consumo' ? !!p.est[i.id] : p.uso[i.id]!==undefined; return `<button type="button" class="wzchip${on?' on':''}" aria-pressed="${on}" data-rp="${esc(p.id)}" data-ri="${esc(i.id)}">${esc(i.n.trim())}</button>`; }).join('')}</div>
+        ${I.filter(i=>i.m!=='consumo' && p.uso[i.id]!==undefined).map(i=>`<div class="wzqty"><span>${esc(i.n.trim())}</span><input type="number" inputmode="decimal" min="0" step="any" data-id="${esc(p.id)}" data-qty="${esc(i.id)}" value="${esc(p.uso[i.id])}" aria-label="Cantidad de ${esc(i.n)}"><small>${i.u==='pza'?'pza':i.u}</small></div>`).join('')}</div>`).join(''));
+  } else if(n===5){
+    const I = [['','Ninguno'], ...WIZ.I.filter(i=>i.n.trim()).map(i=>[i.id,i.n.trim()])];
+    h = `<h4>Gastos rápidos</h4><p class="note">Cada uno es un botón en Hoy. Deja el monto vacío si cambia. Si compra un insumo, elígelo y cuánto trae.</p>
+      ${WIZ.G.map(g=>`<div class="wzcard"><div class="wizrow">${wizIn('G',g,'n','type="text" maxlength="40" placeholder="Ej. Tanque de gas" aria-label="Gasto"')}${wizDel('G',g)}</div>
+        <div class="wzgrid g2">${wizNumIn('G',g,'monto','Monto $','Cambia')}${wizSel('G',g,'cat','Categoría',WIZ.C.Gasto.map(c=>[c,c]))}${wizSel('G',g,'ins','Compra el insumo',I)}${wizNumIn('G',g,'cant','Cantidad que trae')}</div></div>`).join('')}
+      <button type="button" class="btn small" data-add="G">＋ Agregar gasto</button>`;
   } else {
-    b.innerHTML = `<h4>Caja</h4><p class="note">La caja te dirá cuánto debe haber sumando tus ventas cobradas.</p>
-      <label class="f" hidden style="margin-bottom:10px">Fondo de caja ($)<input type="number" id="wzFondo" inputmode="decimal" min="0" step="any" value="${esc(WIZ.fondo)}" placeholder="0"></label>
-      <label class="f" hidden style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" id="wzFijo" style="width:auto"${WIZ.fijo?' checked':''}> Es el mismo todos los días</label>`;
+    const bloque = (t,tit) => `<div class="wzcard"><div class="wzhead"><b>${tit}</b></div><div class="wzchips">${WIZ.C[t].map((c,i)=>{ const usada = rows.some(r=>r.tipo===t && r.cat===c); return usada || WIZ.C[t].length<2 ? `<span class="wzchip fija">${esc(c)}</span>` : `<button type="button" class="wzchip on" data-cdel="${t}" data-i="${i}" aria-label="Quitar ${esc(c)}">${esc(c)} ✕</button>`; }).join('')}</div>
+      <div class="wizrow" style="margin:8px 0 0"><input type="text" id="wzC${t}" maxlength="40" placeholder="Nueva categoría"><button type="button" class="btn small" data-cadd="${t}">Agregar</button></div></div>`;
+    h = `<h4>Categorías</h4><p class="note">Para ordenar tus ventas y gastos. Las que ya tienen movimientos no se quitan aquí.</p>${bloque('Ingreso','Ingresos')}${bloque('Gasto','Gastos')}
+      <p class="note">Al guardar: <b>${wizNombrados().length}</b> productos · <b>${WIZ.I.filter(i=>i.n.trim()).length}</b> insumos · <b>${WIZ.G.filter(g=>g.n.trim()).length}</b> gastos rápidos.</p>`;
   }
+  b.innerHTML = h;
+  const on = $('wizDots').querySelector('.on'); if(on) $('wizDots').scrollLeft = Math.max(0, on.offsetLeft - $('wizDots').offsetLeft - 60);
 }
+function wizGiro(k){
+  const t = TPLS[k]; if(!t) return;
+  const x = cleanInv(t.inv()), cats = cleanCats(t.cats()), low = s => s.trim().toLowerCase(), map = {};
+  WIZ.P = WIZ.P.filter(p=>!p.nuevo || p.n.trim());
+  x.insumos.forEach(i=>{ let o = WIZ.I.find(a=>low(a.n)===low(i.nombre)); if(!o){ if(WIZ.I.length>=30) return; o = {id:uid(), n:i.nombre, u:i.unidad, m:i.modo, nuevo:true}; WIZ.I.push(o); } map[i.id] = o.id; });
+  x.productos.forEach(p=>{ if(WIZ.P.length>=30 || WIZ.P.some(a=>low(a.n)===low(p.nombre))) return;
+    const uso = {}, est = {}; Object.keys(p.uso).forEach(id=>{ if(map[id]) uso[map[id]] = p.uso[id]; }); Object.keys(p.est||{}).forEach(id=>{ if(map[id]) est[map[id]] = true; });
+    WIZ.P.push({id:uid(), n:p.nombre, p:wizNum(p.precio), c:wizNum(p.costo), l:wizNum(p.litros), uso, est, nuevo:true}); });
+  (x.gastos||[]).forEach(g=>{ if(WIZ.G.length>=30 || WIZ.G.some(a=>low(a.n)===low(g.nombre))) return; WIZ.G.push({id:uid(), n:g.nombre, monto:wizNum(g.monto), cat:g.cat, ins:map[g.ins]||'', cant:wizNum(g.cant), nuevo:true}); });
+  if(!rows.length && JSON.stringify(WIZ.C)===JSON.stringify(CATS)) WIZ.C = {Ingreso:[...cats.Ingreso], Gasto:[...cats.Gasto]};
+  ['Ingreso','Gasto'].forEach(tp=>cats[tp].forEach(c=>{ if(!WIZ.C[tp].some(a=>low(a)===low(c))) WIZ.C[tp].push(c); }));
+  
+}
+function wizIr(n){ wizLeer(); WIZ.n = Math.min(6, Math.max(1, n)); wizRender(); $('wizBody').scrollTop = 0; }
 function wizSig(){
   wizLeer();
-  if(WIZ.n===1){
-    if(!WIZ.prods.some(p=>p.n.trim())){ toast('Escribe al menos un producto'); const i = $('wizBody').querySelector('[data-wn]'); if(i){ i.classList.add('bad'); i.focus(); } return; }
-    WIZ.prods = WIZ.prods.filter(p=>p.n.trim());
-    WIZ.n = 2; wizRender(); return;
-  }
-  if(WIZ.n===2){
-    const malos = [...$('wizBody').querySelectorAll('[data-wp]')].filter(el=>!(parseFloat(el.value)>0));
-    if(malos.length){ malos.forEach(m=>m.classList.add('bad')); malos[0].focus(); toast('Pon el precio de cada producto'); return; }
-    WIZ.n = 3; wizRender(); return;
-  }
+  if(WIZ.n===1 && !wizNombrados().length){ toast('Escribe al menos un producto'); const i = $('wizBody').querySelector('[data-k="n"]'); if(i){ i.classList.add('bad'); i.focus(); } return; }
+  if(WIZ.n<6){ wizIr(WIZ.n+1); return; }
   wizFin();
 }
 function wizFin(){
-  const nuevos = WIZ.prods.filter(p=>p.n.trim() && parseFloat(p.p)>0);
-  let hechos = 0;
-  nuevos.forEach(p=>{ if(inv.productos.length>=30) return; const nom = p.n.trim().slice(0,40); if(inv.productos.some(x=>x.nombre.toLowerCase()===nom.toLowerCase())) return;
-    inv.productos.push({id:uid(), nombre:nom, precio:round2(parseFloat(p.p)), costo:parseFloat(p.c)>0 ? round2(parseFloat(p.c)) : 0, litros:0, lnar:0, naranja:false, uso:{}, est:{}}); hechos++; });
-  const nom = (WIZ.nombre||'').trim().slice(0,40); if(nom){ aj.nombre = nom; document.title = nom; }
-  const f = parseFloat(WIZ.fondo); aj.fondoCaja = f>0 ? String(round2(f)) : ''; aj.fondoFijo = !!WIZ.fijo && f>0;
-  saveInv(); saveAj(); try{ localStorage.setItem(TPL_K,'x'); localStorage.removeItem('wiz_pend'+SUF); localStorage.setItem('puesto_jugos_welcome_v1','x'); }catch(_){}
-  fsCerrar($('wizM')); try{ $('nombre') && ($('nombre').value = aj.nombre||''); $('fondoCaja').value = aj.fondoCaja; $('fondoFijo').checked = aj.fondoFijo; }catch(_){}
-  setLogo(); refresh(); toast(hechos ? 'Listo: '+hechos+' '+(hechos===1?'producto agregado':'productos agregados') : 'Listo');
+  wizLeer();
+  const P = wizNombrados(), sinPrecio = P.filter(p=>p.nuevo && !(parseFloat(p.p)>0));
+  if(!P.length){ wizIr(1); toast('Escribe al menos un producto'); return; }
+  if(sinPrecio.length){ wizIr(2); sinPrecio.forEach(p=>{ const el = $('wizBody').querySelector(`[data-id="${p.id}"][data-k="p"]`); if(el) el.classList.add('bad'); }); toast('Falta el precio de '+sinPrecio.length+' '+(sinPrecio.length===1?'producto':'productos')); return; }
+  const num = v => { const x = parseFloat(v); return x>0 ? x : 0; }, str = v => String(v||'').trim().slice(0,40);
+  WIZ.I.forEach(w=>{ const nom = str(w.n); let i = insu(w.id);
+    if(!i){ if(!nom || inv.insumos.length>=30) return; i = {id:w.id, nombre:nom, min:0, unidad:w.u||'pza', modo:w.m==='consumo'?'consumo':'fijo', base:P.some(p=>num(p.l)>0 && p.est[w.id]) ? 'litros' : 'piezas'}; inv.insumos.push(i); }
+    else { if(nom) i.nombre = nom; i.unidad = w.u||i.unidad; i.modo = w.m==='consumo'?'consumo':'fijo'; } });
+  P.forEach(w=>{ let p = prod(w.id);
+    if(!p){ if(inv.productos.length>=30) return; p = {id:w.id, nombre:str(w.n), precio:0, costo:0, litros:0, lnar:0, naranja:false, uso:{}, est:{}}; inv.productos.push(p); if(aj.modoNaranja) p.lnar = num(w.l); }
+    p.nombre = str(w.n)||p.nombre; p.precio = round2(num(w.p)); p.costo = round2(num(w.c)); p.litros = num(w.l); p.lnar = Math.min(p.lnar||0, p.litros); p.naranja = p.lnar>0;
+    p.uso = {}; p.est = {};
+    WIZ.I.forEach(i=>{ if(!insu(i.id)) return; if(i.m==='consumo'){ if(w.est[i.id]) p.est[i.id] = true; } else { const q = num(w.uso[i.id]); if(q) p.uso[i.id] = q; } }); });
+  if(!inv.gastos) inv.gastos = [];
+  WIZ.G.forEach(w=>{ const nom = str(w.n); let g = inv.gastos.find(x=>x.id===w.id);
+    if(!g){ if(!nom || inv.gastos.length>=30) return; g = {id:w.id, nombre:nom}; inv.gastos.push(g); }
+    g.nombre = nom||g.nombre; g.cat = str(w.cat) || WIZ.C.Gasto[0] || ''; g.monto = round2(num(w.monto)); g.ins = insu(w.ins) ? w.ins : ''; g.cant = g.ins ? num(w.cant) : 0; });
+  CATS = cleanCats(WIZ.C);
+  const nom = str(WIZ.nombre); if(nom){ aj.nombre = nom; document.title = nom; }
+  saveInv(); saveCats(); saveAj(); try{ localStorage.setItem(TPL_K,'x'); localStorage.removeItem('wiz_pend'+SUF); localStorage.setItem('puesto_jugos_welcome_v1','x'); }catch(_){}
+  fsCerrar($('wizM'));
+  setLogo(); refresh(); try{ renderAjustes(); renderCatBox(); }catch(_){}
+  toast('Listo: tu negocio quedó guardado');
 }
 $('bWiz').addEventListener('click', wizAbrir);
 $('wizX').addEventListener('click', ()=>{ try{ localStorage.removeItem('wiz_pend'+SUF); }catch(_){} fsCerrar($('wizM')); });
 $('wizNext').addEventListener('click', wizSig);
-$('wizBack').addEventListener('click', ()=>{ wizLeer(); if(WIZ.n>1){ WIZ.n--; wizRender(); } });
+$('wizBack').addEventListener('click', ()=>wizIr(WIZ.n-1));
+$('wizYa').addEventListener('click', wizFin);
+$('wizDots').addEventListener('click', e=>{ const x = e.target.closest('[data-paso]'); if(x) wizIr(+x.dataset.paso); });
 $('wizBody').addEventListener('click', e=>{
-  if(e.target.id==='wizAdd'){ wizLeer(); if(WIZ.prods.length<15) WIZ.prods.push({n:'',p:'',c:''}); wizRender(); const l = $('wizBody').querySelectorAll('[data-wn]'); l[l.length-1].focus(); return; }
-  const d = e.target.closest('[data-wdel]'); if(d){ wizLeer(); WIZ.prods.splice(+d.dataset.wdel,1); if(!WIZ.prods.length) WIZ.prods.push({n:'',p:'',c:''}); wizRender(); }
+  const t = e.target.closest('button'); if(!t) return; const d = t.dataset;
+  if(!(d.add||d.del||d.giro||d.tam||d.rp||d.cadd||d.cdel)) return;
+  wizLeer(); let foco = '';
+  if(d.add){ const L = WIZ[d.add]; if(L.length>=30){ toast('Máximo 30'); return; }
+    const o = d.add==='P' ? wizVacio() : d.add==='I' ? {id:uid(), n:'', u:'pza', m:'fijo', nuevo:true} : {id:uid(), n:'', monto:'', cat:WIZ.C.Gasto[0]||'', ins:'', cant:'', nuevo:true};
+    L.push(o); foco = o.id; }
+  else if(d.del){ WIZ[d.del] = WIZ[d.del].filter(x=>x.id!==d.id); if(d.del==='I') WIZ.P.forEach(p=>{ delete p.uso[d.id]; delete p.est[d.id]; }); if(d.del==='P' && !WIZ.P.length) WIZ.P.push(wizVacio()); }
+  else if(d.giro) wizGiro(d.giro);
+  else if(d.tam){ const i = WIZ.P.findIndex(x=>x.id===d.tam), o = WIZ.P[i]; if(!o || WIZ.P.length>=30) return; const c = {...o, id:uid(), n:(o.n.trim()+' grande').slice(0,40), p:'', uso:{...o.uso}, est:{...o.est}, nuevo:true}; WIZ.P.splice(i+1,0,c); toast('Copiado como «'+c.n+'»: ponle precio (el nombre se cambia en el paso 1)'); }
+  else if(d.rp){ const p = WIZ.P.find(x=>x.id===d.rp), i = WIZ.I.find(x=>x.id===d.ri); if(!p||!i) return;
+    if(i.m==='consumo'){ if(p.est[i.id]) delete p.est[i.id]; else p.est[i.id] = true; } else { if(p.uso[i.id]!==undefined) delete p.uso[i.id]; else p.uso[i.id] = 1; } }
+  else if(d.cadd){ const v = $('wzC'+d.cadd).value.trim().slice(0,40); if(!v) return; if(WIZ.C[d.cadd].some(c=>c.toLowerCase()===v.toLowerCase())){ toast('Esa categoría ya existe'); return; } WIZ.C[d.cadd].push(v); }
+  else if(d.cdel) WIZ.C[d.cdel].splice(+d.i,1);
+  const top = $('wizBody').scrollTop; wizRender(); $('wizBody').scrollTop = top;
+  if(foco){ const el = $('wizBody').querySelector(`input[data-id="${foco}"]`); if(el){ el.focus(); el.scrollIntoView({block:'nearest'}); } }
 });
 $('wizBody').addEventListener('input', e=>{ e.target.classList.remove('bad'); });
-$('wizBody').addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.matches('input')){ e.preventDefault(); wizSig(); } });
+$('wizBody').addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.matches('input')){ e.preventDefault(); const c = e.target.id.startsWith('wzC') && $('wizBody').querySelector(`[data-cadd="${e.target.id.slice(3)}"]`); if(c) c.click(); else e.target.blur(); } });
+
+/* ================= NOVEDADES (cambiar NOV en cada actualización) ================= */
+const NOV = 'v146';
+function novVer(forzar){
+  let visto = ''; try{ visto = localStorage.getItem('puesto_jugos_novedades')||''; }catch(_){}
+  if(!forzar && (visto===NOV || !$('tplM').hidden || $('wizM').classList.contains('open') || wizPend())) return;
+  $('novM').hidden = false;
+}
+function novCerrar(){ $('novM').hidden = true; try{ localStorage.setItem('puesto_jugos_novedades', NOV); }catch(_){} }
+$('novOk').addEventListener('click', novCerrar);
+$('novWiz').addEventListener('click', ()=>{ novCerrar(); wizAbrir(); });
+$('bNov').addEventListener('click', ()=>novVer(true));
+$('tplCerrar').addEventListener('click', ()=>setTimeout(novVer, 200));
+setTimeout(novVer, 500);
 if(wizPend()) setTimeout(wizAbrir, 400);
 
 /* ================= DIAGNÓSTICO (para revisar en el celular) ================= */
@@ -5793,7 +5930,7 @@ function diagDatos(){
   ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
   ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
   ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
-  ok('Versión', true, 'v145 · '+new Date().toLocaleString('es-MX'));
+  ok('Versión', true, 'v146 · '+new Date().toLocaleString('es-MX'));
   return R;
 }
 function diagAbrir(){
