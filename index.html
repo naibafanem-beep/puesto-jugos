@@ -1919,6 +1919,100 @@
   .novl li{background:var(--chip);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
   .novl span{font-size:.84rem;color:var(--muted);line-height:1.35}
   .novf{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+
+  /* v148 ajustes */
+  #v-aj .viejo{display:none !important}
+  #v-aj .ajgrid{display:block !important}
+  #v-aj > .bh{display:none}
+  #v-aj .aj2nav{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+  #v-aj .aj2nav::-webkit-scrollbar{display:none}
+  #v-aj .aj2nav button{-webkit-appearance:none;appearance:none;box-sizing:border-box;flex:0 0 auto;height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--chip);color:var(--text);font:inherit;font-weight:700;font-size:.86rem;touch-action:manipulation;cursor:pointer}
+  #v-aj .aj2nav button.on{background:var(--accent);color:var(--surface)}
+  #v-aj .ajsec{max-width:760px;margin:0 auto}
+  #v-aj .aj2nav{max-width:760px;margin:0 auto}
+  .cdgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+  #v-aj .cd{--cf:var(--accent);--cb:var(--bg);grid-column:1/-1;min-width:0;margin:0;border-radius:20px;background:var(--surface);box-shadow:var(--e1);border:0}
+  #v-aj .cd.half{grid-column:auto} #v-aj .cd.half.open{grid-column:1/-1}
+  .cdh{-webkit-appearance:none;appearance:none;box-sizing:border-box;display:block;width:100%;min-height:56px;padding:13px 16px;border:0;background:none;color:var(--text);font:inherit;text-align:left;touch-action:manipulation;cursor:pointer}
+  .cdt{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:8px;row-gap:2px;width:100%}
+  .cdt b{font-size:1.5rem;font-weight:800;letter-spacing:-.01em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .cdt span{font-size:.82rem;color:var(--muted)}
+  .cdt em{margin-left:auto;font-style:normal;font-size:.8rem;font-weight:700;color:var(--cf)}
+  .cd.half .cdt em{margin-left:0;width:100%}
+  .cd.half.open .cdt em{margin-left:auto;width:auto}
+  .cd.txt .cdt b{font-size:1.02rem}
+  .cdp{padding:0 16px;cursor:pointer} .cdp:not(:empty){padding-bottom:14px;margin-top:-4px}
+  .cd.open .cdp .pls{display:none}
+  .cdp small{display:block;margin-top:6px;font-size:.74rem;color:var(--muted)}
+  .cdb{display:none;padding:0 10px 10px}
+  .cd.open .cdb,.cd.fixed .cdb{display:block}
+  .cd[data-k="hero"] .cdb{padding:16px}
+  .cd[data-k="hero"] .cdt b{font-size:2rem;color:var(--cf)}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:12px 0 0}
+  .steps span{font-size:.66rem;text-align:center;color:var(--muted)}
+  .steps i{display:block;height:8px;border-radius:9px;background:rgba(128,100,60,.18);margin-bottom:4px}
+  .steps span.ok i{background:var(--cf)} .steps span.ok{color:var(--text);font-weight:700}
+  .hnext,.hwiz{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%;border:0;font:inherit;touch-action:manipulation;cursor:pointer}
+  .hnext{min-height:46px;margin-top:12px;padding:8px 14px;border-radius:14px;background:var(--surface);color:var(--text);font-weight:700;font-size:.9rem;text-align:left}
+  .hwiz{min-height:38px;margin-top:6px;margin-bottom:-6px;background:none;color:var(--cf);font-weight:700;font-size:.82rem}
+  .pls{display:flex;flex-wrap:wrap;gap:5px} .pls i{font-style:normal;font-size:.74rem;padding:4px 9px;border-radius:99px;background:var(--surface);opacity:.9}
+  .it{background:var(--surface);border-radius:14px;margin-bottom:6px;overflow:hidden}
+  .ith{-webkit-appearance:none;appearance:none;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:8px 14px;border:0;background:none;color:var(--text);font:inherit;text-align:left;touch-action:manipulation;cursor:pointer}
+  .ith span{display:flex;flex-direction:column;min-width:0} .ith b{font-size:.92rem;overflow-wrap:anywhere} .ith small{font-size:.72rem;color:var(--cf)}
+  .ith em{font-style:normal;font-weight:800;font-size:.92rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .it.open{box-shadow:0 0 0 2px var(--cf)}
+  .ite{padding:4px 12px 12px} .ite.solo{background:var(--surface);border-radius:14px;margin:8px 0;padding:12px}
+  .ite .wzfull{margin:0 0 10px} .ite .wzfull .wzf{margin:0} .ite .wzgrid{margin-bottom:10px}
+  #v-aj .ite .wzf input,.ite .wzf input{width:100%;box-sizing:border-box;min-height:44px;margin:0}
+  .ite .wzlbl{margin:6px 0} .ite .wzqty{margin-top:6px}
+  .itf{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+  .itdel{-webkit-appearance:none;appearance:none;border:0;background:none;color:var(--gas);font:inherit;font-weight:700;font-size:.82rem;min-height:40px;padding:0 4px;touch-action:manipulation;cursor:pointer}
+  .itadd{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%;min-height:46px;border:2px dashed var(--cf);border-radius:14px;background:none;color:var(--cf);font:inherit;font-weight:700;touch-action:manipulation;cursor:pointer}
+  .itseg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--cb);margin-bottom:6px}
+  .itseg button{-webkit-appearance:none;appearance:none;flex:1;min-height:38px;border:0;border-radius:11px;background:none;color:var(--text);font:inherit;font-size:.82rem;font-weight:700;touch-action:manipulation;cursor:pointer}
+  .itseg button.on{background:var(--cf);color:var(--surface)}
+  #v-aj .cd .wzchip{background:var(--surface);color:var(--text);border-color:transparent}
+  #v-aj .cd .ite .wzchip{background:var(--cb)}
+  #v-aj .cd .wzchip.on{background:var(--cf);color:var(--surface)}
+  #v-aj .cd .wzchip.add{background:none;border:1.5px dashed var(--cf);color:var(--cf)}
+  .cd[data-k="cat"] .cdb{padding:0 14px 14px}
+  .narbox label{margin:10px 6px 2px !important;font-size:.78rem;color:var(--muted)}
+  .dcir{display:flex;justify-content:space-between;gap:4px}
+  .dcir button{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:var(--surface);color:var(--muted);font:inherit;font-weight:800;touch-action:manipulation;cursor:pointer}
+  .dcir button.on{background:var(--cf);color:var(--surface)}
+  .pbar{display:block;height:10px;border-radius:9px;background:var(--surface);overflow:hidden} .pbar i{display:block;height:100%;background:var(--cf)}
+  .bts{display:flex;flex-wrap:wrap;gap:8px}
+  #v-aj .cd .bts .btn{margin:0}
+  .cd[data-k="meta"] .cdb,.cd[data-k="cta"] .cdb,.cd[data-k="mas"] .cdb,.cd[data-k="copias"] .cdb,.cd.txt .cdb,.cd[data-k="nube"] .cdb{padding:2px 14px 14px}
+  .cd[data-k="nube"] .acard{background:var(--surface) !important;box-shadow:none !important;border:0 !important;border-radius:14px !important;margin:0 0 8px !important}
+  .cd[data-k="cta"] .pcard{background:var(--surface);border-radius:14px;padding:12px;margin-bottom:8px}
+  .cd.txt .cdb{font-size:.86rem}
+  #v-aj .cd.plain{padding:14px 16px;margin-bottom:8px}
+  #v-aj .cd.plain h3{color:var(--text);text-transform:none;letter-spacing:0;font-size:1rem}
+  #bNov{width:100%;margin:0 0 8px !important}
+  #v-aj .aj2nav{gap:6px} #v-aj .aj2nav button{flex:1 0 auto;padding:0 10px;font-size:.8rem}
+  #v-aj .cdgrid:has(>.half.open)>.half{grid-column:1/-1}
+  #v-aj .cd[data-k="nube"] .cdb>.acard:first-child>h3,#v-aj .cd[data-k="nube"] .cdb>.acard:first-child>.bh,#v-aj .cd[data-k="nube"] .cdb>.acard:first-child>.note:first-of-type,#v-aj .cd[data-k="nube"] .cdb>.acard:first-child>button:not(.btn){display:none}
+  #v-aj .nocol h3::after{display:none}
+  #v-aj #fsSeg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;border:0;padding:4px;background:var(--surface);border-radius:14px}
+  #v-aj #fsSeg button{font-size:.74rem !important;min-height:40px;padding:4px 2px;border-radius:11px;line-height:1.15}
+  /* v149: un solo color */
+  .it,.ite.solo{background:var(--bg)}
+  .ite .wzf input,#v-aj .ite .wzf input,.ite .wzf .ddb,#v-aj .ite .itseg{background:var(--surface)}
+  .pls i,.hnext,.dcir button,.pbar{background:var(--bg)}
+  .dcir button.on,.pbar i{background:var(--accent)}
+  .cdt b{color:var(--text)} .cdt em{color:var(--muted);font-weight:600} .cdt em strong{color:var(--accent)}
+  .ith small{color:var(--muted)}
+  #v-aj .cd .wzchip{background:var(--bg)} #v-aj .cd .ite .wzchip{background:var(--surface)}
+  #v-aj .cd .wzchip.on{background:var(--accent);color:var(--surface)}
+  #v-aj .cd .wzchip.add{background:none;border-color:var(--accent);color:var(--accent)}
+  #v-aj .cd[data-k="nube"] .acard,.cd[data-k="cta"] .pcard{background:var(--bg) !important}
+  .itadd{border-width:1.5px}
+  .cd[data-k="hero"] .cdb{padding:14px 16px}
+  .cd[data-k="hero"] .cdt b{font-size:1.5rem;color:var(--accent)}
+  .steps{margin-top:10px} .steps i{height:6px;background:var(--bg)} .steps span.ok i{background:var(--accent)}
+  .hwiz{width:auto;margin:0 0 0 auto;min-height:0;padding:0;align-self:center}
+  .hnext{min-height:44px;margin-top:10px;color:var(--accent)}
 </style>
 </head>
 <body>
@@ -2351,8 +2445,8 @@
             <ul class="guia">
               <li><b>Venta rápida</b> va arriba con el total vendido del día. Cada producto tiene − / cantidad / +; también puedes escribir la cantidad.</li>
               <li><b>Gasto rápido y Merma rápida:</b> lo mismo. Los gastos que son insumos suman al inventario; la merma lo descuenta.</li>
-              <li><b>Caja:</b> «Debe haber en caja» = fondo + ventas cobradas del día (contado y cobros de fiado). Los gastos no se descuentan aquí. El fondo se define en Ajustes → Caja. «Usar este fondo todos los días».</li>
-              <li><b>Calculadora y fiado:</b> toca el símbolo de la calculadora en Caja, suma los productos y toca «Registrar». Para fiar, activa «Fiado» (se enciende en azul), escribe el nombre (obligatorio) y toca «Fiar». El fiado cuenta como venta del día en que lo anotas, pero entra a la caja hasta que lo cobras. El bloque «Fiado» de la pantalla principal solo aparece cuando alguien te debe.</li><li><b>¿Cómo voy?:</b> en Hoy, la tarjeta compara tu semana con la pasada, tu día con un día típico, y te dice tu mejor día y el producto que más deja. Escribe el <b>costo por pieza</b> de cada producto (Ajustes → Negocio) para que calcule la utilidad real y avise si alguno deja muy poco.</li><li><b>Márgenes:</b> «margen neto» = utilidad ÷ ventas, después de todos tus gastos. «Margen de contribución» = ventas menos solo costos variables (sube porque no resta renta ni sueldos). «Margen bruto» (Resumen → Costos) y «margen por pieza» (Ajustes y «¿Cómo voy?») salen del costo estimado de cada producto: naranja + insumos, y el bruto también suma la merma. Por eso un mismo negocio puede mostrar 55% en un lado y 66% en otro.</li><li><b>Análisis (Resumen → Análisis):</b> estado de resultados con costos fijos y variables (tú marcas cuáles son), punto de equilibrio, flujo de efectivo de los últimos 6 meses, cuentas por cobrar por antigüedad, proyección del mes, qué pasa si subes precios, recuperación de tu inversión y inventario. Con «Descargar análisis» sacas un CSV por mes para tu contador. Usa el periodo que elijas arriba.</li><li><b>Asistente:</b> Ajustes → Negocio → «Asistente de configuración» te guía en 3 pasos: qué vendes, a qué precio y con cuánto abres la caja. También aparece al elegir «En blanco» la primera vez.</li><li><b>Respaldo y diagnóstico:</b> la app avisa si pasan 14 días sin respaldar (si no usas la nube). En Ajustes → Tus datos, «Diagnóstico» revisa tus datos y muestra qué soporta tu navegador; sirve para reportar fallos.</li><li><b>Negocios:</b> el botón de la tienda abre tus negocios como tarjetas con su imagen; toca una para entrar, la ✕ de la esquina la elimina, «＋ Agregar negocio» crea uno nuevo. Lo de naranja y costales solo aparece si lo activas en Ajustes → Negocio.</li><li><b>Censura:</b> el ojo oculta los montos como $∗. <b>Zoom:</b> está desactivado en toda la app. En Insumos, «Qué comprar» redondea a paquetes completos si indicas «Paquete de» en Ajustes → Insumos.</li>
+              <li><b>Caja:</b> «Debe haber en caja» = fondo + ventas cobradas del día (contado y cobros de fiado). Los gastos no se descuentan aquí. </li>
+              <li><b>Calculadora y fiado:</b> toca el símbolo de la calculadora en Caja, suma los productos y toca «Registrar». Para fiar, activa «Fiado» (se enciende en azul), escribe el nombre (obligatorio) y toca «Fiar». El fiado cuenta como venta del día en que lo anotas, pero entra a la caja hasta que lo cobras. El bloque «Fiado» de la pantalla principal solo aparece cuando alguien te debe.</li><li><b>¿Cómo voy?:</b> en Hoy, la tarjeta compara tu semana con la pasada, tu día con un día típico, y te dice tu mejor día y el producto que más deja. Escribe el <b>costo por pieza</b> de cada producto (Ajustes → Negocio) para que calcule la utilidad real y avise si alguno deja muy poco.</li><li><b>Márgenes:</b> «margen neto» = utilidad ÷ ventas, después de todos tus gastos. «Margen de contribución» = ventas menos solo costos variables (sube porque no resta renta ni sueldos). «Margen bruto» (Resumen → Costos) y «margen por pieza» (Ajustes y «¿Cómo voy?») salen del costo estimado de cada producto: naranja + insumos, y el bruto también suma la merma. Por eso un mismo negocio puede mostrar 55% en un lado y 66% en otro.</li><li><b>Análisis (Resumen → Análisis):</b> estado de resultados con costos fijos y variables (tú marcas cuáles son), punto de equilibrio, flujo de efectivo de los últimos 6 meses, cuentas por cobrar por antigüedad, proyección del mes, qué pasa si subes precios, recuperación de tu inversión y inventario. Con «Descargar análisis» sacas un CSV por mes para tu contador. Usa el periodo que elijas arriba.</li><li><b>Asistente:</b> Ajustes → Negocio muestra qué te falta y deja editar todo ahí mismo. «Configurar paso a paso» abre el asistente de 6 pasos.</li><li><b>Respaldo y diagnóstico:</b> la app avisa si pasan 14 días sin respaldar (si no usas la nube). En Ajustes → Tus datos, «Diagnóstico» revisa tus datos y muestra qué soporta tu navegador; sirve para reportar fallos.</li><li><b>Negocios:</b> el botón de la tienda abre tus negocios como tarjetas con su imagen; toca una para entrar, la ✕ de la esquina la elimina, «＋ Agregar negocio» crea uno nuevo. Lo de naranja y costales solo aparece si lo activas en Ajustes → Negocio.</li><li><b>Censura:</b> el ojo oculta los montos como $∗. <b>Zoom:</b> está desactivado en toda la app. En Insumos, «Qué comprar» redondea a paquetes completos si indicas «Paquete de» en Ajustes → Insumos.</li>
               <li><b>Otro día:</b> usa ‹ ›, «Hoy» o el icono de calendario para registrar o corregir otra fecha.</li>
               <li><b>Ojo:</b> oculta todos los montos con asteriscos (menos los precios); en Fiado, el ojo de cada cuenta muestra solo esa cuenta. Útil si hay gente mirando tu pantalla.</li>
             </ul>
@@ -2563,9 +2657,8 @@
 <div class="sbm" id="novM" hidden role="dialog" aria-modal="true" aria-labelledby="novT"><div class="sbc">
   <h3 id="novT">Novedades</h3>
   <ul class="novl">
-    <li><b>Asistente completo</b><span>Ahora también arma recetas, insumos, gastos rápidos y categorías, y sirve para editar lo que ya tienes. Está en Ajustes → Negocio.</span></li>
-    <li><b>Resumen en tarjetas</b><span>Toca cada tarjeta para ver el detalle. Desliza entre Ventas, Costos y Análisis.</span></li>
-    <li><b>Ajustes renovado</b><span>Colores por sección y cuántas cosas tienes en cada lista.</span></li>
+    <li><b>Ajustes nuevo</b><span>En tarjetas, como el Resumen. Toca una para abrirla ahí mismo.</span></li>
+    <li><b>Asistente integrado</b><span>Negocio te dice qué falta y editas productos, recetas, insumos, gastos y categorías en el mismo lugar.</span></li>
   </ul>
   <div class="novf"><button type="button" class="btn" id="novWiz">Abrir asistente</button><button type="button" class="btn primary" id="novOk">Entendido</button></div>
 </div></div>
@@ -5630,8 +5723,8 @@ document.addEventListener('pointerdown', e=>{ if(e.target.closest('.tile,.tiles 
 /* ---- v51: ajustes en móvil (lista → sección) y acordeón de tarjetas ---- */
 const ajMob = () => matchMedia('(max-width:760px)').matches;
 function ajBackTxt(){ $('ajBack').textContent = (ajMob() && !document.body.classList.contains('ajl')) ? '‹ Ajustes' : '← Volver'; }
-$('ajBtn').addEventListener('click', ()=>{ if(ajMob()) document.body.classList.add('ajl'); else document.body.classList.remove('ajl'); ajBackTxt(); });
-$('ajNav').addEventListener('click', e=>{ if(e.target.closest('button[data-s]')){ document.body.classList.remove('ajl'); ajBackTxt(); } });
+
+
 const PO = new Set(); const POC = {};
 function acordeon(boxId){
   const box = $(boxId); if(!box) return; const cards = [...box.querySelectorAll(':scope > .pcard')];
@@ -5893,7 +5986,256 @@ $('wizBody').addEventListener('input', e=>{ e.target.classList.remove('bad'); })
 $('wizBody').addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.matches('input')){ e.preventDefault(); const c = e.target.id.startsWith('wzC') && $('wizBody').querySelector(`[data-cadd="${e.target.id.slice(3)}"]`); if(c) c.click(); else e.target.blur(); } });
 
 /* ================= NOVEDADES (cambiar NOV en cada actualización) ================= */
-const NOV = 'v146';
+/* ===== v148: Ajustes en tarjetas, con el asistente integrado ===== */
+(function(){
+const root = $('v-aj'), sec = k => root.querySelector('.ajsec[data-s="'+k+'"]');
+const OPEN = new Set(), ITEM = {prod:'', gas:'', ins:'', cat:''};
+const el = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; };
+function card(k, tint, cls){
+  const c = el(`<div class="cd t-${tint} ${cls||''}" data-k="${k}"><button type="button" class="cdh" aria-expanded="false"><span class="cdt"><b></b><span></span><em></em></span></button><div class="cdp"></div><div class="cdb"></div></div>`);
+  return c;
+}
+function head(c, big, label, side, prev){
+  c.querySelector('.cdt b').textContent = big; c.querySelector('.cdt span').textContent = label; c.querySelector('.cdt em').innerHTML = side||'';
+  if(prev!==undefined) c.querySelector('.cdp').innerHTML = prev;
+}
+function setOpen(c, o){ c.classList.toggle('open', o); c.querySelector('.cdh').setAttribute('aria-expanded', String(o)); if(o) OPEN.add(c.dataset.k); else OPEN.delete(c.dataset.k); }
+root.addEventListener('click', e=>{
+  const h = e.target.closest('.cdh, .cdp'); if(!h || h.closest('.cd.fixed')) return;
+  if(e.target.closest('.cdp [data-own]')) return;
+  const c = h.closest('.cd'); setOpen(c, !c.classList.contains('open'));
+});
+
+/* ---------- barra de secciones ---------- */
+const nav = $('ajNav'); nav.className = 'aj2nav';
+nav.innerHTML = [['negocio','Negocio'],['metas','Metas'],['apariencia','Apariencia'],['datos','Datos'],['ayuda','Ayuda']].map(([k,t])=>`<button type="button" data-s="${k}">${t}</button>`).join('');
+
+/* ---------- Negocio ---------- */
+const nsec = sec('negocio');
+[...nsec.children].forEach(x=>{ x.hidden = true; x.classList.add('viejo'); });
+const nar = $('narSw').closest('label');
+const hero = el('<div class="cd t-y fixed" data-k="hero"><div class="cdb"></div></div>');
+const cP = card('prod','o'), cG = card('gas','b','half'), cI = card('ins','g','half'), cC = card('cat','p');
+const grid = el('<div class="cdgrid"></div>'); grid.append(hero, cP, cG, cI, cC); nsec.append(grid);
+
+const F = (t,k,v,extra) => `<label class="wzf"><span>${t}</span><input data-f="${k}" value="${esc(v)}" ${extra}></label>`;
+const N = (t,k,v,ph) => F(t,k,v>0?v:'',`type="number" inputmode="decimal" min="0" step="any" placeholder="${ph||'0'}"`);
+const S = (t,k,v,opts) => `<label class="wzf"><span>${t}</span><select data-f="${k}">${opts.map(([a,b])=>`<option value="${esc(a)}"${String(v)===String(a)?' selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
+const chip = (on,attr,t) => `<button type="button" class="wzchip${on?' on':''}" aria-pressed="${!!on}" ${attr}>${esc(t)}</button>`;
+const fila = (tipo,id,nom,val,sub,editor) => { const o = ITEM[tipo]===id; return `<div class="it${o?' open':''}" data-it="${tipo}" data-id="${esc(id)}"><button type="button" class="ith" aria-expanded="${o}"><span><b>${esc(nom)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span><em>${esc(val)}</em></button>${o?`<div class="ite">${editor()}</div>`:''}</div>`; };
+const pie = (tipo) => `<div class="itf"><button type="button" class="itdel" data-borrar="${tipo}">Eliminar</button><button type="button" class="btn primary small" data-listo="${tipo}">Listo</button></div>`;
+const mas = (tipo,t) => `<button type="button" class="itadd" data-nuevo="${tipo}">＋ ${t}</button>`;
+const uni = i => unid(i)==='pza' ? 'pza' : unid(i);
+const tieneReceta = p => Object.keys(p.uso||{}).length>0 || Object.keys(p.est||{}).length>0;
+
+function edProd(p){
+  return `<div class="wzf wzfull">${F('Nombre','nombre',p.nombre,'type="text" maxlength="40"')}</div>
+  <div class="wzgrid">${N('Precio $','precio',p.precio)}${N('Costo $','costo',p.costo)}${N('Litros','litros',p.litros)}</div>
+  ${naranjaOn() ? `<div class="wzfull">${N('De esos litros, jugo de naranja','lnar',lnarP(p))}</div>` : ''}
+  ${inv.insumos.length ? `<p class="wzlbl">Receta: ¿qué insumos usa?</p><div class="wzchips">${inv.insumos.map(i=>chip(esConsumo(i)?llevaEst(p,i.id):p.uso[i.id]!==undefined, `data-rec="${esc(i.id)}"`, i.nombre)).join('')}</div>
+  ${inv.insumos.filter(i=>!esConsumo(i) && p.uso[i.id]!==undefined).map(i=>`<div class="wzqty"><span>${esc(i.nombre)}</span><input type="number" inputmode="decimal" min="0" step="any" data-uso="${esc(i.id)}" value="${p.uso[i.id]}" aria-label="Cantidad de ${esc(i.nombre)}"><small>${uni(i)}</small></div>`).join('')}` : ''}
+  <p class="note pcost" ${p.costo>0 || inv.ledger.some(l=>l.tipo==='compra') ? '' : 'hidden'}>${prodCostoHtml(p)}</p>${pie('prod')}`;
+}
+function edGas(g){
+  const i = g.ins && insu(g.ins);
+  return `<div class="wzf wzfull">${F('Nombre','nombre',g.nombre,'type="text" maxlength="40"')}</div>
+  <div class="wzgrid g2">${N('Monto $','monto',g.monto,'Preguntar')}${S('Categoría','cat',catGasto(g),CATS.Gasto.map(c=>[c,c]))}
+  ${S('Compra el insumo','ins',g.ins||'',[['','Ninguno'],...inv.insumos.map(x=>[x.id,x.nombre])])}${i ? N('Cuánto trae ('+uni(i)+')','cant',g.cant) : ''}</div>${pie('gas')}`;
+}
+function edIns(i){
+  const seg = (k,v,ops) => `<div class="itseg">${ops.map(([a,t])=>`<button type="button" class="${v===a?'on':''}" data-set="${k}" data-v="${a}">${t}</button>`).join('')}</div>`;
+  const P = inv.productos, cons = esConsumo(i), on = p => cons ? llevaEst(p,i.id) : p.uso[i.id]!==undefined;
+  return `<div class="wzf wzfull">${F('Nombre','nombre',i.nombre,'type="text" maxlength="40"')}</div>
+  <p class="wzlbl">Se mide en</p>${seg('unidad',unid(i),[['pza','Piezas'],['kg','Kilos'],['L','Litros']])}
+  <p class="wzlbl">Cómo se cuenta</p>${seg('modo',cons?'consumo':'fijo',[['fijo','Por pieza'],['consumo','Por consumo']])}
+  ${cons ? `<p class="wzlbl">Calcular su uso por</p>${seg('base',i.base==='piezas'?'piezas':'litros',[['litros','Litro vendido'],['piezas','Pieza vendida']])}` : ''}
+  <div class="wzgrid g2">${N('Avisar cuando queden','min',i.min,'Sin aviso')}${N('Se compra de a','paq',i.paq,'Opcional')}</div>
+  ${P.length ? `<p class="wzlbl">Lo usan</p><div class="wzchips">${P.map(p=>chip(on(p),`data-usa="${esc(p.id)}"`,p.nombre)).join('')}</div>
+  ${cons ? '' : P.filter(on).map(p=>`<div class="wzqty"><span>${esc(p.nombre)}</span><input type="number" inputmode="decimal" min="0" step="any" data-usoP="${esc(p.id)}" value="${p.uso[i.id]}" aria-label="Cantidad en ${esc(p.nombre)}"><small>${uni(i)}</small></div>`).join('')}` : ''}${pie('ins')}`;
+}
+function cats(){
+  return ['Ingreso','Gasto'].map(t=>`<p class="wzlbl">${t==='Ingreso'?'Ingresos':'Gastos'}</p><div class="wzchips">${CATS[t].map((c,i)=>chip(ITEM.cat===t+':'+i, `data-cat="${t}:${i}"`, c)).join('')}<button type="button" class="wzchip add" data-catnew="${t}">＋ Nueva</button></div>
+    ${ITEM.cat.startsWith(t+':') ? (()=>{ const i = +ITEM.cat.split(':')[1], c = CATS[t][i]; return `<div class="ite solo" data-ct="${t}" data-ci="${i}">${F('Nombre de la categoría','catn', c===undefined?'':c,'type="text" maxlength="40" placeholder="Nueva categoría"')}<div class="itf">${c===undefined?'<span></span>':'<button type="button" class="itdel" data-borrar="cat">Eliminar</button>'}<button type="button" class="btn primary small" data-listo="cat">Listo</button></div></div>`; })() : ''}`).join('');
+}
+const pills = (arr, max) => arr.length ? '<span class="pls">'+arr.slice(0,max).map(x=>`<i>${esc(x)}</i>`).join('')+(arr.length>max?`<i>+${arr.length-max}</i>`:'')+'</span>' : '';
+function heads(){
+  const P = inv.productos, G = inv.gastos||[], I = inv.insumos, pr_ = P.map(p=>+p.precio).filter(v=>v>0);
+  head(cP, String(P.length), pl(P.length,'producto','productos'), pr_.length ? money(Math.min(...pr_))+' – '+money(Math.max(...pr_)) : '', pills(P.map(p=>p.nombre), 6));
+  head(cG, String(G.length), pl(G.length,'gasto','gastos'), '', '');
+  head(cI, String(I.length), pl(I.length,'insumo','insumos'), '', '');
+  head(cC, String(CATS.Ingreso.length+CATS.Gasto.length), 'categorías', CATS.Ingreso.length+' ingreso · '+CATS.Gasto.length+' gasto', '');
+  renderHero();
+}
+function faltantes(){
+  const P = inv.productos, sinP = P.find(p=>!(p.precio>0)), sinR = inv.insumos.length ? P.filter(p=>!tieneReceta(p)) : [];
+  return [
+    ['Productos', P.length>0, {t:'Agrega tu primer producto', k:'prod', nuevo:true}],
+    ['Precios', P.length>0 && !sinP, sinP && {t:'Ponle precio a '+sinP.nombre, k:'prod', id:sinP.id}],
+    ['Insumos', inv.insumos.length>0, {t:'Agrega lo que gastas al vender', k:'ins', nuevo:true}],
+    ['Recetas', inv.insumos.length>0 && P.length>0 && !sinR.length, sinR.length && {t:'Falta la receta de '+sinR[0].nombre+(sinR.length>1?' y '+(sinR.length-1)+' más':''), k:'prod', id:sinR[0].id}],
+    ['Gastos', (inv.gastos||[]).length>0, {t:'Agrega un gasto rápido', k:'gas', nuevo:true}],
+  ];
+}
+let FALTA = null;
+function renderHero(){
+  const L = faltantes(), ok = L.filter(x=>x[1]).length; FALTA = (L.find(x=>!x[1] && x[2])||[])[2] || null;
+  hero.querySelector('.cdb').innerHTML = `<div class="cdt"><b>${ok*20}%</b><span>${ok===5?'listo':'configurado'}</span><button type="button" class="hwiz" data-wiz>Paso a paso ›</button></div>
+    <div class="steps">${L.map(x=>`<span class="${x[1]?'ok':''}"><i></i>${x[0]}</span>`).join('')}</div>
+    ${FALTA ? `<button type="button" class="hnext" data-falta>${esc(FALTA.t)} ›</button>` : ''}
+`;
+}
+const BODY = {
+  prod: () => inv.productos.map(p=>fila('prod',p.id,p.nombre, p.precio>0?money(p.precio):'sin precio', inv.insumos.length && !tieneReceta(p) ? 'sin receta' : '', ()=>edProd(p))).join('') + mas('prod','Producto'),
+  gas: () => (inv.gastos||[]).map(g=>fila('gas',g.id,g.nombre, g.monto>0?money(g.monto):'pide monto', g.ins&&insu(g.ins)?'+ '+insu(g.ins).nombre:'', ()=>edGas(g))).join('') + mas('gas','Gasto'),
+  ins: () => inv.insumos.map(i=>{ const n = inv.productos.filter(p=>p.uso[i.id]!==undefined || llevaEst(p,i.id)).length; return fila('ins',i.id,i.nombre, {pza:'piezas',kg:'kilos',L:'litros'}[unid(i)], n ? 'en '+n+' '+pl(n,'producto','productos') : 'sin usar', ()=>edIns(i)); }).join('') + mas('ins','Insumo'),
+  cat: cats
+};
+const CARD = {prod:cP, gas:cG, ins:cI, cat:cC};
+function body(k){ CARD[k].querySelector('.cdb').innerHTML = BODY[k]() + (k==='prod' ? '<div class="narbox"></div>' : ''); if(k==='prod') CARD[k].querySelector('.narbox').append(nar); }
+function renderNeg(){ ensureGastos(); heads(); Object.keys(CARD).forEach(body); Object.keys(CARD).forEach(k=>setOpen(CARD[k], OPEN.has(k))); }
+
+function guardar(){ saveInv(); heads(); }
+function abrirItem(k, id){ setOpen(CARD[k], true); ITEM[k] = id; body(k); const x = CARD[k].querySelector('.it.open'); if(x) x.scrollIntoView({block:'nearest', behavior:'smooth'}); }
+function nuevo(k){
+  const id = uid(), max = 30;
+  const arr = k==='prod' ? inv.productos : k==='ins' ? inv.insumos : inv.gastos;
+  if(arr.length>=max){ toast('Máximo '+max); return; }
+  arr.push(k==='prod' ? {id, nombre:'Nuevo producto', precio:0, costo:0, litros:0, lnar:0, naranja:false, uso:{}, est:{}} : k==='ins' ? {id, nombre:'Nuevo insumo', min:0, unidad:'pza', modo:'fijo', base:'litros'} : {id, nombre:'Nuevo gasto', cat:CATS.Gasto[0]||'', monto:0, ins:'', cant:0});
+  guardar(); abrirItem(k, id);
+  const i = CARD[k].querySelector('.it.open [data-f="nombre"]'); if(i){ i.focus(); i.select(); }
+}
+const actual = k => (k==='prod' ? prod(ITEM.prod) : k==='ins' ? insu(ITEM.ins) : inv.gastos.find(g=>g.id===ITEM.gas));
+
+grid.addEventListener('click', e=>{
+  if(e.target.closest('[data-wiz]')){ wizAbrir(); return; }
+  if(e.target.closest('[data-falta]')){ if(FALTA.nuevo) nuevo(FALTA.k); else abrirItem(FALTA.k, FALTA.id); return; }
+  const b = e.target.closest('button'); if(!b || b.classList.contains('cdh')) return;
+  const d = b.dataset;
+  if(b.classList.contains('ith')){ const it = b.closest('.it'), k = it.dataset.it; ITEM[k] = ITEM[k]===it.dataset.id ? '' : it.dataset.id; body(k); return; }
+  if(d.nuevo){ nuevo(d.nuevo); return; }
+  if(d.listo){ const k = d.listo; if(k==='cat') catCommit(); ITEM[k] = ''; body(k); return; }
+  if(d.rec){ const p = actual('prod'), i = insu(d.rec); if(!p||!i) return; if(esConsumo(i)){ p.est = p.est||{}; if(p.est[i.id]) delete p.est[i.id]; else p.est[i.id] = true; } else { if(p.uso[i.id]!==undefined) delete p.uso[i.id]; else p.uso[i.id] = 1; } guardar(); body('prod'); return; }
+  if(d.usa){ const i = actual('ins'), p = prod(d.usa); if(!i||!p) return; if(esConsumo(i)){ p.est = p.est||{}; if(p.est[i.id]) delete p.est[i.id]; else p.est[i.id] = true; } else { if(p.uso[i.id]!==undefined) delete p.uso[i.id]; else p.uso[i.id] = 1; } guardar(); body('ins'); body('prod'); return; }
+  if(d.set){ const i = actual('ins'); if(!i) return; i[d.set] = d.v;
+    if(d.set==='modo') inv.productos.forEach(p=>{ if(d.v==='consumo'){ if(p.uso[i.id]!==undefined){ p.est = p.est||{}; p.est[i.id] = true; delete p.uso[i.id]; } } else if(p.est && p.est[i.id]){ delete p.est[i.id]; p.uso[i.id] = 1; } });
+    guardar(); body('ins'); body('prod'); return; }
+  if(d.cat){ ITEM.cat = ITEM.cat===d.cat ? '' : d.cat; body('cat'); return; }
+  if(d.catnew){ ITEM.cat = d.catnew+':'+CATS[d.catnew].length; body('cat'); const i = cC.querySelector('[data-f="catn"]'); if(i) i.focus(); return; }
+  if(d.borrar){
+    const k = d.borrar;
+    if(k==='cat'){ const box = b.closest('[data-ct]'), t = box.dataset.ct, i = +box.dataset.ci, arr = CATS[t], name = arr[i];
+      if(arr.length<=1){ toast('Debe quedar al menos una'); return; }
+      const n = rows.filter(r=>r.tipo===t && r.cat===name).length, dest = arr.find((c,j)=>j!==i && /^otros/i.test(c)) || arr.find((c,j)=>j!==i);
+      if(!sure('c:'+t+':'+i, n ? `«${name}» tiene ${n} movimientos; pasarán a «${dest}».` : `Eliminar «${name}».`)) return;
+      rows.forEach(r=>{ if(r.tipo===t && r.cat===name) r.cat = dest; }); arr.splice(i,1); ITEM.cat = ''; saveCats(); saveRows(); body('cat'); heads(); return; }
+    const x = actual(k); if(!x) return;
+    if(!sure(k+':'+x.id, `Eliminar «${x.nombre}».`)) return;
+    if(k==='prod') inv.productos = inv.productos.filter(p=>p!==x);
+    else if(k==='gas') inv.gastos = inv.gastos.filter(g=>g!==x);
+    else { inv.insumos = inv.insumos.filter(i=>i!==x); inv.productos.forEach(p=>{ delete p.uso[x.id]; if(p.est) delete p.est[x.id]; }); inv.gastos.forEach(g=>{ if(g.ins===x.id){ g.ins=''; g.cant=0; } }); inv.ledger = inv.ledger.filter(l=>l.ins!==x.id); }
+    ITEM[k] = ''; saveInv(); renderNeg(); return;
+  }
+});
+function catCommit(){
+  const box = cC.querySelector('[data-ct]'); if(!box) return;
+  const t = box.dataset.ct, i = +box.dataset.ci, old = CATS[t][i], v = box.querySelector('input').value.trim().slice(0,40);
+  if(!v || v===old) return;
+  if(CATS[t].some((c,j)=>j!==i && c.toLowerCase()===v.toLowerCase())){ toast('Ya existe «'+v+'»'); return; }
+  CATS[t][i] = v; if(old!==undefined) rows.forEach(r=>{ if(r.tipo===t && r.cat===old) r.cat = v; });
+  saveCats(); saveRows(); heads();
+}
+grid.addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.dataset.f==='catn'){ e.preventDefault(); catCommit(); ITEM.cat=''; body('cat'); } });
+grid.addEventListener('input', e=>{
+  const t = e.target, d = t.dataset, it = t.closest('.it'); if(!it) return;
+  const k = it.dataset.it, x = actual(k); if(!x) return;
+  const num = () => { const v = parseFloat(t.value); return v>0 ? v : 0; };
+  if(d.f==='nombre'){ const v = t.value.trim().slice(0,40); if(!v) return; x.nombre = v; it.querySelector('.ith b').textContent = v; }
+  else if(d.uso){ x.uso[d.uso] = num(); }
+  else if(d.usop){ const p = prod(d.usop); if(p) p.uso[x.id] = num(); }
+  else if(d.f==='precio' || d.f==='monto'){ x[d.f] = round2(num()); it.querySelector('.ith em').textContent = x[d.f]>0 ? money(x[d.f]) : (k==='prod'?'sin precio':'pide monto'); }
+  else if(d.f==='litros'){ const todo = lnarP(x)===(+x.litros||0); x.litros = num(); x.lnar = todo ? x.litros : Math.min(lnarP(x)||0, x.litros); x.naranja = x.lnar>0; }
+  else if(d.f==='lnar'){ x.lnar = Math.min(num(), x.litros>0 ? x.litros : num()); x.naranja = x.lnar>0; }
+  else if(d.f==='costo' || d.f==='min' || d.f==='paq' || d.f==='cant'){ x[d.f] = num(); }
+  else if(d.f==='cat'){ x.cat = t.value; }
+  else if(d.f==='ins'){ if(x.ins===t.value) return; x.ins = t.value; if(!x.ins) x.cant = 0; guardar(); body('gas'); return; }
+  guardar(); const c = it.querySelector('.pcost'); if(c && k==='prod') c.innerHTML = prodCostoHtml(x);
+});
+grid.addEventListener('change', e=>{ const t = e.target; if(t.tagName==='SELECT') t.dispatchEvent(new Event('input',{bubbles:true})); });
+
+/* ---------- Metas ---------- */
+const msec = sec('metas'); [...msec.children].forEach(x=>{ x.hidden = true; x.classList.add('viejo'); });
+const mD = card('dias','b','fixed'), mM = card('meta','g'), mC = card('cta','p');
+const mg = el('<div class="cdgrid"></div>'); mg.append(mD, mM, mC); msec.append(mg);
+mM.querySelector('.cdb').append($('metaMes').closest('label'));
+mC.querySelector('.cdb').append($('cuentasBox'), $('cuentaAdd'));
+function renderMet(){
+  head(mD, String(aj.dias.length), pl(aj.dias.length,'día de trabajo','días de trabajo'), '', '<span class="dcir">'+[1,2,3,4,5,6,0].map(d=>`<button type="button" data-own data-dia="${d}" class="${aj.dias.includes(d)?'on':''}" aria-pressed="${aj.dias.includes(d)}" aria-label="${DIAS[d]}">${DIAS[d].charAt(0)}</button>`).join('')+'</span>');
+  const mes = hoy().slice(0,7), l = rows.filter(r=>r.fecha.startsWith(mes)), u = sumT(l,'Ingreso')-sumT(l,'Gasto'), m = parseFloat(aj.metaMes), pct = m>0 ? Math.round(Math.max(0,u)*100/m) : 0;
+  head(mM, m>0 ? money(m) : 'Sin meta', 'meta del mes', m>0 ? '<strong>'+pct+'%</strong>' : 'toca para ponerla', m>0 ? `<span class="pbar"><i style="width:${Math.min(100,pct)}%"></i></span><small>Llevas ${money(u)}</small>` : '');
+  const n = aj.cuentas.length, prox = aj.cuentas.filter(c=>isFecha(c.fecha) && parseD(c.fecha)>=hoy0()).sort((a,b)=>a.fecha.localeCompare(b.fecha))[0];
+  head(mC, String(n), pl(n,'cuenta regresiva','cuentas regresivas'), prox ? '<strong>'+Math.round((parseD(prox.fecha)-hoy0())/864e5)+' días</strong> '+esc(prox.nombre||'') : '', '');
+  [mM,mC].forEach(c=>setOpen(c, OPEN.has(c.dataset.k)));
+}
+mg.addEventListener('click', e=>{ const b = e.target.closest('[data-dia]'); if(b){ const d = +b.dataset.dia; aj.dias = aj.dias.includes(d) ? aj.dias.filter(x=>x!==d) : [...aj.dias, d].sort(); saveAj(); renderMetas(); syncAjUI(); renderMet(); return; } if(e.target.closest('#cuentaAdd, [data-delc]')) setTimeout(renderMet, 0); });
+mg.addEventListener('change', ()=>renderMet());
+
+/* ---------- Apariencia ---------- */
+const asec = sec('apariencia'); [...asec.querySelectorAll('.acard')].forEach((c,i)=>c.classList.add('cd','plain','t-'+['o','b','p','g'][i%4]));
+
+asec.classList.add('nocol'); sec('nube').classList.add('nocol');
+[asec,sec('nube')].forEach(z=>z.querySelectorAll('h3').forEach(h=>{ h.classList.remove('colh'); h.removeAttribute('role'); h.removeAttribute('tabindex'); (h.closest('.bh')||h).parentElement.classList.remove('cl'); h.parentElement.classList.remove('cl'); }));
+asec.querySelectorAll('.note').forEach(n=>n.hidden = true);
+
+/* ---------- Datos y nube ---------- */
+const dsec = sec('datos'), usec = sec('nube');
+const viejos = [...dsec.children];
+const dR = card('resp','g','fixed'), dN = card('nube','y'), dM = card('mas','b'), dK = card('copias','p');
+const dg = el('<div class="cdgrid nocol"></div>'); dg.append(dR, dN, dK, dM); dsec.append(dg);
+dR.querySelector('.cdp').innerHTML = '<span class="bts"></span>';
+dR.querySelector('.bts').append($('bResp'), $('bShare'), $('bRest'));
+dM.querySelector('.cdb').append(el('<span class="bts"></span>'));
+dM.querySelector('.bts').append($('bTpl'), $('bEj'), $('bDiag'), $('bBorrar'));
+dK.querySelector('.cdb').append($('snapOut'));
+[...usec.children].forEach(x=>dN.querySelector('.cdb').append(x));
+viejos.forEach(x=>{ x.hidden = true; x.classList.add('viejo'); });
+function renderDat(){
+  const u = aj.ultResp, d = u ? Math.round((parseD(hoy())-parseD(u))/864e5) : null;
+  head(dR, d===null ? 'Sin respaldo' : d===0 ? 'Hoy' : d+' '+pl(d,'día','días'), d===null ? 'guarda una copia' : 'último respaldo', rows.length+' '+pl(rows.length,'movimiento','movimientos'));
+  head(dN, sbSes ? 'Conectada' : 'Sin cuenta', 'nube', sbSes ? esc(sbSes.email) : 'usa tus datos en varios equipos', '');
+  const n = $('snapOut').querySelectorAll('li:not(.empty)').length;
+  head(dK, String(n), pl(n,'copia automática','copias automáticas'), 'de este dispositivo', '');
+  head(dM, 'Más', 'plantilla, ejemplo, borrar', '', '');
+  [dN,dK,dM].forEach(c=>setOpen(c, OPEN.has(c.dataset.k)));
+}
+['bResp','bShare'].forEach(id=>$(id).addEventListener('click', ()=>setTimeout(renderDat, 300)));
+
+/* ---------- Ayuda ---------- */
+const hsec = sec('ayuda'), hg = el('<div class="cdgrid"></div>');
+[...hsec.querySelectorAll('.acard')].forEach((a,i)=>{
+  const h = a.querySelector('h3'); if(!h) return;
+  const c = card('h'+i, ['o','b','g','p','y'][i%5], 'txt'); head(c, h.textContent.trim(), '', ''); h.remove();
+  while(a.firstChild) c.querySelector('.cdb').append(a.firstChild); a.remove(); hg.append(c);
+});
+hsec.append(hg);
+
+/* ---------- enganches ---------- */
+const _show = showAjSec;
+showAjSec = function(id){
+  const irNube = id==='nube'; if(irNube) id = 'datos';
+  if(!['negocio','metas','apariencia','datos','ayuda'].includes(id)) id = 'negocio';
+  ajSec = id; store(K.ajsec, id);
+  nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.s===id));
+  root.querySelectorAll('.ajsec').forEach(x=>{ x.hidden = x.dataset.s!==id; });
+  if(irNube) OPEN.add('nube');
+  if(id==='negocio') renderNeg(); else if(id==='metas') renderMet(); else if(id==='datos') renderDat();
+};
+$('ajBtn').addEventListener('click', ()=>showAjSec('negocio'));
+const _ren = renderAjustes;
+renderAjustes = function(){ _ren(); showAjSec(ajSec); };
+const _sbui = sbUI; sbUI = function(){ _sbui(); renderDat(); };
+if(!$('v-aj').hidden) renderAjustes();
+})();
+const NOV = 'v149';
 function novVer(forzar){
   let visto = ''; try{ visto = localStorage.getItem('puesto_jugos_novedades')||''; }catch(_){}
   if(!forzar && (visto===NOV || !$('tplM').hidden || $('wizM').classList.contains('open') || wizPend())) return;
@@ -5930,7 +6272,7 @@ function diagDatos(){
   ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
   ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
   ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
-  ok('Versión', true, 'v146 · '+new Date().toLocaleString('es-MX'));
+  ok('Versión', true, 'v149 · '+new Date().toLocaleString('es-MX'));
   return R;
 }
 function diagAbrir(){
