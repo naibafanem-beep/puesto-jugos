@@ -2238,12 +2238,93 @@
 .pr1{display:flex;align-items:center;gap:8px} .pr1>i{font-style:normal;flex:0 0 22px;height:22px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800} .pr1>b{flex:1;min-width:0} .pr1 .amt{font-size:1.05rem;font-weight:800}
 .prbar{height:7px;border-radius:9px;background:rgba(128,128,128,.18);margin:7px 0 6px;overflow:hidden} .prbar i{display:block;height:100%;border-radius:9px;background:var(--ing)} .prbar.mal i{background:var(--gas)}
 .pr2{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:.78rem} .pr3{font-size:.7rem;color:var(--muted);margin-top:3px}
-/* cálculo por consumo */
-.mncons{grid-column:1/-1;border-radius:20px;background:rgba(120,90,210,.13);padding:4px 13px;margin-bottom:12px;min-width:0} .mncons[hidden]{display:none}
-.mncons .conh{-webkit-appearance:none;appearance:none;display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0;border:0;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
-.conh span{flex:1} .conh b{display:block} .conh small{display:block;color:var(--muted);font-size:.74rem} .conh i{font-style:normal}
-.conp{font-size:.76rem;color:var(--muted);margin:2px 0 8px} .conp b{color:var(--text)}
-.mncons ul{list-style:none;margin:0;padding:0 0 8px} .mncons li{border-top:1px solid var(--line);padding:8px 0} .mncons label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;min-height:30px} .mncons input[type=checkbox]{width:22px;height:22px;flex:0 0 auto;accent-color:var(--accent)} .mncons li small{display:block;color:var(--muted);font-size:.74rem;margin:2px 0 6px}
+</style>
+<style>
+/* v160 editor */
+.edrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px} .edrow .edseg{flex:1 1 112px;margin:0} .edrow .edstp{margin-left:auto} .edrow+.edn{margin-top:6px} .edh{margin:-4px 0 8px}
+#sheetEd{display:flex;flex-direction:column}
+@media (max-width:999px){ #sheetEd.fsheet.qsh{bottom:calc(8px + env(safe-area-inset-bottom));height:auto;max-height:none} }
+@media (min-width:1000px){ #sheetEd{height:min(760px,88vh)} }
+#sheetEd .shbody{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#sheetEd button{-webkit-appearance:none;appearance:none;box-sizing:border-box;font:inherit;color:var(--text);border:0;cursor:pointer;touch-action:manipulation}
+#sheetEd input{box-sizing:border-box;min-width:0;font:inherit;font-size:16px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:12px;height:44px;padding:0 12px}
+.edc{border-radius:20px;padding:12px;margin-bottom:10px}
+.edc.v{background:rgba(46,160,90,.13)} .edc.d{background:rgba(235,110,40,.12)} .edc.h{background:rgba(120,90,210,.13)} .edc.u{background:rgba(52,120,220,.11)}
+.edc h4{margin:0 0 8px;font-size:.95rem}
+.edf{display:block;margin-bottom:8px;min-width:0} .edf span,.edl1{display:block;font-size:.74rem;font-weight:700;color:var(--muted);margin-bottom:3px} .edf input{width:100%}
+.edg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px} .edc.u .edf{margin:0}
+.edres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px} .edres>div{background:var(--surface);border-radius:14px;padding:7px 9px} .edres small{display:block;font-size:.68rem;color:var(--muted)} .edres b{font-size:1.05rem} .edres p{grid-column:1/-1;margin:0;font-size:.72rem;color:var(--muted)}
+.edl{list-style:none;margin:0;padding:0} .edl li{border-radius:14px;margin-bottom:6px;background:var(--surface)}
+#sheetEd .edtog{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:6px 10px;background:none;text-align:left}
+.edtog i{flex:0 0 24px;height:24px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;box-sizing:border-box} .edl li.on .edtog i{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.edtog b{flex:1;min-width:0;overflow-wrap:anywhere} .edtog small{color:var(--muted);font-size:.72rem;white-space:nowrap}
+.eddet{padding:0 10px 10px}
+.edseg{display:flex;gap:4px;background:var(--bg);border-radius:14px;padding:3px;margin-bottom:8px} #sheetEd .edseg button{flex:1 1 0;min-width:0;min-height:38px;padding:4px 6px;border-radius:11px;background:none;font-size:.78rem;font-weight:700;line-height:1.15} #sheetEd .edseg button.on{background:var(--accent);color:var(--on-accent)}
+.edln{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px} .edln>span{font-size:.82rem;font-weight:700} .edc.d>.edln{background:var(--surface);border-radius:14px;padding:4px 10px;margin-bottom:6px}
+.edstp{display:flex;align-items:center;gap:4px} #sheetEd .edstp button{width:38px;height:38px;border-radius:12px;background:var(--chip);font-size:1.15rem;font-weight:800;padding:0} #sheetEd .edstp input{width:52px;height:38px;text-align:center;padding:0 4px} .edstp small{min-width:24px;font-size:.72rem;color:var(--muted)}
+.edn{font-size:.74rem;color:var(--muted);margin:6px 0 0;line-height:1.35} .eddet .edn{margin:0}
+.ednew{display:flex;gap:6px;margin-top:8px} .ednew input{flex:1} #sheetEd .ednew button{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:12px;background:var(--surface);font-weight:800;font-size:.82rem}
+.edfoot{display:flex;gap:8px;padding:10px 14px 12px;border-top:1px solid var(--line)} #sheetEd .edfoot button{min-height:46px;border-radius:99px;font-weight:800} #sheetEd .edfoot .btn.primary{flex:1;background:var(--accent);color:var(--on-accent)} #sheetEd .eddel,#sheetEd .eddup{padding:0 14px;background:var(--chip);font-size:.82rem} #sheetEd .eddel{color:var(--gas)}
+</style>
+<style>
+/* v161: pantallas anchas */
+.ajColT{display:none}
+@media (min-width:1000px){
+  .app{max-width:1600px !important;margin-left:auto !important;margin-right:auto !important}
+  .app:has(#v-insumos:not([hidden])) .tabs,.app:has(#v-aj:not([hidden])) .tabs{width:100% !important}
+
+  /* Hoy */
+  #v-hoy #qGrid{max-width:none !important;width:100%;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:12px !important}
+  #v-hoy #qGrid .qbtn{box-sizing:border-box;width:100% !important;max-width:none !important;height:72px !important;min-height:72px !important;flex-direction:row !important;justify-content:flex-start !important;align-items:center !important;gap:12px !important;padding:0 12px !important;background:var(--surface) !important;border-radius:20px !important;box-shadow:var(--e1) !important}
+  #v-hoy #qGrid .qic{flex:0 0 48px;width:48px !important;height:48px !important;border-radius:15px !important}
+  #v-hoy #qGrid .qbtn::after{content:attr(aria-label);display:block !important;font-weight:700;font-size:.92rem;color:var(--text);white-space:nowrap}
+  #v-hoy #qGrid .qbtn.open,#v-hoy #qGrid .qbtn[aria-expanded="true"]{outline:2px solid var(--accent)}
+
+  /* Resumen: gráfica a lo ancho */
+  #v-resumen .rx .rbmini{max-width:none !important;width:100%} #v-resumen .rx .rbmini svg{width:100% !important;max-width:none !important}
+
+  /* Mi negocio: las tres listas a la vista, sin deslizar */
+  #v-insumos{max-width:none !important;width:100% !important}
+  #v-insumos .mntop .resseg{display:none !important}
+  #v-insumos .mncar{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;height:auto !important;overflow:visible !important;margin:0 !important}
+  #v-insumos .mnpane{padding:2px 0 12px !important;min-width:0}
+  #v-insumos .mnpane .cd[data-k="ilista"] .it,#v-insumos .mnpane .cd .it{min-width:0}
+
+  /* Ajustes: todo junto en columnas */
+  #v-aj{max-width:none !important}
+  #v-aj .aj2nav{display:none !important}
+  #v-aj .ajgrid{display:block !important;max-width:none !important;width:100%}
+  #v-aj .ajcols{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}
+  #v-aj .ajcol{display:flex;flex-direction:column;gap:18px;min-width:0}
+  #v-aj .ajcols .ajsec{display:block !important;max-width:none !important;width:100%;margin:0 !important}
+  #v-aj .ajColT{display:block;margin:0 0 8px 4px;font-size:1rem;font-weight:800}
+
+  /* editor en dos columnas */
+  #sheetEd.fsheet.qsh{width:min(940px,94vw) !important;max-width:min(940px,94vw) !important}
+  #sheetEd #edB{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-content:start;align-items:start}
+  #sheetEd #edB.prod > .edc.v{grid-column:1;grid-row:1} #sheetEd #edB.prod > .edc.d{grid-column:2;grid-row:1 / span 3} #sheetEd #edB.prod > .edc.h{grid-column:1;grid-row:2}
+  #sheetEd #edB.ins > .edc:nth-child(1){grid-column:1;grid-row:1} #sheetEd #edB.ins > .edc:nth-child(2){grid-column:1;grid-row:2} #sheetEd #edB.ins > .edc:nth-child(4){grid-column:1;grid-row:3} #sheetEd #edB.ins > .edc:nth-child(3){grid-column:2;grid-row:1 / span 4}
+}
+@media (min-width:1360px){
+  /* Resumen: gráfica de utilidad y datos a un lado */
+  #v-resumen .rstack:not(:has(.rx.open)){display:grid !important;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px}
+  #v-resumen .rstack:not(:has(.rx.open)) > *{margin:0 !important}
+  #v-resumen .rstack:not(:has(.rx.open)) > #rxU{grid-column:1;grid-row:1 / span 2;align-self:stretch}
+  #v-resumen .rstack:not(:has(.rx.open)) > #rxU .rxh{height:100%}
+  #v-resumen .rstack:not(:has(.rx.open)) > #rxU .rbmini{flex:1 1 auto;display:block;height:auto;min-height:90px;position:relative}
+  #v-resumen .rstack:not(:has(.rx.open)) > #rxU .rbmini svg{position:absolute;inset:0;height:100% !important}
+  /* Resumen: Ventas, Costos y Análisis a la vez */
+  #v-resumen #resSeg{display:none !important}
+  #v-resumen #resCar{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;height:auto !important;overflow:visible !important;align-items:start;margin-left:0;margin-right:0}
+  #v-resumen #resCar > .rpane{width:auto !important;min-width:0 !important;padding-left:0 !important;padding-right:0 !important}
+  #v-resumen #resCar > .rpane::before{content:"Ventas";font-weight:800;font-size:.95rem;padding:4px}
+  #v-resumen #resCar > .rpane[data-rs="costos"]::before{content:"Costos"} #v-resumen #resCar > .rpane[data-rs="analisis"]::before{content:"Análisis"}
+  /* Hoy: cómo voy y movimientos lado a lado */
+  #v-hoy .hoymain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px;align-content:start;align-items:start}
+  #v-hoy .hoymain > *{grid-column:1/-1;min-width:0}
+  #v-hoy .hoymain > #comoVoy{grid-column:1} #v-hoy .hoymain > #comoVoy + .blk{grid-column:2}
+  #v-aj .ajcols{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -2901,7 +2982,7 @@
 <div class="toast" id="toast" hidden></div>
 <div class="sbm" id="novM" hidden role="dialog" aria-modal="true" aria-labelledby="novT"><div class="sbc">
   <h3 id="novT">Novedades</h3>
-  <ul class="novl"><li><b>Cerrar puesto y vacaciones</b><span>El botón «Cerrar» junto al calendario. Esos días no cuentan en metas, proyección ni compras.</span></li><li><b>Gastos en Resumen</b><span>Toca el cuadro «Gastos» de arriba para ver la gráfica por categoría.</span></li><li><b>Utilidad más clara</b><span>Cada producto con lo que deja por pieza, y por qué la utilidad bruta no es igual a la utilidad.</span></li><li><b>Cálculo por consumo a la vista</b><span>En Mi negocio → Insumos.</span></li><li><b>Comprar crea tu gasto rápido</b><span>Al registrar una compra queda listo para repetirla con un toque.</span></li></ul>
+  <ul class="novl"><li><b>Mejor en pantalla ancha</b><span>En compu, Mi negocio y Ajustes se ven completos en columnas, Resumen muestra ventas, costos y análisis juntos y los botones de Hoy llevan nombre.</span></li></ul>
   <div class="novf"><button type="button" class="btn" id="novWiz">Ver Mi negocio</button><button type="button" class="btn primary" id="novOk">Entendido</button></div>
 </div></div>
 <div class="sbm" id="tplM" hidden role="dialog" aria-labelledby="tplT">
@@ -6541,7 +6622,8 @@ showAjSec = function(id){
   nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.s===id));
   root.querySelectorAll('.ajsec').forEach(x=>{ x.hidden = x.dataset.s!==id; });
   if(irNube) OPEN.add('nube');
-  if(id==='metas') renderMet(); else if(id==='datos') renderDat();
+  const ancho = matchMedia('(min-width:1000px)').matches;   /* en ancho se ven todas */
+  if(ancho || id==='metas') renderMet(); if(ancho || id==='datos') renderDat();
 };
 $('ajBtn').addEventListener('click', ()=>showAjSec('metas'));
 const _ren = renderAjustes;
@@ -6619,7 +6701,7 @@ function acciones(i){
     <div class="wzgrid ${m==='compra'?'g2':'g1'}">${v('cant', (m==='conteo'?'¿Cuánto tienes? (':m==='merma'?'¿Cuánto se perdió? (':'¿Cuánto compraste? (')+uTxt(i)+')', 'placeholder="0"')}${m==='compra' ? v('costo','Pagué $','placeholder="0"') : ''}</div>
     ${m==='compra' ? `<label class="chk"><input type="checkbox" data-a="gasto" ${$('cGasto').checked?'checked':''}> Anotarlo también como gasto</label>` : ''}
     <button type="button" class="btn primary guardar" data-guardar>Guardar</button>
-    <div class="itf"><span class="ult">${ult}</span><button type="button" class="hwiz" data-editar>Editar y receta ›</button></div>`;
+    <div class="itf"><span class="ult">${ult}</span><button type="button" class="hwiz" data-editar>Editar insumo ›</button></div>`;
 }
 function fila(i, st){
   const o = ABIERTO===i.id, x = info(i, st);
@@ -6736,7 +6818,6 @@ const hazCab = () => node(`<div class="mncab">
 </div>`);
 const COLOR = {insumos:'d', productos:'v', gastos:'h'};
 const car = node(`<div class="mncar">${TABS.map(([k])=>`<div class="mnpane" data-v="${k}"><div class="mnres ${COLOR[k]}"><span><b></b> <small></small></span><em></em></div></div>`).join('')}</div>`);
-const consB = node('<div class="mncons"></div>');
 const PANE = {}; car.querySelectorAll('.mnpane').forEach(p=>PANE[p.dataset.v] = p);
 const cats = node('<div class="mncats"></div>');
 sec.prepend(top); top.after(car); car.after(cats);
@@ -6744,33 +6825,6 @@ const det = top.querySelector('#mnDet'), guia = top.querySelector('.mnguia');
 const cR = ins.querySelector('.cd[data-k=rinde]'), cC = ins.querySelector('.cd[data-k=comprar]');
 det.append(cR, cC);
 ins.querySelector('.cd[data-k=ilista]').before(ins.querySelector('.cd[data-k=nar]'));
-ins.querySelector('.cd[data-k=ilista]').after(consB);
-let CONSO = false;
-function dibujaCons(){
-  const L = inv.insumos, C = L.filter(esConsumo);
-  consB.hidden = !L.length;
-  const det = i => { const e = EST.R[i.id]||{}, sing = i.base==='piezas' ? 'pieza vendida' : 'litro vendido';
-    const usan = inv.productos.filter(p=>llevaEst(p,i.id));
-    const v = e.rate ? '≈ '+(Math.round(e.rate*1000)/1000)+' '+(unid(i)==='pza' ? 'pzas' : unid(i))+' por '+sing : !usan.length ? 'Márcalo en la receta de un producto' : i.base!=='piezas' && !usan.some(p=>p.litros>0) ? 'Sus productos no tienen litros: usa «Piezas»' : 'Aprendiendo: faltan 2 compras o 2 conteos';
-    return `<small>${esc(v)}${usan.length ? ' · solo cuenta: '+esc(usan.map(p=>p.nombre).join(', ')) : ''}</small>
-      <div class="mnchips"><button type="button" class="mnch${i.base==='piezas'?' on':''}" data-cbase="piezas" data-id="${esc(i.id)}">Por pieza vendida</button><button type="button" class="mnch${i.base!=='piezas'?' on':''}" data-cbase="litros" data-id="${esc(i.id)}">Por litro vendido</button></div>`; };
-  consB.innerHTML = `<button type="button" class="conh" aria-expanded="${CONSO}"><span><b>Cálculo por consumo</b><small>${C.length ? C.length+' '+pl(C.length,'insumo','insumos')+' que la app aprende' : 'Para lo que no se mide pieza por pieza'}</small></span><i aria-hidden="true">${CONSO?'▴':'▾'}</i></button>`
-    + (CONSO ? `<p class="conp">La app calcula cuánto gastas comparando tus compras o conteos con lo vendido <b>de los productos que llevan ese insumo</b> (no de todos).</p><ul>${L.map(i=>`<li><label><span>${esc(i.nombre)}</span><input type="checkbox" data-cmodo="${esc(i.id)}" ${esConsumo(i)?'checked':''} aria-label="${esc(i.nombre)} por consumo"></label>${esConsumo(i) ? det(i) : ''}</li>`).join('')}</ul>` : '');
-}
-consB.addEventListener('click', e=>{
-  if(e.target.closest('.conh')){ CONSO = !CONSO; dibujaCons(); alto(); return; }
-  const b = e.target.closest('[data-cbase]'); if(b){ const i = insu(b.dataset.id); if(!i) return; i.base = b.dataset.cbase; saveInv(); refresh(); }
-});
-consB.addEventListener('change', e=>{
-  const c = e.target.closest('[data-cmodo]'); if(!c) return;
-  const i = insu(c.dataset.cmodo); if(!i) return;
-  i.modo = c.checked ? 'consumo' : 'fijo'; if(c.checked && !i.base) i.base = 'piezas';
-  inv.productos.forEach(p=>{
-    if(c.checked){ if(p.uso[i.id]!==undefined){ p.est = p.est||{}; p.est[i.id] = true; p.usoAnt = p.usoAnt||{}; p.usoAnt[i.id] = p.uso[i.id]; delete p.uso[i.id]; } }
-    else if(p.est && p.est[i.id]){ delete p.est[i.id]; p.uso[i.id] = (p.usoAnt && p.usoAnt[i.id]) || 1; }
-  });
-  saveInv(); refresh(); toast(c.checked ? i.nombre+': ahora se calcula por consumo' : i.nombre+': cantidad fija. Revisa cuánto lleva cada producto');
-});
 const LISTA = {productos:aj2.querySelector('.cd[data-k=prod]'), insumos:ins.querySelector('.cd[data-k=ilista]'), gastos:aj2.querySelector('.cd[data-k=gas]')};
 const cCat = aj2.querySelector('.cd[data-k=cat]');
 const CAB = {}; TABS.forEach(([k])=>{ CAB[k] = hazCab(); LISTA[k].prepend(CAB[k]); });
@@ -6806,9 +6860,7 @@ function dibujaForm(v){
     if(naranjaOn()) opt += `<p>Jugo de naranja</p>` + chips('jugo', [['0','No'],['0.25','¼ L'],['0.5','½ L'],['1','1 L'],['2','2 L']], v=>(S.jugo||'0')===v);
     if(inv.insumos.length) opt += `<p>${naranjaOn() ? 'Además usa' : '¿Qué usa?'}</p>` + chips('usa', inv.insumos.map(i=>[i.id,i.nombre]), v=>usa.includes(v));
   } else if(V==='insumos'){
-    opt = `<p>Se mide en</p>` + chips('unidad', [['pza','Piezas'],['kg','Kilos'],['L','Litros']], v=>(S.unidad||'pza')===v)
-      + `<p>Cómo se calcula</p>` + chips('modo', [['fijo','Cantidad fija por producto'],['consumo','Por consumo (se aprende)']], v=>(S.modo||'fijo')===v)
-      + `<p>Si es por consumo, según</p>` + chips('base', [['piezas','Piezas vendidas'],['litros','Litros vendidos']], v=>(S.base||'piezas')===v);
+    opt = `<p>Se mide en</p>` + chips('unidad', [['pza','Piezas'],['kg','Kilos'],['L','Litros']], v=>(S.unidad||'pza')===v);
   } else opt = `<p>Categoría</p>` + chips('cat', CATS.Gasto.map(c=>[c,c]), v=>(S.cat||CATS.Gasto[0])===v);
   form.innerHTML = h + (opt ? `<div class="mnopt">${opt}</div>` : '');
   form.classList.toggle('act', !!val('nombre'));
@@ -6841,7 +6893,7 @@ TABS.forEach(([v])=>q(v,'.mnadd').addEventListener('submit', e=>{
     lista('usa').forEach(x=>{ const i = insu(x); if(!i) return; if(esConsumo(i)) p.est[x] = true; else p.uso[x] = 1; });
     arr.push(p);
   } else if(V==='insumos'){
-    arr.push({id, nombre, min:0, unidad:S.unidad||'pza', modo:S.modo==='consumo'?'consumo':'fijo', base:S.base==='litros'?'litros':'piezas'});
+    arr.push({id, nombre, min:0, unidad:S.unidad||'pza', modo:'fijo', base:'piezas'});
     const hay = parseFloat(val('hay')); if(hay>=0) inv.ledger.push({id:uid(), fecha:hoy(), ins:id, delta:hay, tipo:'conteo', costo:0, nota:'', antes:0});
   } else arr.push({id, nombre, cat:S.cat||CATS.Gasto[0]||'', monto:round2(num('monto')), ins:'', cant:0});
   saveInv();
@@ -6965,7 +7017,7 @@ function pinta(){
   catOrd.querySelector('.mnh1 b').textContent = CATORD ? 'Arrastra o usa las flechas' : '';
   catOrd.querySelector('.mntb').textContent = CATORD ? 'Listo' : 'Ordenar';
   catOrd.querySelector('.mnalt').hidden = !CATORD; cCat.dataset.modo = CATORD ? 'orden' : '';
-  dibujaCons(); alto(); if(!deslizando) alinear();
+  alto(); if(!deslizando) alinear();
   dibujaGuia();
   /* resumen: solo cuando hay algo que calcular */
   const [a,b] = top.querySelectorAll('.mnt'), st = stats30(), R = calcRend(st), m = R.mix && R.mix.total!==null ? R.mix : null;
@@ -7005,7 +7057,7 @@ VIEWS.insumos = renderInsumos;
 $('cmpDias').addEventListener('change', pinta);
 ver(V); refresh();
 })();
-const NOV = 'v159';
+const NOV = 'v161';
 function novVer(forzar){
   let visto = ''; try{ visto = localStorage.getItem('puesto_jugos_novedades')||''; }catch(_){}
   if(!forzar && (visto===NOV || !$('tplM').hidden || $('wizM').classList.contains('open') || wizPend())) return;
@@ -7042,7 +7094,7 @@ function diagDatos(){
   ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
   ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
   ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
-  ok('Versión', true, 'v159 · '+new Date().toLocaleString('es-MX'));
+  ok('Versión', true, 'v161 · '+new Date().toLocaleString('es-MX'));
   return R;
 }
 function diagAbrir(){
@@ -7164,6 +7216,211 @@ syncCatsFromRows();
 saveInv();
 showTab(load(K.tab, 'hoy'));
 sbBoot = false;
+</script>
+<script>
+/* ===== v160: editor completo de producto e insumo ===== */
+(function(){
+const X = '<svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const sh = document.createElement('div');
+sh.className = 'fsheet qsh ed'; sh.id = 'sheetEd'; sh.setAttribute('role','dialog'); sh.setAttribute('aria-modal','true'); sh.setAttribute('aria-label','Editar');
+sh.innerHTML = `<div class="shhead"><div><h3 id="edT"></h3><p class="sub" id="edS"></p></div><button type="button" class="calx" data-sx aria-label="Cerrar">${X}</button></div><div class="shbody" id="edB"></div><div class="edfoot" id="edF"></div>`;
+document.body.append(sh);
+const B = sh.querySelector('#edB');
+let D = null;   /* borrador: nada cambia hasta tocar Guardar */
+const n0 = v => { const x = parseFloat(v); return x>0 ? x : 0; };
+const u1 = i => unid(i)==='pza' ? 'pza' : unid(i);
+const paso = u => u==='pza' ? 1 : 0.05;
+const inp = (k,v,etq,extra) => `<label class="edf"><span>${etq}</span><input data-k="${k}" value="${esc(v)}" ${extra||'type="number" inputmode="decimal" min="0" step="any" placeholder="0"'}></label>`;
+const seg = (k,v,ops,id) => `<div class="edseg">${ops.map(([a,t])=>`<button type="button" class="${v===a?'on':''}" aria-pressed="${v===a}" data-seg="${k}" data-v="${a}"${id?` data-id="${esc(id)}"`:''}>${t}</button>`).join('')}</div>`;
+const stp = (attr,v,u,etq) => `<div class="edstp"><button type="button" data-st="-1" data-p="${paso(u)}" aria-label="Menos">−</button><input ${attr} type="number" inputmode="decimal" min="0" step="any" value="${v}" aria-label="${esc(etq)}"><button type="button" data-st="1" data-p="${paso(u)}" aria-label="Más">＋</button><small>${u}</small></div>`;
+const rate = (id, base) => { const i = insu(id), e = EST.R[id]; return i && esConsumo(i) && e && e.rate && (i.base==='piezas'?'piezas':'litros')===base ? e.rate : null; };
+const aprende = (id, base) => { const r = rate(id, base), i = insu(id); return r ? 'La app estima ≈ '+(Math.round(r*1000)/1000)+' '+(i ? u1(i) : 'pza')+' por '+(base==='piezas'?'pieza':'litro') : 'La app lo aprende con 2 compras o 2 conteos'; };
+const modoD = id => D.modo[id] || (esConsumo(insu(id)) ? 'consumo' : 'fijo');
+const baseD = id => D.base[id] || ((insu(id)||{}).base==='piezas' ? 'piezas' : 'litros');
+
+/* ---- producto ---- */
+function costo(){
+  if(n0(D.costoM)>0) return {t:n0(D.costoM), falta:[], manual:true};
+  let t = 0; const falta = [], jugo = naranjaOn() ? n0(D.jugo) : 0;
+  if(jugo>0){ const c = naranjaPorLitroTotal(); if(c===null) falta.push('naranja'); else t += jugo*c; }
+  inv.insumos.forEach(i=>{
+    if(!(i.id in D.usa)) return;
+    const c = costoPieza(i.id);
+    let q = n0(D.usa[i.id]);
+    if(modoD(i.id)==='consumo'){ const r = rate(i.id, baseD(i.id)); q = r===null ? null : r*(baseD(i.id)==='piezas' ? 1 : n0(D.litros)); }
+    if(c===null || q===null) falta.push(i.nombre); else t += q*c;
+  });
+  return {t, falta};
+}
+function resumen(){
+  const c = costo(), p = n0(D.precio), g = p-c.t, hay = c.t>0;
+  sh.querySelector('#edR').innerHTML = `<div><small>Te cuesta</small><b>${hay ? money(c.t) : '—'}</b></div><div><small>Ganas</small><b class="${g>=0?'pos':'neg'}">${hay && p>0 ? (g<0?'−':'')+money(Math.abs(g)) : '—'}</b></div><div><small>Margen</small><b>${hay && p>0 ? (g*100/p).toFixed(0)+'%' : '—'}</b></div>`
+    + (c.falta.length ? `<p>Aún sin contar en el costo: ${esc(c.falta.join(', '))}.</p>` : '');
+}
+function filaIns(i){
+  const on = i.id in D.usa, m = modoD(i.id), b = baseD(i.id);
+  const otros = inv.productos.filter(p=>p.id!==D.id && (p.uso[i.id]!==undefined || llevaEst(p,i.id))).length;
+  return `<li class="${on?'on':''}"><button type="button" class="edtog" data-tog="${esc(i.id)}" aria-pressed="${on}"><i>${on?'✓':''}</i><b>${esc(i.nombre)}</b><small>${costoPieza(i.id)===null ? '' : money(costoPieza(i.id))+' / '+u1(i)}</small></button>
+    ${on ? `<div class="eddet"><div class="edrow">${seg('modo', m, [['fijo','Fijo'],['consumo','Consumo']], i.id)}
+      ${m==='fijo' ? stp(`data-q="${esc(i.id)}"`, D.usa[i.id], u1(i), 'Cantidad de '+i.nombre) : seg('base', b, [['piezas','x pieza'],['litros','x litro']], i.id)}</div>
+      ${m==='consumo' ? `<p class="edn">${esc(aprende(i.id, b))}.${b==='litros' && !(n0(D.litros)>0) ? ' <b class="neg">Escribe arriba los litros.</b>' : ''}</p>` : ''}
+      ${otros && (D.modo[i.id] || D.base[i.id]) ? `<p class="edn">Este cambio de cálculo aplica también a ${otros} ${pl(otros,'producto','productos')} más.</p>` : ''}</div>` : ''}</li>`;
+}
+function dibujaProd(){
+  const nar = naranjaOn();
+  B.innerHTML = `<div class="edc v">${inp('nombre',D.nombre,'Nombre','type="text" maxlength="40"')}
+      <div class="edg">${inp('precio',D.precio,'Precio de venta $')}${inp('litros',D.litros,'Tamaño (litros)')}</div>
+      <div class="edres" id="edR"></div></div>
+    <div class="edc d"><h4>¿Qué lleva cada pieza?</h4><p class="edn edh">Fijo: tú pones la cantidad. Consumo: la app la aprende de tus compras.</p>
+      ${nar ? `<div class="edln"><span>Jugo de naranja</span>${stp('data-k="jugo"', D.jugo||0, 'L', 'Litros de jugo de naranja')}</div>` : ''}
+      <ul class="edl">${inv.insumos.map(filaIns).join('')}</ul>
+      <div class="ednew"><input data-nn placeholder="Otro insumo (ej. popotes)" maxlength="40" aria-label="Nombre del insumo nuevo"><button type="button" data-crear>Agregar</button></div></div>
+    <div class="edc h">${inp('costoM',D.costoM,'Costo fijo por pieza $ (opcional)','type="number" inputmode="decimal" min="0" step="any" placeholder="Se calcula solo"')}<p class="edn">Úsalo si compras el producto ya hecho. Reemplaza el cálculo de arriba.</p></div>`;
+  resumen();
+}
+/* ---- insumo ---- */
+function dibujaIns(){
+  const i = D.id && insu(D.id), cons = D.m==='consumo', u = D.unidad==='pza' ? 'pza' : D.unidad;
+  const cu = i ? lastCost(i.id) : null;
+  B.innerHTML = `<div class="edc d">${inp('nombre',D.nombre,'Nombre','type="text" maxlength="40"')}
+      <span class="edl1">Se mide en</span>${seg('unidad', D.unidad, [['pza','Piezas'],['kg','Kilos'],['L','Litros']])}
+      ${D.id ? `<p class="edn">${tracked(D.id) ? 'Tienes '+qtyTxt(i, stock(D.id)) : 'Sin contar'}${cu ? ' · última compra a '+pr(cu)+' / '+u1(i) : ''}</p>` : inp('hay',D.hay,'¿Cuántos tienes ahora? (opcional)')}</div>
+    <div class="edc h"><h4>¿Cómo se calcula lo que gastas?</h4>${seg('m', D.m, [['fijo','Cantidad fija'],['consumo','Por consumo']])}
+      <p class="edn">${cons ? 'No escribes cantidades: la app compara tus compras o conteos contra lo vendido <b>solo de los productos marcados abajo</b>.' : 'Tú dices cuánto lleva cada producto y se descuenta con cada venta.'}</p>
+      ${cons ? seg('b', D.b, [['piezas','Según piezas vendidas'],['litros','Según litros vendidos']]) + (i ? `<p class="edn">${esc(aprende(i.id, D.b))}.</p>` : '') : ''}</div>
+    <div class="edc v"><h4>¿Qué productos lo usan?</h4><ul class="edl">${inv.productos.map(p=>{ const on = p.id in D.usa;
+      return `<li class="${on?'on':''}"><button type="button" class="edtog" data-usa="${esc(p.id)}" aria-pressed="${on}"><i>${on?'✓':''}</i><b>${esc(p.nombre)}</b><small>${p.litros>0 ? fmtL(p.litros) : cons && D.b==='litros' ? 'sin litros' : ''}</small></button>${on && !cons ? `<div class="eddet"><div class="edln"><span>Lleva</span>${stp(`data-qp="${esc(p.id)}"`, D.usa[p.id], u, 'Cantidad en '+p.nombre)}</div></div>` : ''}</li>`; }).join('') || '<li class="edn">Aún no tienes productos.</li>'}</ul></div>
+    <div class="edc u"><div class="edg">${inp('min',D.min,'Avisar cuando queden')}${inp('paq',D.paq,'Se compra de a')}</div></div>`;
+}
+const dibuja = () => { const y = B.scrollTop; B.className = 'shbody '+D.tipo; D.tipo==='prod' ? dibujaProd() : dibujaIns(); B.scrollTop = y; };
+function abrir(tipo, id){
+  if(tipo==='prod'){
+    const p = id && prod(id); if(!p) return;
+    const usa = {}; inv.insumos.forEach(i=>{ if(esConsumo(i) ? llevaEst(p,i.id) : p.uso[i.id]!==undefined) usa[i.id] = p.uso[i.id]!==undefined ? p.uso[i.id] : 1; });
+    D = {tipo, id, nombre:p.nombre, precio:p.precio||'', litros:p.litros||'', jugo:lnarP(p)||0, costoM:p.costo||'', usa, modo:{}, base:{}};
+  } else {
+    const i = id && insu(id);
+    const usa = {}; if(i) inv.productos.forEach(p=>{ if(esConsumo(i) ? llevaEst(p,i.id) : p.uso[i.id]!==undefined) usa[p.id] = p.uso[i.id]!==undefined ? p.uso[i.id] : 1; });
+    D = {tipo, id:i ? i.id : '', nombre:i ? i.nombre : '', unidad:i ? unid(i) : 'pza', m:i && esConsumo(i) ? 'consumo' : 'fijo', b:i && i.base==='litros' && esConsumo(i) ? 'litros' : 'piezas', min:i && i.min>0 ? i.min : '', paq:i && i.paq>0 ? i.paq : '', hay:'', usa};
+  }
+  sh.querySelector('#edT').textContent = tipo==='prod' ? 'Producto' : D.id ? 'Insumo' : 'Nuevo insumo';
+  sh.querySelector('#edS').textContent = 'Nada cambia hasta que toques Guardar.';
+  sh.querySelector('#edF').innerHTML = `${D.id ? '<button type="button" class="eddel" data-del>Eliminar</button>' : ''}${tipo==='prod' ? '<button type="button" class="eddup" data-dup>Duplicar</button>' : ''}<button type="button" class="btn primary" data-ok>Guardar</button>`;
+  dibuja(); fsAbrir(sh); B.scrollTop = 0;
+}
+/* al cambiar la forma de cálculo de un insumo se ajustan todas las recetas que lo usan */
+function cambiaModo(i, modo){
+  if((esConsumo(i)?'consumo':'fijo')===modo) return;
+  i.modo = modo;
+  inv.productos.forEach(p=>{
+    p.uso = p.uso||{}; p.est = p.est||{};
+    if(modo==='consumo'){ if(p.uso[i.id]!==undefined){ p.est[i.id] = true; delete p.uso[i.id]; } }
+    else if(p.est[i.id]){ delete p.est[i.id]; p.uso[i.id] = 1; }
+  });
+}
+function ponUso(p, i, on, q){
+  p.uso = p.uso||{}; p.est = p.est||{}; delete p.uso[i.id]; delete p.est[i.id];
+  if(!on) return;
+  if(esConsumo(i)) p.est[i.id] = true; else p.uso[i.id] = n0(q)||1;
+}
+function guardar(){
+  const nombre = D.nombre.trim().slice(0,40), arr = D.tipo==='prod' ? inv.productos : inv.insumos;
+  if(!nombre){ toast('Escribe el nombre'); return false; }
+  if(arr.some(x=>x.id!==D.id && x.nombre.toLowerCase()===nombre.toLowerCase())){ toast('Ya tienes «'+nombre+'»'); return false; }
+  if(D.tipo==='prod'){
+    const p = prod(D.id); if(!p) return false;
+    if(!n0(D.precio)){ toast('Escribe el precio'); return false; }
+    const jugo = naranjaOn() ? n0(D.jugo) : null;
+    Object.assign(p, {nombre, precio:round2(n0(D.precio)), costo:n0(D.costoM), litros:Math.max(n0(D.litros), jugo||0)});
+    if(jugo!==null){ p.lnar = jugo; p.naranja = jugo>0; }
+    inv.insumos.forEach(i=>{ if(D.modo[i.id]) cambiaModo(i, D.modo[i.id]); if(D.base[i.id]) i.base = D.base[i.id]; ponUso(p, i, i.id in D.usa, D.usa[i.id]); });
+  } else {
+    let i = D.id && insu(D.id);
+    if(!i){
+      if(inv.insumos.length>=30){ toast('Máximo 30'); return false; }
+      i = {id:uid(), nombre, min:0, unidad:D.unidad, modo:'fijo', base:'piezas'}; inv.insumos.push(i);
+      if(D.hay!=='' && parseFloat(D.hay)>=0) inv.ledger.push({id:uid(), fecha:hoy(), ins:i.id, delta:parseFloat(D.hay), tipo:'conteo', costo:0, nota:'', antes:0});
+    }
+    Object.assign(i, {nombre, unidad:D.unidad, min:n0(D.min), paq:n0(D.paq)});
+    cambiaModo(i, D.m); if(D.m==='consumo') i.base = D.b;
+    inv.productos.forEach(p=>ponUso(p, i, p.id in D.usa, D.usa[p.id]));
+  }
+  saveInv(); return true;
+}
+const cerrar = () => { fsCerrar(sh); D = null; };
+sh.addEventListener('input', e=>{
+  const t = e.target, d = t.dataset; if(!D) return;
+  if(d.k) D[d.k] = t.value; else if(d.q) D.usa[d.q] = t.value; else if(d.qp) D.usa[d.qp] = t.value; else return;
+  if(D.tipo==='prod') resumen();
+});
+sh.addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.hasAttribute('data-nn')){ e.preventDefault(); sh.querySelector('[data-crear]').click(); } });
+sh.addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b || !D) return;
+  const d = b.dataset;
+  if(b.hasAttribute('data-sx')){ D = null; return; }
+  if(d.st){ const x = b.parentElement.querySelector('input'); x.value = Math.max(0, Math.round((n0(x.value) + d.st*d.p)*1000)/1000); x.dispatchEvent(new Event('input',{bubbles:true})); return; }
+  if(d.tog){ if(d.tog in D.usa) delete D.usa[d.tog]; else D.usa[d.tog] = 1; dibuja(); return; }
+  if(d.usa){ if(d.usa in D.usa) delete D.usa[d.usa]; else D.usa[d.usa] = 1; dibuja(); return; }
+  if(d.seg){ if(d.id){ (d.seg==='modo' ? D.modo : D.base)[d.id] = d.v; } else D[d.seg] = d.v; dibuja(); return; }
+  if(b.hasAttribute('data-crear')){
+    const n = sh.querySelector('[data-nn]').value.trim().slice(0,40);
+    if(!n){ toast('Escribe el nombre del insumo'); return; }
+    let i = inv.insumos.find(x=>x.nombre.toLowerCase()===n.toLowerCase());
+    if(!i){ if(inv.insumos.length>=30){ toast('Máximo 30'); return; } i = {id:uid(), nombre:n, min:0, unidad:'pza', modo:'fijo', base:'piezas'}; inv.insumos.push(i); saveInv(); refresh(); toast('Insumo agregado: '+n); }
+    D.usa[i.id] = 1; dibuja(); return;
+  }
+  if(b.hasAttribute('data-ok')){ if(guardar()){ cerrar(); refresh(); toast('Guardado'); } return; }
+  if(b.hasAttribute('data-dup')){
+    if(inv.productos.length>=30){ toast('Máximo 30'); return; }
+    if(!guardar()) return;
+    const p = JSON.parse(JSON.stringify(prod(D.id))); p.id = uid();
+    let n = 2; while(inv.productos.some(x=>x.nombre.toLowerCase()===(p.nombre+' '+n).toLowerCase())) n++; p.nombre = (p.nombre+' '+n).slice(0,40);
+    inv.productos.splice(inv.productos.findIndex(x=>x.id===D.id)+1, 0, p); saveInv(); refresh(); abrir('prod', p.id); toast('Copia creada: cambia lo que sea distinto'); return;
+  }
+  if(b.hasAttribute('data-del')){
+    const x = D.tipo==='prod' ? prod(D.id) : insu(D.id); if(!x) return;
+    if(!sure('ed:'+x.id, 'Eliminar «'+x.nombre+'».')) return;
+    if(D.tipo==='prod') inv.productos = inv.productos.filter(p=>p!==x);
+    else { inv.insumos = inv.insumos.filter(i=>i!==x); inv.productos.forEach(p=>{ delete p.uso[x.id]; if(p.est) delete p.est[x.id]; }); (inv.gastos||[]).forEach(g=>{ if(g.ins===x.id){ g.ins=''; g.cant=0; } }); inv.ledger = inv.ledger.filter(l=>l.ins!==x.id); }
+    saveInv(); cerrar(); refresh(); toast('Eliminado');
+  }
+});
+/* las listas de «Mi negocio» abren este editor en lugar del que se desplegaba dentro */
+document.addEventListener('click', e=>{
+  const h = e.target.closest('.it[data-it="prod"] > .ith');
+  if(h){ e.stopPropagation(); e.preventDefault(); abrir('prod', h.parentElement.dataset.id); return; }
+  const ed = e.target.closest('[data-editar]');
+  if(ed){ e.stopPropagation(); e.preventDefault(); abrir('ins', ed.closest('.it').dataset.id); return; }
+  if(e.target.closest('[data-nuevoins]')){ e.stopPropagation(); e.preventDefault(); abrir('ins', ''); }
+}, true);
+window.editor = {abrir};
+})();
+</script>
+<script>
+/* v161: en pantalla ancha los ajustes se acomodan en columnas; en celular vuelven a sus pestañas */
+(function(){
+  const secs = ['apariencia','metas','datos','ayuda'].map(k=>document.querySelector('#v-aj .ajsec[data-s="'+k+'"]'));
+  if(secs.some(x=>!x)) return;
+  const casa = secs[0].parentElement, marcas = secs.map(x=>{ const m = document.createComment('aj'); x.before(m); return m; });
+  const cols = document.createElement('div'); cols.className = 'ajcols';
+  const col = [0,1,2].map(()=>{ const d = document.createElement('div'); d.className = 'ajcol'; cols.append(d); return d; });
+  const tit = ['Apariencia','Metas','Datos','Ayuda'].map(t=>{ const h = document.createElement('div'); h.className = 'ajColT'; h.textContent = t; return h; });
+  const caja = secs.map((x,i)=>{ const d = document.createElement('div'); d.append(tit[i]); return d; });
+  const ancho = matchMedia('(min-width:1000px)'), tres = matchMedia('(min-width:1360px)');
+  function acomoda(){
+    if(ancho.matches){
+      secs.forEach((x,i)=>caja[i].append(x));
+      const [a,m,d,y] = caja;
+      col[0].append(a); col[1].append(m, d);
+      (tres.matches ? col[2] : col[0]).append(y);
+      col[2].hidden = !tres.matches; casa.append(cols);
+      if(!$('v-aj').hidden) showAjSec(ajSec);
+    } else {
+      secs.forEach((x,i)=>marcas[i].after(x)); cols.remove(); showAjSec(ajSec);
+    }
+  }
+  ancho.addEventListener('change', acomoda); tres.addEventListener('change', acomoda); acomoda();
+})();
 </script>
 </body>
 </html>
