@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c04f00">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c04f00'/%3E%3Cpath d='M16 46V32M32 46V18M48 46V26' stroke='white' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Mi mostrador · dueño</title>
+<style>:root{--bg:#fff7f0;--card:#fff;--text:#221a14;--muted:#695c52;--line:#eddfd2;--accent:#c04f00;--soft:#ffeadb;--bad:#b3261e;--ok:#1d6b42}
+@media (prefers-color-scheme:dark){:root{--bg:#2b2d31;--card:#36393f;--text:#eceef1;--muted:#b7bcc4;--line:#4d5157;--accent:#ffb780;--soft:#4a3a2e;--bad:#f19088;--ok:#74d6a0}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{background:#c04f00;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:10px}
+header h1{font-size:18px;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:640px;margin:0 auto;padding:16px}
+h2{font-size:17px;margin:4px 0 10px}p{margin:0 0 10px}.note{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+input{width:100%;min-height:48px;padding:10px 14px;margin-bottom:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit}
+button{-webkit-appearance:none;appearance:none;touch-action:manipulation;font:inherit;cursor:pointer;min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:10px 18px}
+button.pri{background:#c04f00;border-color:#c04f00;color:#fff;font-weight:600}
+button.wide{width:100%;margin-bottom:8px}
+button.mini{min-height:40px;padding:6px 14px;font-size:14px}
+header button{background:rgba(255,255,255,.16);border:0;color:#fff;min-height:40px;padding:6px 14px;font-size:14px}
+button:disabled{opacity:.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.tile{border-radius:18px;min-height:96px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:10px;text-align:center;background:var(--soft);border-color:transparent;position:relative}
+.tile b{font-weight:600}.tile small{color:var(--muted)}
+.tile i{position:absolute;top:6px;right:8px;font-style:normal;background:#c04f00;color:#fff;border-radius:99px;min-width:26px;line-height:26px;font-size:14px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+.grow{flex:1;min-width:0}.row small{display:block;color:var(--muted)}
+.row b.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.off .grow,.off b.num{text-decoration:line-through;opacity:.6}
+.bad{color:var(--bad)}.ok{color:var(--ok)}
+#aviso{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:608px;margin:0 auto;background:#221a14;color:#fff;padding:12px 16px;border-radius:14px;z-index:9;text-align:center}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;padding:8px 4px;font-size:14px}.tabs button.on{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}.kpis .card{margin:0;padding:12px 8px;text-align:center}.kpis b{display:block;font-size:19px}.kpis small{color:var(--muted)}
+.cart{position:sticky;bottom:0;background:var(--bg);padding:10px 0 4px}
+.cart .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto}.pad button{min-height:64px;font-size:22px}
+.dots{font-size:30px;letter-spacing:10px;text-align:center;min-height:44px}
+</style></head><body>
+<header><h1 id="tit">Panel del dueño</h1><span id="vivo"></span><button id="salir" hidden>Salir</button></header>
+<main id="m"></main>
+<div id="aviso" hidden role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dinero = n => '$' + Number(n||0).toLocaleString('es-MX', {minimumFractionDigits:0, maximumFractionDigits:2});
+const hora = t => new Date(t).toLocaleTimeString('es-MX', {hour:'2-digit', minute:'2-digit'});
+const lee = k => { try{ return JSON.parse(localStorage.getItem(k)); }catch(_){ return null; } };
+const guarda = (k,v) => { try{ v===null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; }catch(_){ return false; } };
+let avisoT;
+function aviso(t){ const a = $('aviso'); a.textContent = t; a.hidden = false; clearTimeout(avisoT); avisoT = setTimeout(()=>{ a.hidden = true; }, 3500); }
+/* llamada al servidor. err.red = sin internet; err.msg = lo que dijo el servidor */
+async function pide(cfg, ruta, cuerpo, token){
+  let r;
+  try{ r = await fetch(cfg.u + ruta, {method:'POST', headers:{apikey:cfg.k, Authorization:'Bearer '+(token||cfg.k), 'Content-Type':'application/json'}, body:JSON.stringify(cuerpo||{})}); }
+  catch(_){ throw {red:true, msg:'Sin internet'}; }
+  const t = await r.text(); let j = null; try{ j = t ? JSON.parse(t) : null; }catch(_){}
+  if(!r.ok) throw {estado:r.status, red:r.status>=500, msg:(j && (j.message || j.msg || j.error_description)) || ('Error '+r.status)};
+  return j;
+}
+
+const K = {cfg:'mosd_cfg', ses:'mosd_ses'};
+let cfg = lee(K.cfg), ses = lee(K.ses), neg = null, datos = null, tab = 'hoy', edita = '', enlace = '', reloj = 0, firma = '';
+
+async function auth(ruta, cuerpo){
+  const j = await pide(cfg, '/auth/v1/'+ruta, cuerpo);
+  if(j && j.access_token){ ses = {a:j.access_token, r:j.refresh_token, x:Date.now()/1000+(j.expires_in||3600)}; guarda(K.ses, ses); }
+  return j;
+}
+async function rpc(f, b){
+  if(ses && ses.x - Date.now()/1000 < 60){
+    try{ await auth('token?grant_type=refresh_token', {refresh_token:ses.r}); }
+    catch(e){ if(!e.red){ cierra(); } throw e; }
+  }
+  return pide(cfg, '/rest/v1/rpc/'+f, b, ses && ses.a);
+}
+function cierra(){ ses = null; neg = null; datos = null; guarda(K.ses, null); clearInterval(reloj); arranca(); }
+
+async function arranca(){
+  $('salir').hidden = !ses; $('vivo').textContent = ''; $('tit').textContent = 'Panel del dueño';
+  if(!cfg) return vistaConfig();
+  if(!ses) return vistaEntrar();
+  try{
+    const l = await rpc('pos_mis_negocios');
+    if(!l.length) return vistaNegocio();
+    neg = l[0]; $('tit').textContent = neg.nombre;
+    await carga(true);
+    clearInterval(reloj); reloj = setInterval(()=>{ if(!document.hidden) carga(); }, 5000);
+  }catch(e){
+    if(e.estado===401) return cierra();
+    $('m').innerHTML = `<div class="card"><p>${esc(e.msg)}</p><p class="note">Si es la primera vez, revisa que ya hayas corrido el archivo base-de-datos.sql.</p><button class="pri wide" id="re">Reintentar</button><button class="wide" id="cf">Cambiar conexión</button></div>`;
+    $('re').onclick = arranca; $('cf').onclick = vistaConfig;
+  }
+}
+function vistaConfig(){
+  $('m').innerHTML = `<div class="card"><h2>Conectar con Supabase</h2><p class="note">En tu proyecto: Settings → API. Usa la clave «anon» (pública), nunca la «service_role».</p>
+    <input id="u" placeholder="URL del proyecto (https://….supabase.co)" value="${esc(cfg&&cfg.u||'')}" autocomplete="off"><input id="k" placeholder="Clave anon" value="${esc(cfg&&cfg.k||'')}" autocomplete="off"><button class="pri wide" id="ok">Guardar</button></div>`;
+  $('ok').onclick = () => {
+    const u = $('u').value.trim().replace(/\/+$/,''), k = $('k').value.trim();
+    if(!/^https?:\/\//.test(u) || !k) return aviso('Faltan datos.');
+    try{ const rol = JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role; if(rol==='service_role') return aviso('Esa es la clave secreta. Usa la «anon».'); }catch(_){}
+    if(/^sb_secret_/.test(k)) return aviso('Esa es la clave secreta. Usa la pública.');
+    cfg = {u,k}; guarda(K.cfg, cfg); ses = null; guarda(K.ses, null); arranca();
+  };
+}
+function vistaEntrar(){
+  $('m').innerHTML = `<div class="card"><h2>Entrar como dueño</h2><input id="co" type="email" placeholder="Correo" autocomplete="email"><input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password">
+    <button class="pri wide" id="in">Entrar</button><button class="wide" id="alta">Crear cuenta nueva</button><button class="wide" id="cf">Cambiar conexión</button></div>`;
+  const va = async (ruta) => {
+    const email = $('co').value.trim(), password = $('pw').value; if(!email || password.length<6) return aviso('Correo y contraseña (mínimo 6).');
+    try{ const j = await auth(ruta, {email, password}); if(j && j.access_token) arranca(); else aviso('Revisa tu correo para confirmar la cuenta y luego entra.'); }
+    catch(e){ aviso(e.msg); }
+  };
+  $('in').onclick = () => va('token?grant_type=password'); $('alta').onclick = () => va('signup'); $('cf').onclick = vistaConfig;
+}
+function vistaNegocio(){
+  $('m').innerHTML = `<div class="card"><h2>¿Cómo se llama tu negocio?</h2><input id="nn" maxlength="60" placeholder="Nombre"><button class="pri wide" id="ok">Crear</button></div>`;
+  $('ok').onclick = async () => { const n = $('nn').value.trim(); if(!n) return aviso('Escribe el nombre.'); try{ await rpc('pos_crear_negocio', {p_nombre:n}); arranca(); }catch(e){ aviso(e.msg); } };
+}
+const hoy0 = () => { const d = new Date(); d.setHours(0,0,0,0); return d.toISOString(); };
+async function carga(forzar){
+  if(!neg) return;
+  try{
+    const d = await rpc('pos_panel', {p_negocio:neg.id, p_desde:hoy0()});
+    datos = d; $('vivo').textContent = '● En vivo';
+    const f = JSON.stringify(d);
+    /* no redibuja si nada cambió ni mientras estás escribiendo */
+    if(forzar || (f!==firma && (tab==='hoy' || tab==='cortes'))){ firma = f; pinta(); }
+  }catch(e){ if(e.estado===401) return cierra(); $('vivo').textContent = '○ Sin conexión'; if(forzar) aviso(e.msg); }
+}
+function pinta(){
+  const d = datos; if(!d) return;
+  let h = `<div class="tabs">${[['hoy','Hoy'],['cortes','Cortes'],['productos','Productos'],['equipo','Equipo']].map(([k,n])=>`<button data-t="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div>`;
+  if(tab==='hoy'){
+    const v = d.ventas.filter(x=>!x.anulada), s = p => v.filter(x=>!p||x.pago===p).reduce((a,x)=>a+x.total,0), an = d.ventas.length-v.length;
+    h += `<div class="kpis"><div class="card"><small>Vendido hoy</small><b>${dinero(s())}</b></div><div class="card"><small>Efectivo</small><b>${dinero(s('efectivo'))}</b></div><div class="card"><small>Tarjeta</small><b>${dinero(s('tarjeta'))}</b></div></div>
+      ${an?`<p class="bad">${an} ${an===1?'venta anulada':'ventas anuladas'} hoy</p>`:''}
+      <div class="card">${d.ventas.map(x=>`<div class="row${x.anulada?' off':''}"><div class="grow">${esc(x.que)}<small>${hora(x.hecha)} · ${esc(x.quien)} · ${esc(x.pago)}${x.anulada?' · anulada'+(x.motivo?': '+esc(x.motivo):''):''}</small></div><b class="num">${dinero(x.total)}</b></div>`).join('') || '<p class="note">Todavía no hay ventas hoy.</p>'}</div>`;
+  }else if(tab==='cortes'){
+    h += `<div class="card">${d.turnos.map(t=>{
+      const dif = t.cerrado ? Math.round((t.contado-t.esperado)*100)/100 : null;
+      const dia = new Date(t.abierto).toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'});
+      return `<div class="row"><div class="grow"><b>${esc(t.quien)}</b><small>${dia} · ${hora(t.abierto)}${t.cerrado?' a '+hora(t.cerrado):' · en turno'}</small><small>${t.cerrado?`Debía haber ${dinero(t.esperado)} · contó ${dinero(t.contado)}`:`Empezó con ${dinero(t.fondo)} · lleva ${dinero(t.efectivo)} en efectivo`}</small>${t.tarde?`<small class="bad">${t.tarde} ventas llegaron después del corte</small>`:''}</div>
+        ${dif===null?'':`<b class="num ${dif<0?'bad':'ok'}">${dif===0?'Cuadra':dif<0?'Faltan '+dinero(-dif):'Sobran '+dinero(dif)}</b>`}</div>`;
+    }).join('') || '<p class="note">Aún no hay turnos.</p>'}</div>`;
+  }else if(tab==='productos'){
+    const p = d.productos.find(x=>x.id===edita);
+    h += `<div class="card"><h2>${p?'Editar producto':'Nuevo producto'}</h2><input id="pn" placeholder="Nombre" maxlength="60" value="${esc(p?p.nombre:'')}"><input id="pp" type="number" inputmode="decimal" min="0" step="any" placeholder="Precio" value="${p?p.precio:''}">
+      <button class="pri wide" id="pg">${p?'Guardar':'Agregar'}</button>${p?`<button class="wide" id="pa">${p.activo?'Dejar de vender':'Volver a vender'}</button><button class="wide" id="px">Cancelar</button>`:''}</div>
+      <div class="card">${d.productos.map(x=>`<div class="row${x.activo?'':' off'}"><div class="grow">${esc(x.nombre)}</div><b class="num">${dinero(x.precio)}</b><button class="mini" data-ed="${x.id}">Editar</button></div>`).join('') || '<p class="note">Agrega lo que vendes.</p>'}</div>`;
+  }else{
+    const e = d.empleados.find(x=>x.id===edita);
+    h += `<div class="card"><h2>${e?'Editar persona':'Nueva persona'}</h2><input id="en" placeholder="Nombre" maxlength="40" value="${esc(e?e.nombre:'')}"><input id="ep" type="number" inputmode="numeric" placeholder="${e?'PIN nuevo (vacío = no cambia)':'PIN de 4 números'}">
+      <button class="pri wide" id="eg">${e?'Guardar':'Agregar'}</button>${e?`<button class="wide" id="ea">${e.activo?'Quitar acceso':'Devolver acceso'}</button><button class="wide" id="ex">Cancelar</button>`:''}</div>
+      <div class="card">${d.empleados.map(x=>`<div class="row${x.activo?'':' off'}"><div class="grow">${esc(x.nombre)}</div><button class="mini" data-ed="${x.id}">Editar</button></div>`).join('') || '<p class="note">Agrega a quien va a vender.</p>'}</div>
+      <div class="card"><h2>Conectar un teléfono</h2><p class="note">Crea un enlace y ábrelo (o pégalo) en el teléfono del mostrador. Sirve una sola vez y dura 15 minutos.</p><button class="pri wide" id="inv">Crear enlace</button>
+      ${enlace?`<input id="en2" readonly value="${esc(enlace)}"><button class="wide" id="cop">Copiar</button>`:''}
+      ${d.dispositivos.map(x=>`<div class="row"><div class="grow">${esc(x.nombre)}<small>Conectado el ${new Date(x.creado).toLocaleDateString('es-MX')}</small></div><button class="mini" data-des="${x.id}">Desconectar</button></div>`).join('')}</div>`;
+  }
+  $('m').innerHTML = h;
+  const on = (id,f) => { if($(id)) $(id).onclick = f; };
+  const hace = async (f,b) => { try{ await rpc(f,b); edita = ''; await carga(true); aviso('Guardado'); }catch(e){ aviso(e.msg); } };
+  $('m').querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; edita = ''; enlace = ''; pinta(); });
+  $('m').querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { edita = b.dataset.ed; pinta(); scrollTo(0,0); });
+  $('m').querySelectorAll('[data-des]').forEach(b => b.onclick = () => { if(confirm('¿Desconectar ese teléfono? Las ventas que no haya enviado ya no llegarán.')) hace('pos_desvincular', {p_negocio:neg.id, p_dispositivo:b.dataset.des}); });
+  const prod = activo => { const n = $('pn').value.trim(), v = $('pp').value; if(!n || v==='' || +v<0) return aviso('Nombre y precio.'); hace('pos_producto', {p_negocio:neg.id, p_id:edita||null, p_nombre:n, p_precio:+v, p_activo:activo}); };
+  const pa = d.productos.find(x=>x.id===edita);
+  on('pg', ()=>prod(pa?pa.activo:true)); on('pa', ()=>prod(!pa.activo)); on('px', ()=>{ edita=''; pinta(); });
+  const em = d.empleados.find(x=>x.id===edita);
+  const persona = activo => { const n = $('en').value.trim(), p = $('ep').value; if(!n) return aviso('Falta el nombre.'); if((!em || p) && !/^\d{4}$/.test(p)) return aviso('El PIN son 4 números.'); hace('pos_empleado', {p_negocio:neg.id, p_id:edita||null, p_nombre:n, p_pin:p, p_activo:activo}); };
+  on('eg', ()=>persona(em?em.activo:true)); on('ea', ()=>persona(!em.activo)); on('ex', ()=>{ edita=''; pinta(); });
+  on('inv', async ()=>{
+    try{
+      const c = await rpc('pos_crear_codigo', {p_negocio:neg.id});
+      const v = btoa(JSON.stringify({u:cfg.u, k:cfg.k, c})).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+      enlace = new URL('empleado.html', location.href).href.split('#')[0] + '#v=' + v; pinta();
+    }catch(e){ aviso(e.msg); }
+  });
+  on('cop', async ()=>{ try{ await navigator.clipboard.writeText(enlace); aviso('Enlace copiado'); }catch(_){ $('en2').select(); aviso('Selecciónalo y cópialo.'); } });
+}
+$('salir').onclick = cierra;
+arranca();
+</script></body></html>

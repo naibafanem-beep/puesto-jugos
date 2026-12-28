@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c04f00">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c04f00'/%3E%3Cpath d='M14 26h36l-3 24H17zM24 26v-6a8 8 0 0 1 16 0v6' fill='none' stroke='white' stroke-width='5'/%3E%3C/svg%3E">
+<title>Mostrador</title>
+<style>:root{--bg:#fff7f0;--card:#fff;--text:#221a14;--muted:#695c52;--line:#eddfd2;--accent:#c04f00;--soft:#ffeadb;--bad:#b3261e;--ok:#1d6b42}
+@media (prefers-color-scheme:dark){:root{--bg:#2b2d31;--card:#36393f;--text:#eceef1;--muted:#b7bcc4;--line:#4d5157;--accent:#ffb780;--soft:#4a3a2e;--bad:#f19088;--ok:#74d6a0}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{background:#c04f00;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:10px}
+header h1{font-size:18px;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:640px;margin:0 auto;padding:16px}
+h2{font-size:17px;margin:4px 0 10px}p{margin:0 0 10px}.note{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+input{width:100%;min-height:48px;padding:10px 14px;margin-bottom:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit}
+button{-webkit-appearance:none;appearance:none;touch-action:manipulation;font:inherit;cursor:pointer;min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:10px 18px}
+button.pri{background:#c04f00;border-color:#c04f00;color:#fff;font-weight:600}
+button.wide{width:100%;margin-bottom:8px}
+button.mini{min-height:40px;padding:6px 14px;font-size:14px}
+header button{background:rgba(255,255,255,.16);border:0;color:#fff;min-height:40px;padding:6px 14px;font-size:14px}
+button:disabled{opacity:.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.tile{border-radius:18px;min-height:96px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:10px;text-align:center;background:var(--soft);border-color:transparent;position:relative}
+.tile b{font-weight:600}.tile small{color:var(--muted)}
+.tile i{position:absolute;top:6px;right:8px;font-style:normal;background:#c04f00;color:#fff;border-radius:99px;min-width:26px;line-height:26px;font-size:14px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+.grow{flex:1;min-width:0}.row small{display:block;color:var(--muted)}
+.row b.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.off .grow,.off b.num{text-decoration:line-through;opacity:.6}
+.bad{color:var(--bad)}.ok{color:var(--ok)}
+#aviso{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:608px;margin:0 auto;background:#221a14;color:#fff;padding:12px 16px;border-radius:14px;z-index:9;text-align:center}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;padding:8px 4px;font-size:14px}.tabs button.on{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}.kpis .card{margin:0;padding:12px 8px;text-align:center}.kpis b{display:block;font-size:19px}.kpis small{color:var(--muted)}
+.cart{position:sticky;bottom:0;background:var(--bg);padding:10px 0 4px}
+.cart .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto}.pad button{min-height:64px;font-size:22px}
+.dots{font-size:30px;letter-spacing:10px;text-align:center;min-height:44px}
+</style></head><body>
+<header><h1 id="tit">Mostrador</h1><span id="pend"></span><button id="salir" hidden>Salir</button></header>
+<main id="m"></main>
+<div id="aviso" hidden role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dinero = n => '$' + Number(n||0).toLocaleString('es-MX', {minimumFractionDigits:0, maximumFractionDigits:2});
+const hora = t => new Date(t).toLocaleTimeString('es-MX', {hour:'2-digit', minute:'2-digit'});
+const lee = k => { try{ return JSON.parse(localStorage.getItem(k)); }catch(_){ return null; } };
+const guarda = (k,v) => { try{ v===null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; }catch(_){ return false; } };
+let avisoT;
+function aviso(t){ const a = $('aviso'); a.textContent = t; a.hidden = false; clearTimeout(avisoT); avisoT = setTimeout(()=>{ a.hidden = true; }, 3500); }
+/* llamada al servidor. err.red = sin internet; err.msg = lo que dijo el servidor */
+async function pide(cfg, ruta, cuerpo, token){
+  let r;
+  try{ r = await fetch(cfg.u + ruta, {method:'POST', headers:{apikey:cfg.k, Authorization:'Bearer '+(token||cfg.k), 'Content-Type':'application/json'}, body:JSON.stringify(cuerpo||{})}); }
+  catch(_){ throw {red:true, msg:'Sin internet'}; }
+  const t = await r.text(); let j = null; try{ j = t ? JSON.parse(t) : null; }catch(_){}
+  if(!r.ok) throw {estado:r.status, red:r.status>=500, msg:(j && (j.message || j.msg || j.error_description)) || ('Error '+r.status)};
+  return j;
+}
+
+const K = {cfg:'mos_cfg', yo:'mos_yo', cache:'mos_cache', cola:'mos_cola'};
+let cfg = lee(K.cfg), yo = lee(K.yo), est = null, carro = {}, vista = '', enviando = null;
+const cola = () => lee(K.cola) || [];
+const rpc = (f, b) => pide(cfg, '/rest/v1/rpc/'+f, b);
+
+/* enlace de invitación: #v=<datos> */
+function leeEnlace(t){
+  try{ const m = String(t).match(/[#&]v=([A-Za-z0-9_-]+)/); const d = JSON.parse(atob((m?m[1]:String(t).trim()).replace(/-/g,'+').replace(/_/g,'/'))); return d.u && d.k && d.c ? d : null; }catch(_){ return null; }
+}
+async function vincular(d){
+  if(cola().length){ aviso('Hay ventas sin enviar en este teléfono. Envíalas antes de cambiar de negocio.'); return arranca(); }
+  const nuevo = {u:d.u.replace(/\/+$/,''), k:d.k};
+  try{
+    const r = await pide(nuevo, '/rest/v1/rpc/pos_vincular', {p_codigo:d.c, p_nombre:/iPhone|iPad/.test(navigator.userAgent)?'iPhone':/Android/.test(navigator.userAgent)?'Android':'Computadora'});
+    if(!r.ok){ aviso(r.error); return arranca(); }
+    cfg = {...nuevo, d:r.dispositivo, negocio:r.negocio};
+    if(!guarda(K.cfg, cfg)) aviso('Este navegador no deja guardar datos (¿ventana privada?).');
+    guarda(K.yo, null); guarda(K.cache, null); yo = null;
+    aviso('Teléfono conectado a '+r.negocio);
+  }catch(e){ aviso(e.red ? 'Necesitas internet para conectar el teléfono.' : e.msg); }
+  arranca();
+}
+
+function pintaPend(){ const n = cola().length; $('pend').textContent = n ? n+' sin enviar' : ''; }
+
+async function arranca(){
+  pintaPend(); carro = {};
+  $('tit').textContent = (cfg && cfg.negocio) || 'Mostrador';
+  $('salir').hidden = !yo;
+  if(!cfg) return vistaEnlace();
+  if(!yo) return vistaGente();
+  await carga(); envia();
+}
+function vistaEnlace(){
+  vista = 'enlace';
+  $('m').innerHTML = `<div class="card"><h2>Conectar este teléfono</h2><p class="note">Pide a tu encargado el enlace de invitación y pégalo aquí.</p>
+    <input id="enl" placeholder="Pega el enlace" autocomplete="off"><button class="pri wide" id="con">Conectar</button></div>`;
+  $('con').onclick = () => { const d = leeEnlace($('enl').value); d ? vincular(d) : aviso('Ese enlace no está completo.'); };
+}
+async function vistaGente(){
+  vista = 'gente';
+  $('m').innerHTML = '<p class="note">Cargando…</p>';
+  let g;
+  try{ g = await rpc('pos_gente', {p_dispositivo:cfg.d}); }
+  catch(e){
+    if(e.msg==='dispositivo') return desconectado();
+    $('m').innerHTML = `<div class="card"><p>${e.red?'Para entrar necesitas internet.':esc(e.msg)}</p><button class="pri wide" id="re">Reintentar</button></div>`; $('re').onclick = arranca; return;
+  }
+  if(vista!=='gente') return;
+  $('m').innerHTML = `<h2>¿Quién eres?</h2><div class="grid">${g.map(p=>`<button class="tile" data-e="${esc(p.id)}" data-n="${esc(p.nombre)}"><b>${esc(p.nombre)}</b></button>`).join('')}</div>${g.length?'':'<p class="note">Todavía no hay personas dadas de alta.</p>'}`;
+  $('m').querySelectorAll('[data-e]').forEach(b => b.onclick = () => vistaPin(b.dataset.e, b.dataset.n));
+}
+function desconectado(){
+  guarda(K.yo, null); yo = null; $('salir').hidden = true;
+  $('m').innerHTML = `<div class="card"><p>Este teléfono ya no está conectado al negocio. Pide un enlace nuevo.</p>${cola().length?`<p class="bad">Quedan ${cola().length} ventas sin enviar en este teléfono. Avisa a tu encargado.</p>`:''}<button class="pri wide" id="otro">Pegar enlace nuevo</button></div>`;
+  $('otro').onclick = vistaEnlace;
+}
+function vistaPin(id, nombre){
+  vista = 'pin'; let pin = '', ocupado = false;
+  $('m').innerHTML = `<h2 style="text-align:center">${esc(nombre)}: tu PIN</h2><div class="dots" id="dots"></div><div class="pad">${[1,2,3,4,5,6,7,8,9,'‹',0,'⌫'].map(x=>`<button data-k="${x}"${x==='‹'?' aria-label="Regresar"':''}>${x}</button>`).join('')}</div>`;
+  $('m').querySelectorAll('[data-k]').forEach(b => b.onclick = async () => {
+    const k = b.dataset.k; if(ocupado) return;
+    if(k==='‹') return arranca();
+    if(k==='⌫') pin = pin.slice(0,-1); else if(pin.length<4) pin += k;
+    $('dots').textContent = '•'.repeat(pin.length);
+    if(pin.length<4) return;
+    ocupado = true;
+    try{
+      const r = await rpc('pos_entrar', {p_dispositivo:cfg.d, p_empleado:id, p_pin:pin});
+      if(r.ok){ yo = {s:r.sesion, id, nombre:r.nombre}; guarda(K.yo, yo); return arranca(); }
+      aviso(r.error);
+    }catch(e){ if(e.msg==='dispositivo') return desconectado(); aviso(e.msg); }
+    ocupado = false; pin = ''; if($('dots')) $('dots').textContent = '';
+  });
+}
+
+async function carga(){
+  const c = lee(K.cache);
+  if(c && c.id===yo.id){ est = c.est; pinta(); } else $('m').innerHTML = '<p class="note">Cargando…</p>';
+  const quien = yo;
+  try{
+    const e = await rpc('pos_estado', {p_sesion:yo.s});
+    if(yo!==quien) return;
+    est = e; guarda(K.cache, {id:yo.id, est}); if(vista!=='corte') pinta();
+  }catch(e){
+    if(e.msg==='sesion') return fuera();
+    if(!est || !c || c.id!==yo.id){ $('m').innerHTML = `<div class="card"><p>${e.red?'Sin internet.':esc(e.msg)}</p><button class="pri wide" id="re">Reintentar</button></div>`; $('re').onclick = arranca; }
+  }
+}
+function fuera(){ guarda(K.yo, null); yo = null; est = null; aviso('Vuelve a escribir tu PIN.'); arranca(); }
+
+function pinta(){
+  if(!yo || !est) return;
+  if(!est.turno){
+    vista = 'abrir';
+    $('m').innerHTML = `<div class="card"><h2>Hola, ${esc(yo.nombre)}</h2><p class="note">¿Con cuánto efectivo empiezas la caja?</p><input id="fondo" type="number" inputmode="decimal" min="0" step="any" placeholder="0"><button class="pri wide" id="abrir">Abrir turno</button></div>`;
+    $('abrir').onclick = async () => {
+      const v = $('fondo').value; if(v==='' || +v<0) return aviso('Escribe la cantidad (puede ser 0).');
+      $('abrir').disabled = true;
+      try{ const r = await rpc('pos_abrir', {p_sesion:yo.s, p_fondo:+v}); if(!r.ok) aviso(r.error); await carga(); }
+      catch(e){ if(e.msg==='sesion') return fuera(); aviso(e.red?'Para abrir el turno necesitas internet.':e.msg); }
+      if($('abrir')) $('abrir').disabled = false;
+    };
+    return;
+  }
+  vista = 'vender';
+  const P = est.productos, sel = P.filter(p=>carro[p.id]), total = sel.reduce((a,p)=>a+p.precio*carro[p.id],0);
+  const mias = cola().filter(x=>x.turno===est.turno.id);
+  const ult = mias.map(x=>({...x, espera:true})).reverse().concat(est.ultimas.filter(u=>!mias.some(x=>x.id===u.id))).slice(0,3);
+  $('m').innerHTML = `<div class="grid">${P.map(p=>`<button class="tile" data-p="${esc(p.id)}">${carro[p.id]?`<i>${carro[p.id]}</i>`:''}<b>${esc(p.nombre)}</b><small>${dinero(p.precio)}</small></button>`).join('')}</div>
+    ${P.length?'':'<p class="note">Todavía no hay productos. Pídele a tu encargado que los agregue.</p>'}
+    <div class="cart">${sel.length?`<div class="row"><div class="grow">${sel.map(p=>carro[p.id]+'× '+esc(p.nombre)).join(', ')}</div><b class="num">${dinero(total)}</b><button class="mini" id="vacia">Borrar</button></div>
+      <div class="two"><button class="pri" data-pago="efectivo">Efectivo</button><button class="pri" data-pago="tarjeta">Tarjeta</button></div>`:''}</div>
+    ${ult.length?`<div class="card" style="margin-top:12px"><h2>Últimas ventas</h2>${ult.map(u=>`<div class="row${u.anulada?' off':''}"><div class="grow">${esc(u.que)}<small>${hora(u.hecha)} · ${esc(u.pago)}${u.espera?' · sin enviar':''}${u.anulada?' · anulada':''}${u.error?' · <span class="bad">'+esc(u.error)+'</span>':''}</small></div><b class="num">${dinero(u.total)}</b>${!u.anulada&&!u.espera?`<button class="mini" data-anula="${esc(u.id)}">Anular</button>`:''}</div>`).join('')}</div>`:''}
+    <button class="wide" id="corte" style="margin-top:8px">Cerrar turno</button>`;
+  $('m').querySelectorAll('[data-p]').forEach(b => b.onclick = () => { carro[b.dataset.p] = Math.min(999,(carro[b.dataset.p]||0)+1); pinta(); });
+  if($('vacia')) $('vacia').onclick = () => { carro = {}; pinta(); };
+  $('m').querySelectorAll('[data-pago]').forEach(b => b.onclick = () => vende(b.dataset.pago, sel, total));
+  $('m').querySelectorAll('[data-anula]').forEach(b => b.onclick = async () => {
+    const motivo = prompt('¿Por qué se anula esta venta?'); if(motivo===null) return;
+    try{ const r = await rpc('pos_anular', {p_sesion:yo.s, p_venta:b.dataset.anula, p_motivo:motivo}); aviso(r.ok?'Venta anulada':r.error); await carga(); }
+    catch(e){ if(e.msg==='sesion') return fuera(); aviso(e.red?'Para anular necesitas internet.':e.msg); }
+  });
+  $('corte').onclick = vistaCorte;
+}
+function uuid(){ if(crypto.randomUUID) return crypto.randomUUID(); const b = crypto.getRandomValues(new Uint8Array(16)); b[6]=b[6]&15|64; b[8]=b[8]&63|128; const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join(''); return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20); }
+/* primero se guarda en el teléfono y después se envía: así no se pierde si no hay señal */
+function vende(pago, sel, total){
+  if(!sel.length) return;
+  const v = {id:uuid(), s:yo.s, emp:yo.id, turno:est.turno.id, pago, total, hecha:new Date().toISOString(), cosas:sel.map(p=>({p:p.id, n:carro[p.id]})), que:sel.map(p=>carro[p.id]+'× '+p.nombre).join(', ')};
+  if(!guarda(K.cola, cola().concat(v))) return aviso('No se pudo guardar la venta en este teléfono.');
+  carro = {}; aviso('Venta de '+dinero(total)+' guardada'); pintaPend(); pinta(); envia();
+}
+function envia(){
+  if(enviando) return enviando;
+  enviando = (async () => {
+    let hubo = false;
+    for(const v of cola()){
+      /* si esa persona volvió a entrar, se usa su sesión nueva */
+      const s = yo && yo.id===v.emp ? yo.s : v.s;
+      try{
+        const r = await pide(cfg, '/rest/v1/rpc/pos_vender', {p_sesion:s, p_id:v.id, p_turno:v.turno, p_cosas:v.cosas, p_pago:v.pago, p_hecha:v.hecha});
+        if(r.ok){ guarda(K.cola, cola().filter(x=>x.id!==v.id)); hubo = true; }
+        else guarda(K.cola, cola().map(x=>x.id===v.id?{...x, error:r.error}:x));
+      }catch(e){ if(e.red) break; guarda(K.cola, cola().map(x=>x.id===v.id?{...x, error:e.msg==='sesion'?'entra otra vez con tu PIN':e.msg}:x)); }
+    }
+    pintaPend();
+    return hubo;
+  })().then(async hubo => { enviando = null; if(hubo && yo && vista==='vender') await carga(); });
+  return enviando;
+}
+function vistaCorte(){
+  vista = 'corte';
+  $('m').innerHTML = `<div class="card"><h2>Cerrar turno</h2><p class="note">Cuenta todo el efectivo que hay en la caja, incluido con lo que empezaste.</p><input id="contado" type="number" inputmode="decimal" min="0" step="any" placeholder="Efectivo contado"><button class="pri wide" id="cerrar">Entregar corte</button><button class="wide" id="volver">Seguir vendiendo</button></div>`;
+  $('volver').onclick = pinta;
+  $('cerrar').onclick = async () => {
+    const v = $('contado').value; if(v==='' || +v<0) return aviso('Escribe cuánto contaste.');
+    if(!confirm('¿Cerrar el turno con '+dinero(+v)+' contados? Ya no se puede cambiar.')) return;
+    $('cerrar').disabled = true;
+    await envia();
+    if(cola().some(x=>x.turno===est.turno.id)){ aviso('Hay ventas sin enviar. Conéctate a internet antes de cerrar.'); $('cerrar').disabled = false; return; }
+    try{
+      const r = await rpc('pos_cerrar', {p_sesion:yo.s, p_turno:est.turno.id, p_contado:+v});
+      if(!r.ok){ aviso(r.error); return carga().then(pinta); }
+      await rpc('pos_salir', {p_sesion:yo.s}).catch(()=>{});
+      guarda(K.yo, null); guarda(K.cache, null); yo = null; est = null; aviso('Corte entregado. ¡Gracias!'); arranca();
+    }catch(e){ if(e.msg==='sesion') return fuera(); aviso(e.red?'Para cerrar el turno necesitas internet.':e.msg); if($('cerrar')) $('cerrar').disabled = false; }
+  };
+}
+$('salir').onclick = async () => {
+  await envia();
+  if(cola().some(x=>x.emp===yo.id) && !confirm('Tienes ventas sin enviar. Se quedan guardadas y se envían después. ¿Salir?')) return;
+  if(!cola().some(x=>x.emp===yo.id)) rpc('pos_salir', {p_sesion:yo.s}).catch(()=>{});
+  guarda(K.yo, null); yo = null; est = null; arranca();
+};
+addEventListener('online', ()=>{ if(cfg) envia(); });
+setInterval(()=>{ if(cfg && cola().length) envia(); }, 8000);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && yo && vista==='vender'){ envia(); carga(); } });
+(function(){ const d = leeEnlace(location.hash); if(location.hash){ history.replaceState(null,'',location.pathname+location.search); } d ? vincular(d) : arranca(); })();
+addEventListener('hashchange', ()=>{ const d = leeEnlace(location.hash); if(d){ history.replaceState(null,'',location.pathname+location.search); vincular(d); } });
+</script></body></html>
