@@ -2982,7 +2982,7 @@
 <div class="toast" id="toast" hidden></div>
 <div class="sbm" id="novM" hidden role="dialog" aria-modal="true" aria-labelledby="novT"><div class="sbc">
   <h3 id="novT">Novedades</h3>
-  <ul class="novl"><li><b>Cuentas a tu manera</b><span>En Mi negocio: agrega, renombra o quita cuentas.</span></li><li><b>Deudas con proveedores</b><span>Anota lo que te fían, abona y ve cuándo vence.</span></li><li><b>Tarjeta al cobrar</b><span>En la calculadora está junto a los billetes.</span></li></ul>
+  <ul class="novl"><li><b>Historial en cuentas y proveedores</b><span>Por día, con × para deshacer.</span></li><li><b>Cuentas a tu manera</b><span>En Mi negocio: agrega, renombra o quita cuentas.</span></li><li><b>Deudas con proveedores</b><span>Anota lo que te fían, abona y ve cuándo vence.</span></li><li><b>Tarjeta al cobrar</b><span>En la calculadora está junto a los billetes.</span></li></ul>
   <div class="novf"><button type="button" class="btn" id="novWiz">Ver Mi negocio</button><button type="button" class="btn primary" id="novOk">Entendido</button></div>
 </div></div>
 <div class="sbm" id="tplM" hidden role="dialog" aria-labelledby="tplT">
@@ -3300,11 +3300,12 @@ function cleanCtas(o){
   const d = o.def || {}, def = {venta:okIn(d.venta)?d.venta:base, otro:okIn(d.otro)?d.otro:base, cobro:okIn(d.cobro)?d.cobro:base, gasto:ok(d.gasto)?d.gasto:base, tarjeta:okIn(d.tarjeta)?d.tarjeta:bco};
   const mapa = m => { const r = {}; if(m && typeof m==='object') Object.keys(m).slice(0,80).forEach(k=>{ if(ok(m[k])) r[k] = m[k]; }); return r; };
   const tr = (Array.isArray(o.tr) ? o.tr : []).filter(t=>t && ok(t.de) && ok(t.a) && t.de!==t.a && +t.monto>0).slice(-600).map(t=>({id:String(t.id||'').slice(0,40), fecha:String(t.fecha||'').slice(0,10), de:t.de, a:t.a, monto:num(t.monto), nota:String(t.nota||'').slice(0,40)}));
-  return {on:o.on===true, list, def, gasto:mapa(o.gasto), cat:mapa(o.cat), tr};
+  const ajs = (Array.isArray(o.aj) ? o.aj : []).filter(x=>x && ok(x.cta) && num(x.delta)).slice(-300).map(x=>({id:String(x.id||'').slice(0,40), fecha:String(x.fecha||'').slice(0,10), cta:x.cta, delta:num(x.delta)}));
+  return {on:o.on===true, list, def, gasto:mapa(o.gasto), cat:mapa(o.cat), tr, aj:ajs};
 }
 function cleanProvs(a){
   const num = v => Number.isFinite(+v) && +v>0 ? Math.round(+v*100)/100 : 0;
-  return (Array.isArray(a) ? a : []).filter(p=>p && typeof p.id==='string' && p.id).slice(0,40).map(p=>({id:p.id.slice(0,40), nombre:String(p.nombre||'Proveedor').slice(0,30), ini:num(p.ini), vence:/^\d{4}-\d{2}-\d{2}$/.test(p.vence) ? p.vence : '',
+  return (Array.isArray(a) ? a : []).filter(p=>p && typeof p.id==='string' && p.id).slice(0,40).map(p=>({id:p.id.slice(0,40), nombre:String(p.nombre||'Proveedor').slice(0,30), ini:num(p.ini), alta:/^\d{4}-\d{2}-\d{2}$/.test(p.alta) ? p.alta : '', vence:/^\d{4}-\d{2}-\d{2}$/.test(p.vence) ? p.vence : '',
     pagos:(Array.isArray(p.pagos) ? p.pagos : []).filter(x=>x && +x.monto>0).slice(-400).map(x=>({id:String(x.id||'').slice(0,40), fecha:String(x.fecha||'').slice(0,10), cta:String(x.cta||'').slice(0,16), monto:num(x.monto)}))}));
 }
 const provDe = id => (aj.provs||[]).find(p=>p.id===id);
@@ -3346,6 +3347,7 @@ function ctaSaldo(id){
   let s = ctaDe(id).ini;
   rows.forEach(r=>{ if(r.cta===id && !(r.fiado && !r.cobro)) s += ctaEfecto(r); });
   aj.ctas.tr.forEach(t=>{ if(t.a===id) s += t.monto; if(t.de===id) s -= t.monto; });
+  (aj.ctas.aj||[]).forEach(x=>{ if(x.cta===id) s += x.delta; });
   (aj.provs||[]).forEach(p=>p.pagos.forEach(x=>{ if(x.cta===id) s -= x.monto; }));
   return Math.round(s*100)/100;
 }
@@ -7134,7 +7136,7 @@ VIEWS.insumos = renderInsumos;
 $('cmpDias').addEventListener('change', pinta);
 ver(V); refresh();
 })();
-const NOV = 'v166';
+const NOV = 'v167';
 function novVer(forzar){
   let visto = ''; try{ visto = localStorage.getItem('puesto_jugos_novedades')||''; }catch(_){}
   if(!forzar && (visto===NOV || !$('tplM').hidden || $('wizM').classList.contains('open') || wizPend())) return;
@@ -7171,7 +7173,7 @@ function diagDatos(){
   ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
   ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
   ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
-  ok('Versión', true, 'v166 · '+new Date().toLocaleString('es-MX'));
+  ok('Versión', true, 'v167 · '+new Date().toLocaleString('es-MX'));
   return R;
 }
 function diagAbrir(){
@@ -7547,6 +7549,11 @@ window.editor = {abrir};
 .mvs li small{display:block;color:var(--muted);font-size:.7rem}
 .mvs .x{flex:none}
 #dinero .lnk{border:0;background:none;color:var(--muted);font-size:.78rem;text-decoration:underline;padding:10px 4px 2px}
+.hsh{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:10px;padding:10px 4px 4px;border:0;border-top:1px solid var(--line) !important;background:none;text-align:left;font-weight:700;font-size:.86rem}
+.hsh span{color:var(--muted);font-weight:500;font-size:.78rem}
+.hst .chs{margin:6px 0 4px}
+.hst table{width:100%;border-collapse:collapse}
+.hst td.num{text-align:right;white-space:nowrap}
 .ctsheet{margin:0 0 8px}
 .ctsheet p{margin:0 0 6px;font-size:.74rem;color:var(--muted);font-weight:600}
 .ctsheet * + p{margin-top:8px}
@@ -7559,7 +7566,8 @@ window.editor = {abrir};
   document.querySelector('#v-insumos .mnguia').after(host);
   const BC = host.firstChild, BP = host.lastChild;
   /* estado de cada bloque: qué está abierto y lo que se va escribiendo */
-  let U = {v:'', d:{}, mas:false}, P = {v:'', d:{}, mas:false};
+  let U = {v:'', d:{}}, P = {v:'', d:{}};
+  const HU = {on:false, f:'todo', dias:null, n:20}, HP = {on:false, f:'todo', dias:null, n:20};
   const C = () => aj.ctas;
   const signo = n => (n<0 ? '−' : '')+money(Math.abs(n));
   const num = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : NaN; };
@@ -7571,16 +7579,59 @@ window.editor = {abrir};
   const tiposChips = sel => '<div class="chs">'+TIPOS.map(([v,t])=>chip('data-tipo',v,t,v===sel)).join('')+'</div>';
   const colores = sel => '<div class="chs">'+[0,1,2,3,4,5,6,7].map(i=>'<button type="button" class="col k'+i+(i===sel?' on':'')+'" data-col="'+i+'" aria-label="Color '+(i+1)+'"></button>').join('')+'</div>';
   const nuevoId = () => 'c'+uid().replace(/[^a-z0-9]/gi,'').toLowerCase().slice(-10);
-  const lista = (li, S) => '<ul class="mvs">'+li.slice(0, S.mas ? 60 : 4).map(x=>'<li><span>'+esc(x.txt)+'<small>'+(x.f ? fechaCorta(x.f) : '')+'</small></span><b class="'+x.cl+'">'+x.m+'</b>'+(x.del ? '<button type="button" class="x" data-del2="'+esc(x.del)+'" aria-label="Quitar">×</button>' : '')+'</li>').join('')+'</ul>'+(li.length>4 ? '<button type="button" class="lnk" data-mas>'+(S.mas ? 'Ver menos' : 'Ver más')+'</button>' : '');
+  /* historial con la misma forma que «Movimientos»: un renglón por día */
+  function historial(H, titulo, L, filtros){
+    let h = '<button type="button" class="hsh" data-hist aria-expanded="'+H.on+'"><b>'+(H.on?'▾':'▸')+' Historial'+(titulo ? ' · '+esc(titulo) : '')+'</b><span>'+L.length+' '+pl(L.length,'registro','registros')+'</span></button>';
+    if(!H.on) return h;
+    const F = L.filter(x=>H.f==='todo' || x.tipo===H.f).sort((a,b)=>b.f.localeCompare(a.f) || b.t-a.t), dias = [], por = {};
+    F.forEach(x=>{ if(!por[x.f]){ por[x.f] = []; dias.push(x.f); } por[x.f].push(x); });
+    if(H.dias===null) H.dias = new Set(dias.slice(0,1));
+    h += '<div class="hst"><div class="chs">'+filtros.map(([v,t])=>chip('data-hf',v,t,H.f===v)).join('')+'</div>';
+    if(!F.length) return h+'<p class="empty">Sin registros todavía.</p></div>';
+    h += '<div class="scroll"><table><tbody>'+dias.slice(0,H.n).map(f=>{
+      const ab = H.dias.has(f), net = r2(por[f].reduce((a,x)=>a+x.net,0));
+      const cab = '<tr class="dayrow'+(ab?' open':'')+'" data-day="'+f+'" tabindex="0" role="button" aria-expanded="'+ab+'"><td class="wrap"><span class="chev" aria-hidden="true">'+(ab?'▾':'▸')+'</span><b>'+(f ? cap(parseD(f).toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'})) : 'Antes')+'</b><div class="sub">'+por[f].length+' '+pl(por[f].length,'registro','registros')+'</div></td><td class="num" colspan="2"><b>'+(net ? (net<0?'−':'+')+money(Math.abs(net)) : '')+'</b></td></tr>';
+      return ab ? cab + por[f].map(x=>'<tr class="det"><td class="wrap">'+esc(x.txt)+(x.sub ? '<div class="sub">'+esc(x.sub)+'</div>' : '')+'</td><td class="num '+x.cl+'">'+x.m+'</td><td class="num"><button type="button" class="x" data-undo="'+esc(x.del)+'" title="Deshacer" aria-label="Deshacer '+esc(x.txt)+'">×</button></td></tr>').join('') : cab;
+    }).join('')+'</tbody></table></div>';
+    if(dias.length>H.n) h += '<button type="button" class="lnk" data-hmas>Ver más días</button>';
+    return h+'</div>';
+  }
+  /* toques dentro del historial; devuelve true si ya se atendió */
+  function toqueHist(e, H, pinta){
+    const b = e.target.closest('[data-hist],[data-hf],[data-hmas],tr.dayrow,[data-undo]'); if(!b) return false;
+    const d = b.dataset;
+    if(d.hist!==undefined) H.on = !H.on;
+    else if(d.hf!==undefined){ H.f = d.hf; H.dias = null; }
+    else if(d.hmas!==undefined) H.n += 20;
+    else if(d.day!==undefined){ H.dias.has(d.day) ? H.dias.delete(d.day) : H.dias.add(d.day); }
+    else if(d.undo!==undefined){ deshacer(d.undo); return true; }
+    pinta(); return true;
+  }
+  function deshacer(k){
+    const t = k[0], id = k.slice(2);
+    if(t==='r'){ delRow(id); return; }
+    if(t==='i'){ const p = provDe(id), m = p.ini; p.ini = 0; guarda(); toast('Saldo anterior quitado', ()=>{ p.ini = m; guarda(); }); return; }
+    if(t==='a'){ const p = aj.provs.find(p=>p.pagos.some(x=>x.id===id)); if(!p) return; const x = p.pagos.find(x=>x.id===id); p.pagos = p.pagos.filter(y=>y!==x); guarda(); toast('Abono deshecho', ()=>{ p.pagos.push(x); guarda(); }); return; }
+    const campo = t==='t' ? 'tr' : 'aj', x = C()[campo].find(y=>y.id===id); if(!x) return;
+    C()[campo] = C()[campo].filter(y=>y!==x); guarda(); toast(t==='t' ? 'Traspaso deshecho' : 'Corrección deshecha', ()=>{ C()[campo].push(x); guarda(); });
+  }
 
   /* ================= CUENTAS ================= */
+  /* id vacío = todas las cuentas */
   function movs(id){
-    const L = [];
-    rows.forEach(r=>{ if(r.cta===id && !(r.fiado && !r.cobro) && Math.abs(r.monto-(r.pre||0))>0.004){ const m = ctaEfecto(r); L.push({f:r.fiado ? r.cobro : r.fecha, t:r.t||0, txt:rowLine(r).label, v:m}); } });
-    C().tr.forEach(t=>{ if(t.de!==id && t.a!==id) return; const ent = t.a===id; L.push({f:t.fecha, t:0, txt:(ent ? 'Desde ' : 'Hacia ')+ctaDe(ent ? t.de : t.a).nombre, v:ent ? t.monto : -t.monto, del:'t:'+t.id}); });
-    aj.provs.forEach(p=>p.pagos.forEach(x=>{ if(x.cta===id) L.push({f:x.fecha, t:0, txt:'Abono a '+p.nombre, v:-x.monto}); }));
-    return L.sort((a,b)=>b.f.localeCompare(a.f) || b.t-a.t).map(x=>Object.assign(x, {m:(x.v<0?'−':'+')+money(Math.abs(x.v)), cl:x.v<0?'neg':'pos'}));
+    const L = [], nom = c => ctaDe(c) ? ctaDe(c).nombre : '';
+    const pon = (f, t, txt, sub, v, tipo, del, neutro) => L.push({f, t, txt, sub, net:neutro ? 0 : v, m:(neutro ? '' : v<0 ? '−' : '+')+money(Math.abs(v)), cl:neutro ? '' : v<0 ? 'neg' : 'pos', tipo:tipo || (v<0 ? 'sal' : 'ent'), del});
+    rows.forEach(r=>{ if(r.cta && (!id || r.cta===id) && !(r.fiado && !r.cobro) && Math.abs(r.monto-(r.pre||0))>0.004) pon(r.fiado ? r.cobro : r.fecha, r.t||0, rowLine(r).label, id ? '' : nom(r.cta), ctaEfecto(r), '', 'r:'+r.id); });
+    C().tr.forEach(t=>{
+      if(!id) pon(t.fecha, 0, nom(t.de)+' → '+nom(t.a), 'traspaso', t.monto, 'tra', 't:'+t.id, true);
+      else if(t.de===id || t.a===id){ const ent = t.a===id; pon(t.fecha, 0, (ent ? 'Desde ' : 'Hacia ')+nom(ent ? t.de : t.a), 'traspaso', ent ? t.monto : -t.monto, 'tra', 't:'+t.id); }
+    });
+    C().aj.forEach(x=>{ if(!id || x.cta===id) pon(x.fecha, 0, 'Corrección de saldo', id ? '' : nom(x.cta), x.delta, '', 'j:'+x.id); });
+    aj.provs.forEach(p=>p.pagos.forEach(x=>{ if(x.cta && (!id || x.cta===id)) pon(x.fecha, 0, 'Abono a '+p.nombre, id ? '' : nom(x.cta), -x.monto, '', 'a:'+x.id); }));
+    return L;
   }
+  const FIL_C = [['todo','Todo'],['ent','Entradas'],['sal','Salidas'],['tra','Traspasos']];
+  const FIL_P = [['todo','Todo'],['com','Compras'],['abo','Abonos']];
   function inicioFilas(){
     if(!U.d.filas) U.d.filas = cleanCtas(aj.ctas || {}).list.map(c=>({id:c.id, nombre:c.nombre, tipo:c.tipo, color:c.color, monto:''}));
     return U.d.filas;
@@ -7612,13 +7663,14 @@ window.editor = {abrir};
         + '<p>Usar para</p><div class="chs">'+(cr ? '' : chip('data-regla','venta','Ventas',C().def.venta===c.id)+chip('data-regla','tarjeta','Pagos con tarjeta',C().def.tarjeta===c.id))+chip('data-regla','gasto','Gastos',C().def.gasto===c.id)+(cr ? '' : chip('data-regla','cobro','Fiado cobrado',C().def.cobro===c.id))+'</div>'
         + (inv.gastos.length ? '<p>Gastos frecuentes que salen de aquí</p><div class="chs">'+inv.gastos.map(g=>chip('data-gf',g.id,g.nombre,C().gasto[g.id]===c.id)).join('')+'</div>' : '')
         + '<p>'+(cr ? '¿Cuánto debes en realidad?' : '¿Cuánto hay en realidad?')+'</p><div class="fl">'+inp(U,'real',String(Math.abs(s)),'n')+'<button type="button" class="b" data-okreal>Corregir</button></div>';
-      const L = movs(c.id); if(L.length) h += '<p>Movimientos</p>'+lista(L,U);
       if(d.borrar){
         const otras = C().list.filter(x=>x.id!==c.id);
         h += '<p>Su saldo y movimientos pasan a:</p><div class="chs">'+otras.map(x=>chip('data-hacia',x.id,x.nombre,false)).join('')+chip('data-nobor','1','Cancelar',false)+'</div>';
       } else if(C().list.length>1) h += '<button type="button" class="lnk" data-borrar>Eliminar cuenta</button>';
       h += '</div>';
     }
+    const sel = ctaDe(U.v);
+    h += historial(HU, sel ? sel.nombre : '', movs(sel ? sel.id : ''), FIL_C);
     BC.innerHTML = h;
   }
   function empezar(){
@@ -7635,6 +7687,7 @@ window.editor = {abrir};
     const destino = ctaDe(a);
     destino.ini = r2(destino.ini + c.ini);
     rs.forEach(r=>r.cta = a);
+    C().aj.forEach(x=>{ if(x.cta===de) x.cta = a; });
     C().tr.forEach(t=>{ if(t.de===de) t.de = a; if(t.a===de) t.a = a; });
     aj.provs.forEach(p=>p.pagos.forEach(x=>{ if(x.cta===de) x.cta = a; }));
     C().list = C().list.filter(x=>x.id!==de);
@@ -7668,14 +7721,22 @@ window.editor = {abrir};
         if(ctaOn()) h += '<p>Sale de</p><div class="chs">'+C().list.map(c=>chip('data-de',c.id,c.nombre,c.id===d.de)).join('')+'</div>';
         h += '<button type="button" class="b pri gua" data-okabonar>Registrar abono</button>';
       }
-      const M = rows.filter(r=>r.prov===p.id).map(r=>({f:r.fecha, t:r.t||0, txt:r.desc||r.cat, m:'+'+money(r.monto), cl:'neg', del:'r:'+r.id}))
-        .concat(p.pagos.map(x=>({f:x.fecha, t:1, txt:'Abono'+(x.cta && ctaOn() && ctaDe(x.cta) ? ' · '+ctaDe(x.cta).nombre : ''), m:'−'+money(x.monto), cl:'pos', del:'a:'+x.id})))
-        .sort((a,b)=>b.f.localeCompare(a.f) || b.t-a.t);
-      if(p.ini) M.push({f:'', txt:'Saldo anterior', m:'+'+money(p.ini), cl:'neg'});
-      if(M.length) h += '<p>Historial</p>'+lista(M,P);
-      h += '<p>Nombre</p><div class="fl"><input data-nom maxlength="30" value="'+esc(p.nombre)+'" aria-label="Nombre"></div>'+(Math.abs(s)<0.005 ? '<button type="button" class="lnk" data-borrar>Eliminar proveedor</button>' : '')+'</div>';
+      h += '<p>Nombre</p><div class="fl"><input data-nom maxlength="30" value="'+esc(p.nombre)+'" aria-label="Nombre"></div>'+(d.borrar ? '<p>Todavía le debes '+money(s)+'. ¿Qué hago con sus compras?</p><div class="chs">'+chip('data-todofuera','1','Fue un error: borrar todo',false)+chip('data-guardar','1','Dejarlas como gastos pagados',false)+chip('data-nobor','1','Cancelar',false)+'</div>' : '<button type="button" class="lnk" data-borrar>Eliminar proveedor</button>')+'</div>';
     }
+    const sel = provDe(P.v);
+    if(L.length) h += historial(HP, sel ? sel.nombre : '', histProv(sel ? sel.id : ''), FIL_P);
     BP.innerHTML = h;
+  }
+  function histProv(id){
+    const L = [];
+    aj.provs.forEach(p=>{
+      if(id && p.id!==id) return;
+      const quien = id ? '' : p.nombre;
+      rows.forEach(r=>{ if(r.prov===p.id) L.push({f:r.fecha, t:r.t||0, txt:r.desc||r.cat, sub:quien, net:r.monto, m:'+'+money(r.monto), cl:'neg', tipo:'com', del:'r:'+r.id}); });
+      p.pagos.forEach(x=>L.push({f:x.fecha, t:1, txt:'Abono', sub:[quien, x.cta && ctaOn() && ctaDe(x.cta) ? ctaDe(x.cta).nombre : ''].filter(Boolean).join(' · '), net:-x.monto, m:'−'+money(x.monto), cl:'pos', tipo:'abo', del:'a:'+x.id}));
+      if(p.ini) L.push({f:p.alta, t:-1, txt:'Saldo anterior', sub:quien, net:p.ini, m:'+'+money(p.ini), cl:'neg', tipo:'com', del:'i:'+p.id});
+    });
+    return L;
   }
   function dibuja(){
     const a = document.activeElement, escribe = x => x.contains(a) && a.tagName==='INPUT';
@@ -7699,6 +7760,7 @@ window.editor = {abrir};
     }
   });
   BC.addEventListener('click', e=>{
+    if(toqueHist(e, HU, dibujaCtas)) return;
     const b = e.target.closest('button'); if(!b) return; suelta();
     const has = k => b.dataset[k]!==undefined, v = k => b.dataset[k], d = U.d;
     if(has('ini')){ U = {v:'inicio', d:{}}; }
@@ -7706,7 +7768,7 @@ window.editor = {abrir};
     else if(has('quita')){ inicioFilas().splice(+v('quita'),1); }
     else if(has('otra')){ const L = inicioFilas(); if(L.length<12) L.push({id:nuevoId(), nombre:'', tipo:'efectivo', color:L.length%8, monto:''}); }
     else if(has('empezar')){ empezar(); return; }
-    else if(has('c')){ U = {v:U.v===v('c') ? '' : v('c'), d:{}}; }
+    else if(has('c')){ U = {v:U.v===v('c') ? '' : v('c'), d:{}}; HU.on = !!U.v; HU.f = 'todo'; HU.dias = null; }
     else if(has('nueva')){ U = {v:U.v==='nueva' ? '' : 'nueva', d:{tipo:'efectivo'}}; }
     else if(has('mover')){ const de = ctaAlguna(); U = U.v==='mover' ? {v:'', d:{}} : {v:'mover', d:{de, a:(C().list.find(c=>c.id!==de)||{}).id}}; }
     else if(has('de')){ d.de = v('de'); if(d.a===d.de) d.a = (C().list.find(c=>c.id!==d.de)||{}).id; }
@@ -7731,10 +7793,9 @@ window.editor = {abrir};
     else if(has('gf')){ const g = v('gf'); if(C().gasto[g]===U.v) delete C().gasto[g]; else C().gasto[g] = U.v; guarda(); return; }
     else if(has('okreal')){
       const n = num(d.real); if(!Number.isFinite(n)){ toast('Escribe la cantidad'); return; }
-      const c = ctaDe(U.v), s = ctaSaldo(c.id); c.ini = r2(c.ini + (c.tipo==='credito' ? -n : n) - s); d.real = ''; guarda(); toast('Saldo corregido'); return;
+      const c = ctaDe(U.v), s = ctaSaldo(c.id); const delta = r2((c.tipo==='credito' ? -n : n) - s); d.real = ''; if(!delta){ toast('El saldo ya es ese'); return; }
+      const x = {id:uid(), fecha:hoy(), cta:c.id, delta}; C().aj.push(x); HU.on = true; HU.dias = null; guarda(); toast('Saldo corregido', ()=>{ C().aj = C().aj.filter(y=>y.id!==x.id); guarda(); }); return;
     }
-    else if(has('mas')){ U.mas = !U.mas; }
-    else if(has('del2')){ const id = v('del2').slice(2), t = C().tr.find(x=>x.id===id); if(!t) return; C().tr = C().tr.filter(x=>x!==t); guarda(); toast('Traspaso quitado', ()=>{ C().tr.push(t); guarda(); }); return; }
     else if(has('borrar')){ d.borrar = true; }
     else if(has('nobor')){ d.borrar = false; }
     else if(has('hacia')){
@@ -7744,13 +7805,14 @@ window.editor = {abrir};
     dibujaCtas();
   });
   BP.addEventListener('click', e=>{
+    if(toqueHist(e, HP, dibujaProvs)) return;
     const b = e.target.closest('button'); if(!b) return; suelta();
     const has = k => b.dataset[k]!==undefined, v = k => b.dataset[k], d = P.d;
     if(has('nuevo')){ P = {v:P.v==='nuevo' ? '' : 'nuevo', d:{}}; }
-    else if(has('p')){ P = {v:P.v===v('p') ? '' : v('p'), d:{}}; }
+    else if(has('p')){ P = {v:P.v===v('p') ? '' : v('p'), d:{}}; HP.on = !!P.v; HP.f = 'todo'; HP.dias = null; }
     else if(has('oknuevo')){
       const nom = (d.nombre||'').trim(); if(!nom){ toast('Escribe el nombre'); return; }
-      const id = uid(); aj.provs.push({id, nombre:nom.slice(0,30), ini:Math.max(0, r2(num(d.ini)||0)), vence:'', pagos:[]}); P = {v:id, d:{}}; guarda(); toast('Proveedor agregado'); return;
+      const id = uid(); aj.provs.push({id, nombre:nom.slice(0,30), ini:Math.max(0, r2(num(d.ini)||0)), alta:hoy(), vence:'', pagos:[]}); P = {v:id, d:{}}; guarda(); toast('Proveedor agregado', ()=>{ aj.provs = aj.provs.filter(y=>y.id!==id); if(P.v===id) P = {v:'', d:{}}; guarda(); }); return;
     }
     else if(has('acc')){ const de = ctaOn() ? ctaViva(C().def.gasto) || ctaAlguna() : ''; P.d = d.acc===v('acc') ? {} : {acc:v('acc'), de, vence:provDe(P.v).vence}; }
     else if(has('ins')){ d.ins = d.ins===v('ins') ? '' : v('ins'); }
@@ -7776,14 +7838,15 @@ window.editor = {abrir};
       if(provDeuda(p)<=0.004) p.vence = '';
       guarda(); toast('Abono de '+money(m)+' a '+p.nombre, ()=>{ p.pagos = p.pagos.filter(y=>y.id!==x.id); guarda(); }); return;
     }
-    else if(has('mas')){ P.mas = !P.mas; }
-    else if(has('del2')){
-      const [k,id] = [v('del2')[0], v('del2').slice(2)], p = provDe(P.v);
-      if(k==='a'){ const x = p.pagos.find(y=>y.id===id); p.pagos = p.pagos.filter(y=>y!==x); guarda(); toast('Abono quitado', ()=>{ p.pagos.push(x); guarda(); }); }
-      else delRow(id);
-      return;
+    else if(has('nobor')){ d.borrar = false; }
+    else if(has('borrar') && provDeuda(provDe(P.v))>0.004){ d.borrar = true; }
+    else if(has('todofuera')){
+      const p = provDe(P.v), antes = aj.provs.slice(), rs = rows.filter(r=>r.prov===p.id), ids = rs.map(r=>r.lid).filter(Boolean), ls = inv.ledger.filter(l=>ids.includes(l.id));
+      rows = rows.filter(r=>!rs.includes(r)); inv.ledger = inv.ledger.filter(l=>!ls.includes(l));
+      aj.provs = aj.provs.filter(y=>y!==p); P = {v:'', d:{}}; saveInv(); saveRows(); guarda();
+      toast('Borrado '+p.nombre+' y sus compras', ()=>{ aj.provs = antes; rows.push(...rs); inv.ledger.push(...ls); saveInv(); saveRows(); guarda(); }); return;
     }
-    else if(has('borrar')){
+    else if(has('borrar') || has('guardar')){
       const p = provDe(P.v), antes = aj.provs.slice(), rs = rows.filter(r=>r.prov===p.id);
       /* lo ya pagado queda como gasto normal */
       rs.forEach(r=>{ delete r.prov; if(ctaOn()) r.pre = r.monto; });
