@@ -2657,7 +2657,7 @@
 <div class="toast" id="toast" hidden></div>
 <div class="sbm" id="novM" hidden role="dialog" aria-modal="true" aria-labelledby="novT"><div class="sbc">
   <h3 id="novT">Novedades</h3>
-  <ul class="novl"><li><b>Tu equipo en tu app</b><span>En Mi negocio: agrega personas y conecta su teléfono.</span></li><li><b>Se anota solo</b><span>Sus ventas, merma y conteos entran a tus cuentas.</span></li></ul>
+  <ul class="novl"><li><b>Calculadora más pareja</b><span>Tarjeta y los billetes ahora se alinean con las teclas.</span></li></ul>
   <div class="novf"><button type="button" class="btn" id="novWiz">Ver Mi negocio</button><button type="button" class="btn primary" id="novOk">Entendido</button></div>
 </div></div>
 <div class="sbm" id="tplM" hidden role="dialog" aria-labelledby="tplT">
@@ -6818,7 +6818,7 @@ VIEWS.insumos = renderInsumos;
 $('cmpDias').addEventListener('change', pinta);
 ver(V); refresh();
 })();
-const NOV = 'v169';
+const NOV = 'v170';
 function novVer(forzar){
   let visto = ''; try{ visto = localStorage.getItem('mos_emp_novedades')||''; }catch(_){}
   if(!forzar && (visto===NOV || !$('tplM').hidden || $('wizM').classList.contains('open') || wizPend())) return;
@@ -6855,7 +6855,7 @@ function diagDatos(){
   ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
   ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
   ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
-  ok('Versión', true, 'v169 · '+new Date().toLocaleString('es-MX'));
+  ok('Versión', true, 'v170 · '+new Date().toLocaleString('es-MX'));
   return R;
 }
 function diagAbrir(){
@@ -6899,7 +6899,7 @@ function ccRender(){
   $('kPay').textContent = '$'+ccPay; $('kRes').textContent = !hay ? 'Elige productos' : (dif>=0 ? 'Cambio '+pr(dif) : 'Faltan '+pr(-dif)); $('kRes').className = !hay ? 'hint' : (dif>=0 ? 'ok' : 'mal');
   $('kPayLine').firstElementChild.hidden = ctaSel.tar; if(ctaSel.tar){ $('kRes').textContent = 'Pago con tarjeta'; $('kRes').className = 'ok'; }
   const sug = []; [Math.ceil((tot+0.001)/50)*50, Math.ceil((tot+0.001)/100)*100, 20,50,100,200,500,1000].forEach(b=>{ if(b>tot && !sug.includes(b)) sug.push(b); });
-  sug.sort((a,b)=>a-b); const bills = hay && !ctaSel.tar ? sug.slice(0, $('calcM').clientWidth>=420 ? 4 : 3) : [];
+  sug.sort((a,b)=>a-b); const bills = hay && !ctaSel.tar ? sug.slice(0, 3) : [];
   $('ccChips').innerHTML = (hay && !ccF ? '<button type="button" class="ccchip tar'+(ctaSel.tar?' on':'')+'" data-tar aria-pressed="'+ctaSel.tar+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/></svg>Tarjeta</button>' : '') + bills.map(b=>`<button type="button" class="ccchip${pay===b?' on':''}" data-pg="${pay===b?'':b}" aria-pressed="${pay===b}">$${b}</button>`).join('');
   { const ft = $('ccFtog'); ft.classList.toggle('on', ccF); ft.setAttribute('aria-checked', ccF); }
   $('ccReg').disabled = !hay || (pay>0 && pay<tot && !ccF);
@@ -7568,6 +7568,11 @@ window.editor = {abrir};
 })();
 </script>
 <style>
+#calcM .kbills{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;overflow:visible;padding:0}
+#calcM .kbills .ccchip svg{width:15px;height:15px;flex:none}
+#calcM .kbills .ccchip{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:100%;min-width:0;height:34px;padding:0 4px;border:0;border-radius:10px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.07);font-size:.85rem}
+</style>
+<style>
 #tplM,#wizM,#diagM,nav#tabs,#v-hoy .mvh .dd,.tabact>.tbtn:not(#temaBtn):not(#empSalir),#ajBtn,#locBtn,#comoVoy,#cierreBox,#hoyAlerta,#welcome,#loginAviso,#novM,#sbM,#eqpHoy,
 #diaPrev,#diaNext,#calAbrir,#diaHoy,#v-hoy .vnav,#jorK,#jorAbrio,#privBtn,#ccFtog,#tilesNota,#hoyFiltro,#v-cal,#sheetGasto,#sheetFiado,#tiles .tcount,#tiles .rb[data-d="-1"],#v-hoy .hoyside{display:none !important}
 #jorPill{pointer-events:none}
@@ -7596,6 +7601,8 @@ body.sininv #qGrid .qbtn:not(.v){visibility:hidden}
 #v-hoy ~ * .rb.ok,.fsheet .rb.ok{background:var(--accent) !important;color:var(--on-accent) !important;border:0 !important;display:grid;place-items:center}
 #nombreLocal{pointer-events:none}
 body{padding-bottom:env(safe-area-inset-bottom) !important}
+.tile.mtile .tctl button.rb.ok::before,.tile.mtile .tctl button.rb.ok::after{content:none !important}
+.tile.mtile .tctl button.rb.ok{background:var(--accent) !important;color:var(--on-accent) !important}
 </style>
 <script>
 /* App del empleado: es la misma app del dueño, recortada. Aquí solo va el acceso, el envío y lo que cambia. */
