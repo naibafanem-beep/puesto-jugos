@@ -2296,7 +2296,7 @@
     </details>
 
     </div>
-    <div class="blk" id="dHist"><div class="bh"><h3>Historial</h3></div><ul class="list" id="insHist"></ul></div>
+    <div class="blk" id="dHist"><div class="bh"><h3>Historial</h3></div><div id="insHist"></div></div>
     </div>
     <aside class="calpane regpane" id="v-inv" aria-label="Rendimiento y compras">
       <div class="blk c-venta secth" id="insRinde"><div class="bh"><h3>¿Cuánto rinde lo que tengo?</h3></div><div id="rendOut"></div></div>
@@ -2656,7 +2656,7 @@
 <div class="toast" id="toast" hidden></div>
 <div class="sbm" id="novM" hidden role="dialog" aria-modal="true" aria-labelledby="novT"><div class="sbc">
   <h3 id="novT">Novedades</h3>
-  <ul class="novl"><li><b>Calculadora más pareja</b><span>Tarjeta y los billetes ahora se alinean con las teclas.</span></li></ul>
+  <ul class="novl"><li><b>Borrar coincide en las dos apps</b><span>Si borras una venta del equipo, también se quita de su teléfono y de su corte.</span></li></ul>
   <div class="novf"><button type="button" class="btn" id="novWiz">Ver Mi negocio</button><button type="button" class="btn primary" id="novOk">Entendido</button></div>
 </div></div>
 <div class="sbm" id="tplM" hidden role="dialog" aria-labelledby="tplT">
@@ -2958,7 +2958,7 @@ aj.ctas = cleanCtas(_ajSaved.ctas);
 aj.provs = cleanProvs(_ajSaved.provs);
 function cleanPos(o){
   if(!o || typeof o.neg!=='string' || !o.neg) return null;
-  return {neg:o.neg.slice(0,40), desde:typeof o.desde==='string' ? o.desde.slice(0,40) : '1970-01-01T00:00:00Z', vistos:(o.vistos && typeof o.vistos==='object') ? o.vistos : {},
+  return {neg:o.neg.slice(0,40), desde:typeof o.desde==='string' ? o.desde.slice(0,40) : '1970-01-01T00:00:00Z', vistos:(o.vistos && typeof o.vistos==='object') ? o.vistos : {}, quitar:(Array.isArray(o.quitar) ? o.quitar : []).filter(x=>typeof x==='string').slice(-200),
     pend:(Array.isArray(o.pend) ? o.pend : []).filter(x=>x && typeof x.id==='string' && isFecha(x.fecha) && +x.c>0).slice(-40).map(x=>({id:x.id.slice(0,40), fecha:x.fecha, c:+x.c, quien:String(x.quien||'').slice(0,30)}))};
 }
 aj.pos = cleanPos(_ajSaved.pos);
@@ -4312,6 +4312,75 @@ $('bCsv').addEventListener('click', ()=>{
   a.download = 'registro-'+hoy()+'.csv'; a.click(); URL.revokeObjectURL(a.href);
 });
 
+/* ================= HISTORIAL POR DÍA (igual que «Registro por día») ================= */
+const XSVG = '<svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+/* S: estado {f, q, ab, n}. cfg: {items, filtros, personas, dia(L)->texto a la derecha, resumen(L)->línea, csv} */
+function rdLista(S, cfg){ return cfg.items.filter(x=>(S.f==='todo' || x.tipo===S.f) && (!S.q || x.quien===S.q)).sort((a,b)=>b.f.localeCompare(a.f) || (b.t||0)-(a.t||0)); }
+function rdHTML(S, cfg){
+  const seg = (at, L, v)=>'<div class="seg full">'+L.map(([k,t])=>'<button type="button" '+at+'="'+esc(k)+'" class="'+(k===v?'on':'')+'" aria-pressed="'+(k===v)+'">'+esc(t)+'</button>').join('')+'</div>';
+  const F = rdLista(S, cfg), dias = [], por = {};
+  F.forEach(x=>{ if(!por[x.f]){ por[x.f] = []; dias.push(x.f); } por[x.f].push(x); });
+  if(S.ab===null && dias.length) S.ab = new Set(dias.slice(0,1));
+  let o = '<div class="regd">'+seg('data-rf', cfg.filtros, S.f)
+    + (cfg.personas && cfg.personas.length>1 ? seg('data-rp', [['','Todos']].concat(cfg.personas.map(p=>[p,p])), S.q) : '')
+    + '<div class="rdbar"><span class="muted">'+F.length+' '+pl(F.length,'registro','registros')+'</span>'+(F.length ? '<button type="button" class="btn small" data-rcsv>Exportar CSV</button>' : '')+'</div>';
+  if(!F.length) return o+'<p class="empty">Sin registros todavía.</p></div>';
+  o += '<table><tbody>'+dias.slice(0,S.n).map(f=>{
+    const L = por[f], ab = S.ab.has(f), d = f ? cap(parseD(f).toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'}).replace('.','')) : 'Antes';
+    let r = '<tr class="dayrow'+(ab?' open':'')+'" data-rd="'+f+'" tabindex="0" role="button" aria-expanded="'+ab+'"><td class="wrap"><span class="chev" aria-hidden="true">'+(ab?'▾':'▸')+'</span><b>'+d+'</b><span class="sub"> · '+L.length+' '+pl(L.length,'reg.','reg.')+'</span></td><td class="num" colspan="2">'+(cfg.dia ? cfg.dia(L) : '')+'</td></tr>';
+    if(!ab) return r;
+    const s = cfg.resumen ? cfg.resumen(L) : '';
+    return r + (s ? '<tr class="dsum"><td colspan="3" class="sub">'+esc(s)+'</td></tr>' : '')
+      + L.map(x=>'<tr class="det'+(x.off?' off':'')+'"><td class="wrap">'+esc(x.txt)+(x.sub ? '<div class="sub">'+esc(x.sub)+'</div>' : '')+'</td><td class="num '+(x.cl||'')+'">'+esc(x.m)+'</td><td class="num">'+(x.del ? '<button type="button" class="x" data-rx="'+esc(x.del)+'" title="Eliminar" aria-label="Eliminar '+esc(x.txt)+'">'+XSVG+'</button>' : '')+'</td></tr>').join('');
+  }).join('')+'</tbody></table>';
+  if(dias.length>S.n) o += '<button type="button" class="lnk" data-rmas>Ver más días</button>';
+  return o+'</div>';
+}
+function rdCSV(S, cfg){
+  const q = s => '"'+String(s==null?'':s).replace(/"/g,'""')+'"';
+  const csv = '\ufeffFecha,Hora,Detalle,Nota,Cantidad o monto\n' + rdLista(S, cfg).slice().reverse().map(x=>[x.f, x.t>1e12 ? new Date(x.t).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',hour12:false}) : '', q(x.txt), q(x.sub), q(x.m)].join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download = cfg.csv+'-'+hoy()+'.csv'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+/* devuelve true si el toque era del historial */
+function rdToque(e, S, cfg, pinta, borra){
+  const b = e.target.closest('[data-rf],[data-rp],[data-rd],[data-rx],[data-rcsv],[data-rmas]'); if(!b) return false;
+  const d = b.dataset;
+  if(d.rx!==undefined){ borra(d.rx); return true; }
+  if(d.rcsv!==undefined){ rdCSV(S, cfg()); return true; }
+  if(d.rf!==undefined){ S.f = d.rf; S.ab = null; }
+  else if(d.rp!==undefined){ S.q = d.rp; S.ab = null; }
+  else if(d.rmas!==undefined) S.n += 14;
+  else if(d.rd!==undefined && S.ab){ S.ab.has(d.rd) ? S.ab.delete(d.rd) : S.ab.add(d.rd); }
+  pinta(); return true;
+}
+document.addEventListener('keydown', e=>{ if((e.key==='Enter'||e.key===' ') && e.target.matches && e.target.matches('tr[data-rd]')){ e.preventDefault(); e.target.click(); } });
+
+/* ---------- Insumos: compras, merma y conteos ---------- */
+const HI = {f:'todo', q:'', ab:null, n:14};
+function insCfg(){
+  const items = inv.ledger.map(l=>{
+    const i = insu(l.ins), nom = i ? i.nombre : 'Insumo', tipo = l.tipo==='compra' ? 'com' : l.tipo==='merma' ? 'mer' : 'con';
+    const sub = tipo==='com' ? (l.costo>0 ? money(l.costo)+(l.delta>0 ? ' · '+pr(l.costo/l.delta)+' c/u' : '') : (l.nota||''))
+      : tipo==='mer' ? [l.nota, l.costo>0 ? '≈ '+money(l.costo) : ''].filter(Boolean).join(' · ')
+      : ['quedaban '+fmtQ(l.antes)+' → '+fmtQ(l.antes+l.delta), l.nota].filter(Boolean).join(' · ');
+    return {f:l.fecha, t:idTs(l.id), tipo, txt:{com:'Compra · ',mer:'Merma · ',con:'Conteo · '}[tipo]+nom, sub, m:(l.delta>=0?'+':'−')+qtyTxt(i,Math.abs(l.delta)), cl:l.delta>=0?'pos':'neg', costo:l.costo||0, del:'l:'+l.id};
+  });
+  const cost = n => fmtQ(n)+' '+pl(n,'costal','costales');
+  inv.naranja.conteo.forEach(c=>items.push({f:c.fecha, t:idTs(c.id), tipo:'con', txt:'Conteo · Naranja', sub:'', m:cost(c.c), costo:0, del:'nc:'+c.id}));
+  inv.naranja.merma.forEach(m=>items.push({f:m.fecha, t:idTs(m.id), tipo:'mer', txt:'Merma · Naranja', sub:[m.nota, m.costo>0 ? '≈ '+money(m.costo) : ''].filter(Boolean).join(' · '), m:'−'+cost(m.c), cl:'neg', costo:m.costo||0, del:'nm:'+m.id}));
+  const suma = (L,t) => round2(L.filter(x=>x.tipo===t).reduce((a,x)=>a+x.costo,0));
+  return {items, csv:'inventario', filtros:[['todo','Todo'],['com','Compras'],['mer','Merma'],['con','Conteos']],
+    dia:L=>{ const c = suma(L,'com'); return c ? '<b class="neg">−'+money(c)+'</b>' : ''; },
+    resumen:L=>[suma(L,'com') ? 'Compras '+money(suma(L,'com')) : '', suma(L,'mer') ? 'merma ≈ '+money(suma(L,'mer')) : ''].filter(Boolean).join(' · ')};
+}
+function renderInsHist(){ $('insHist').innerHTML = rdHTML(HI, insCfg()); }
+function borraIns(k){
+  const [t,id] = k.split(':');
+  if(t==='l') return delLedger(id);
+  if(!sure('nar:'+k, 'Eliminar este registro de naranja.')) return;
+  const c = t==='nc' ? 'conteo' : 'merma'; inv.naranja[c] = inv.naranja[c].filter(x=>x.id!==id); saveInv(); refresh();
+}
+
 /* ================= INSUMOS ================= */
 function cardNaranja(st){
   if(!naranjaOn()) return {k:'sin', h:''};
@@ -4354,21 +4423,7 @@ function renderInsumos(){
   if(!$('mFecha').value) $('mFecha').value = hoy();
   syncUnits(); updConteoHint(); updMermaHint(); renderMermaRes();
   renderInvExtra(st);
-  const h = inv.ledger.slice().reverse().sort((a,b)=>b.fecha.localeCompare(a.fecha));
-  const hi = h.map(l=>{
-    const i = insu(l.ins), nom = i ? i.nombre : 'Insumo';
-    const txt = (l.tipo==='compra' ? 'Compra · ' : l.tipo==='merma' ? 'Merma · ' : 'Conteo · ')+esc(nom);
-    const sub = l.tipo==='compra'
-      ? `${fechaCorta(l.fecha)}${l.costo>0 ? ' · '+money(l.costo) : ''}${l.costo>0 && l.delta>0 ? ' ('+pr(l.costo/l.delta)+' c/u)' : ''}`
-      : l.tipo==='merma'
-      ? `${fechaCorta(l.fecha)}${l.nota ? ' · '+esc(l.nota) : ''}${l.costo>0 ? ' · ≈ '+money(l.costo) : ''}`
-      : `${fechaCorta(l.fecha)} · quedaban ${fmtQ(l.antes)} → ${fmtQ(l.antes+l.delta)}${l.nota ? ' · '+esc(l.nota) : ''}`;
-    return {f:l.fecha, html:`<li><div class="grow"><div>${txt}</div><div class="sub">${sub}</div></div><span class="amt ${l.delta>=0?'pos':'neg'}">${l.delta>=0?'+':'−'}${qtyTxt(i,Math.abs(l.delta))}</span><button type="button" class="x" data-dl="${l.id}" title="Eliminar" aria-label="Eliminar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></li>`};
-  });
-  inv.naranja.conteo.forEach(c=>hi.push({f:c.fecha, html:`<li><div class="grow"><div>Conteo · Naranja</div><div class="sub">${fechaCorta(c.fecha)} · ${fmtQ(c.c)} ${pl(c.c,'costal','costales')}</div></div><span class="amt">${fmtQ(c.c)}</span><button type="button" class="x" data-dn="conteo:${c.id}" title="Eliminar" aria-label="Eliminar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></li>`}));
-  inv.naranja.merma.forEach(m=>hi.push({f:m.fecha, html:`<li><div class="grow"><div>Merma · Naranja</div><div class="sub">${fechaCorta(m.fecha)}${m.nota ? ' · '+esc(m.nota) : ''}${m.costo>0 ? ' · ≈ '+money(m.costo) : ''}</div></div><span class="amt neg">−${fmtQ(m.c)} ${pl(m.c,'costal','costales')}</span><button type="button" class="x" data-dn="merma:${m.id}" title="Eliminar" aria-label="Eliminar"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></li>`}));
-  hi.sort((a,b)=>b.f.localeCompare(a.f));
-  $('insHist').innerHTML = hi.length ? hi.map(x=>x.html).join('') : '<li class="empty" style="justify-content:center">Todavía no hay compras, mermas ni conteos.</li>';
+  renderInsHist();
   if(!$('nkFecha').value) $('nkFecha').value = hoy();
   if(!$('nmFecha').value) $('nmFecha').value = hoy();
   const NN = narInfo();
@@ -4697,14 +4752,7 @@ function updConteoHint(){
   $('kHint').textContent = i ? (tracked(i.id) ? 'El sistema marca '+fmtQ(stock(i.id))+(unid(i)==='pza' ? ' piezas.' : ' '+unid(i)+'.') : 'Aún sin contar.') : '';
 }
 $('kIns').addEventListener('change', ()=>{ syncUnits(); updConteoHint(); });
-$('insHist').addEventListener('click', e=>{
-  const b = e.target.closest('button[data-dl]'); if(b){ delLedger(b.dataset.dl); return; }
-  const n = e.target.closest('button[data-dn]'); if(!n) return;
-  const [k,id] = n.dataset.dn.split(':');
-  if(!sure('nar:'+k+id, 'Eliminar este registro de naranja.')) return;
-  inv.naranja[k==='conteo' ? 'conteo' : 'merma'] = inv.naranja[k==='conteo' ? 'conteo' : 'merma'].filter(x=>x.id!==id);
-  saveInv(); refresh();
-});
+$('insHist').addEventListener('click', e=>{ rdToque(e, HI, insCfg, renderInsHist, borraIns); });
 $('fNarConteo').addEventListener('submit', e=>{
   e.preventDefault();
   const c = Math.round(parseFloat($('nkCant').value)*1000)/1000, f = $('nkFecha').value || hoy();
@@ -6492,7 +6540,7 @@ function dibuja(){
   head(cU, mer>0 ? money(Math.round(mer)) : '—', 'merma', USOD+' días');
   cP.hidden = $('insPrecios').hidden;
   if(!cP.hidden) head(cP, String($('precOut').children.length), 'cambios de precio', '');
-  const nh = $('insHist').querySelectorAll('li:not(.empty)').length;
+  const nh = insCfg().items.length;
   head(cH, String(nh), 'en historial', '');
 }
 window.insRedibuja = dibuja;
@@ -6817,7 +6865,7 @@ VIEWS.insumos = renderInsumos;
 $('cmpDias').addEventListener('change', pinta);
 ver(V); refresh();
 })();
-const NOV = 'v170';
+const NOV = 'v172';
 function novVer(forzar){
   let visto = ''; try{ visto = localStorage.getItem('puesto_jugos_novedades')||''; }catch(_){}
   if(!forzar && (visto===NOV || !$('tplM').hidden || $('wizM').classList.contains('open') || wizPend())) return;
@@ -6854,7 +6902,7 @@ function diagDatos(){
   ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
   ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
   ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
-  ok('Versión', true, 'v170 · '+new Date().toLocaleString('es-MX'));
+  ok('Versión', true, 'v172 · '+new Date().toLocaleString('es-MX'));
   return R;
 }
 function diagAbrir(){
@@ -7243,7 +7291,7 @@ window.editor = {abrir};
   const BC = host.firstChild, BP = host.lastChild;
   /* estado de cada bloque: qué está abierto y lo que se va escribiendo */
   let U = {v:'', d:{}}, P = {v:'', d:{}};
-  const HU = {on:false, f:'todo', dias:null, n:20}, HP = {on:false, f:'todo', dias:null, n:20};
+  const HU = {on:false, f:'todo', q:'', ab:null, n:14}, HP = {on:false, f:'todo', q:'', ab:null, n:14};
   const C = () => aj.ctas;
   const signo = n => (n<0 ? '−' : '')+money(Math.abs(n));
   const num = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : NaN; };
@@ -7256,32 +7304,19 @@ window.editor = {abrir};
   const colores = sel => '<div class="chs">'+[0,1,2,3,4,5,6,7].map(i=>'<button type="button" class="col k'+i+(i===sel?' on':'')+'" data-col="'+i+'" aria-label="Color '+(i+1)+'"></button>').join('')+'</div>';
   const nuevoId = () => 'c'+uid().replace(/[^a-z0-9]/gi,'').toLowerCase().slice(-10);
   /* historial con la misma forma que «Movimientos»: un renglón por día */
+  function histCfg(L, filtros){
+    return {items:L.map(x=>({f:x.f, t:x.t, tipo:x.tipo, txt:x.txt, sub:x.sub, m:x.m, cl:x.cl, net:x.net, del:x.del})), filtros, csv:'historial',
+      dia:D=>{ const n = r2(D.reduce((a,x)=>a+x.net,0)); return n ? '<b>'+(n<0?'−':'+')+money(Math.abs(n))+'</b>' : ''; }};
+  }
   function historial(H, titulo, L, filtros){
-    let h = '<button type="button" class="hsh" data-hist aria-expanded="'+H.on+'"><b>'+(H.on?'▾':'▸')+' Historial'+(titulo ? ' · '+esc(titulo) : '')+'</b><span>'+L.length+' '+pl(L.length,'registro','registros')+'</span></button>';
-    if(!H.on) return h;
-    const F = L.filter(x=>H.f==='todo' || x.tipo===H.f).sort((a,b)=>b.f.localeCompare(a.f) || b.t-a.t), dias = [], por = {};
-    F.forEach(x=>{ if(!por[x.f]){ por[x.f] = []; dias.push(x.f); } por[x.f].push(x); });
-    if(H.dias===null) H.dias = new Set(dias.slice(0,1));
-    h += '<div class="hst"><div class="chs">'+filtros.map(([v,t])=>chip('data-hf',v,t,H.f===v)).join('')+'</div>';
-    if(!F.length) return h+'<p class="empty">Sin registros todavía.</p></div>';
-    h += '<div class="scroll"><table><tbody>'+dias.slice(0,H.n).map(f=>{
-      const ab = H.dias.has(f), net = r2(por[f].reduce((a,x)=>a+x.net,0));
-      const cab = '<tr class="dayrow'+(ab?' open':'')+'" data-day="'+f+'" tabindex="0" role="button" aria-expanded="'+ab+'"><td class="wrap"><span class="chev" aria-hidden="true">'+(ab?'▾':'▸')+'</span><b>'+(f ? cap(parseD(f).toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'})) : 'Antes')+'</b><div class="sub">'+por[f].length+' '+pl(por[f].length,'registro','registros')+'</div></td><td class="num" colspan="2"><b>'+(net ? (net<0?'−':'+')+money(Math.abs(net)) : '')+'</b></td></tr>';
-      return ab ? cab + por[f].map(x=>'<tr class="det"><td class="wrap">'+esc(x.txt)+(x.sub ? '<div class="sub">'+esc(x.sub)+'</div>' : '')+'</td><td class="num '+x.cl+'">'+x.m+'</td><td class="num"><button type="button" class="x" data-undo="'+esc(x.del)+'" title="Deshacer" aria-label="Deshacer '+esc(x.txt)+'">×</button></td></tr>').join('') : cab;
-    }).join('')+'</tbody></table></div>';
-    if(dias.length>H.n) h += '<button type="button" class="lnk" data-hmas>Ver más días</button>';
-    return h+'</div>';
+    H.cfg = histCfg(L, filtros);
+    let h = '<button type="button" class="hsh" data-hist aria-expanded="'+H.on+'"><b>'+(H.on?'▾':'▸')+' Historial'+(titulo ? ' · '+esc(titulo) : '')+'</b></button>';
+    return H.on ? h+rdHTML(H, H.cfg) : h;
   }
   /* toques dentro del historial; devuelve true si ya se atendió */
   function toqueHist(e, H, pinta){
-    const b = e.target.closest('[data-hist],[data-hf],[data-hmas],tr.dayrow,[data-undo]'); if(!b) return false;
-    const d = b.dataset;
-    if(d.hist!==undefined) H.on = !H.on;
-    else if(d.hf!==undefined){ H.f = d.hf; H.dias = null; }
-    else if(d.hmas!==undefined) H.n += 20;
-    else if(d.day!==undefined){ H.dias.has(d.day) ? H.dias.delete(d.day) : H.dias.add(d.day); }
-    else if(d.undo!==undefined){ deshacer(d.undo); return true; }
-    pinta(); return true;
+    if(e.target.closest('[data-hist]')){ H.on = !H.on; pinta(); return true; }
+    return rdToque(e, H, ()=>H.cfg, pinta, deshacer);
   }
   function deshacer(k){
     const t = k[0], id = k.slice(2);
@@ -7444,7 +7479,7 @@ window.editor = {abrir};
     else if(has('quita')){ inicioFilas().splice(+v('quita'),1); }
     else if(has('otra')){ const L = inicioFilas(); if(L.length<12) L.push({id:nuevoId(), nombre:'', tipo:'efectivo', color:L.length%8, monto:''}); }
     else if(has('empezar')){ empezar(); return; }
-    else if(has('c')){ U = {v:U.v===v('c') ? '' : v('c'), d:{}}; HU.on = !!U.v; HU.f = 'todo'; HU.dias = null; }
+    else if(has('c')){ U = {v:U.v===v('c') ? '' : v('c'), d:{}}; HU.on = !!U.v; HU.f = 'todo'; HU.ab = null; }
     else if(has('nueva')){ U = {v:U.v==='nueva' ? '' : 'nueva', d:{tipo:'efectivo'}}; }
     else if(has('mover')){ const de = ctaAlguna(); U = U.v==='mover' ? {v:'', d:{}} : {v:'mover', d:{de, a:(C().list.find(c=>c.id!==de)||{}).id}}; }
     else if(has('de')){ d.de = v('de'); if(d.a===d.de) d.a = (C().list.find(c=>c.id!==d.de)||{}).id; }
@@ -7470,7 +7505,7 @@ window.editor = {abrir};
     else if(has('okreal')){
       const n = num(d.real); if(!Number.isFinite(n)){ toast('Escribe la cantidad'); return; }
       const c = ctaDe(U.v), s = ctaSaldo(c.id); const delta = r2((c.tipo==='credito' ? -n : n) - s); d.real = ''; if(!delta){ toast('El saldo ya es ese'); return; }
-      const x = {id:uid(), fecha:hoy(), cta:c.id, delta}; C().aj.push(x); HU.on = true; HU.dias = null; guarda(); toast('Saldo corregido', ()=>{ C().aj = C().aj.filter(y=>y.id!==x.id); guarda(); }); return;
+      const x = {id:uid(), fecha:hoy(), cta:c.id, delta}; C().aj.push(x); HU.on = true; HU.ab = null; guarda(); toast('Saldo corregido', ()=>{ C().aj = C().aj.filter(y=>y.id!==x.id); guarda(); }); return;
     }
     else if(has('borrar')){ d.borrar = true; }
     else if(has('nobor')){ d.borrar = false; }
@@ -7485,7 +7520,7 @@ window.editor = {abrir};
     const b = e.target.closest('button'); if(!b) return; suelta();
     const has = k => b.dataset[k]!==undefined, v = k => b.dataset[k], d = P.d;
     if(has('nuevo')){ P = {v:P.v==='nuevo' ? '' : 'nuevo', d:{}}; }
-    else if(has('p')){ P = {v:P.v===v('p') ? '' : v('p'), d:{}}; HP.on = !!P.v; HP.f = 'todo'; HP.dias = null; }
+    else if(has('p')){ P = {v:P.v===v('p') ? '' : v('p'), d:{}}; HP.on = !!P.v; HP.f = 'todo'; HP.ab = null; }
     else if(has('oknuevo')){
       const nom = (d.nombre||'').trim(); if(!nom){ toast('Escribe el nombre'); return; }
       const id = uid(); aj.provs.push({id, nombre:nom.slice(0,30), ini:Math.max(0, r2(num(d.ini)||0)), alta:hoy(), vence:'', pagos:[]}); P = {v:id, d:{}}; guarda(); toast('Proveedor agregado', ()=>{ aj.provs = aj.provs.filter(y=>y.id!==id); if(P.v===id) P = {v:'', d:{}}; guarda(); }); return;
@@ -7598,7 +7633,8 @@ window.editor = {abrir};
   $('cajaBox').before(H);
   H.addEventListener('click', ()=>{ showTab('insumos'); setTimeout(()=>B.scrollIntoView({behavior:'smooth', block:'start'}), 60); });
 
-  let D = null, ocupado = false, error = '', publicado = '', U = {v:'', d:{}}, ver = {cortes:false, act:false}, pintado = '';
+  let D = null, ocupado = false, error = '', publicado = '', U = {v:'', d:{}}, ver = {act:true}, pintado = '';
+  const HE = {f:'todo', q:'', ab:null, n:14};
   const activo = () => !!(sbSes && aj.pos && aj.pos.neg);
   const rpc = (f, b) => sbReq('/rest/v1/rpc/'+f, {method:'POST', body:JSON.stringify(b||{})});
   const falta = m => /could not find the function|schema cache|does not exist|PGRST/i.test(m) ? 'Falta correr el archivo base-de-datos.sql en el Supabase de tu app.' : /sin permiso/i.test(m) ? 'Esta cuenta no es la dueña de este equipo.' : /fetch|network|load failed/i.test(m) ? 'Sin conexión.' : m;
@@ -7670,14 +7706,32 @@ window.editor = {abrir};
     if(ventas+otros) toast([...quien].join(', ')+': '+[ventas ? ventas+' '+pl(ventas,'venta','ventas') : '', otros ? otros+' de inventario' : ''].filter(Boolean).join(' y '));
   }
 
+  /* lo que borras aquí se anula también en el teléfono y en el corte */
+  function anota(vid){ if(!activo()) return; if(!aj.pos.quitar) aj.pos.quitar = []; if(!aj.pos.quitar.includes(vid)) aj.pos.quitar.push(vid); saveAj(); setTimeout(ciclo, 50); }
+  let sinQuitar = '';
+  async function quita(){
+    sinQuitar = '';
+    for(const id of [...(aj.pos.quitar||[])]){
+      try{ await rpc('pos_quitar', {p_negocio:aj.pos.neg, p_venta:id}); aj.pos.quitar = aj.pos.quitar.filter(x=>x!==id); saveAj(); }
+      catch(e){ sinQuitar = falta(String(e.message)); return; }
+    }
+  }
+  const _delRow = delRow;
+  delRow = function(id){
+    const r = rows.find(x=>x.id===id);
+    _delRow.apply(this, arguments);
+    if(r && r.vid && !rows.some(x=>x.vid===r.vid)){ anota(r.vid); pinta(); }
+  };
+
   async function ciclo(){
     if(ocupado || !activo() || document.hidden || !navigator.onLine) return;
     ocupado = true;
     try{
       await publica();
-      D = await rpc('pos_panel', {p_negocio:aj.pos.neg, p_desde:new Date(Date.now()-14*864e5).toISOString()});
+      await quita();
+      D = await rpc('pos_panel', {p_negocio:aj.pos.neg, p_desde:new Date(Date.now()-31*864e5).toISOString()});
       await recibe();
-      error = '';
+      error = sinQuitar;
     }catch(e){ error = falta(String(e.message)); }
     finally{ ocupado = false; }
     pinta();
@@ -7688,13 +7742,13 @@ window.editor = {abrir};
       const l = await rpc('pos_mis_negocios'), nombre = (aj.nombre||'').trim() || 'Mi negocio';
       const ya = l.find(x=>x.nombre===nombre);
       const neg = ya ? ya.id : await rpc('pos_crear_negocio', {p_nombre:nombre});
-      aj.pos = {neg, desde:'1970-01-01T00:00:00Z', vistos:{}, pend:[]}; error = ''; publicado = ''; saveAj(); pinta(); await ciclo();
+      aj.pos = {neg, desde:'1970-01-01T00:00:00Z', vistos:{}, quitar:[], pend:[]}; error = ''; publicado = ''; saveAj(); pinta(); await ciclo();
     }catch(e){ error = falta(String(e.message)); pinta(); }
   }
 
   /* ---------- pantalla ---------- */
   function cifras(){
-    const hoyV = D.ventas.filter(v=>!v.anulada && isoD(new Date(v.hecha))===hoy());
+    const hoyV = D.ventas.filter(v=>!v.anulada && !(aj.pos.quitar||[]).includes(v.id) && isoD(new Date(v.hecha))===hoy());
     return {n:hoyV.length, total:hoyV.reduce((a,v)=>a+v.total,0), turno:D.turnos.filter(t=>!t.cerrado)};
   }
   function pinta(){
@@ -7732,21 +7786,40 @@ window.editor = {abrir};
     const pend = inv.ledger.filter(l=>l.tipo==='compra' && !l.costo && /^Llegó · /.test(l.nota) && insu(l.ins)).map(l=>({id:l.id, f:l.fecha, c:l.delta, que:qtyTxt(insu(l.ins), l.delta)+' '+insu(l.ins).nombre.toLowerCase(), q:l.nota.slice(8)}))
       .concat(aj.pos.pend.map(x=>({id:x.id, f:x.fecha, c:x.c, que:fmtQ(x.c)+' '+pl(x.c,'costal','costales')+' de naranja', q:x.quien, nar:true})));
     if(pend.length) h += '<p class="eqt">Llegó mercancía: ¿cuánto costó?</p>' + pend.slice(0,8).map(x=>'<div class="eqp"><span>'+esc(x.que)+'<small>'+diaTxt(parseD(x.f))+' · '+esc(x.q)+'</small></span><div class="fl"><input data-costo="'+x.id+'" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Total $"><button type="button" class="b pri" data-okc="'+x.id+'">Anotar gasto</button><button type="button" class="b" data-sinc="'+x.id+'">Sin costo</button></div></div>').join('');
-    /* cortes */
-    const cerr = D.turnos.filter(t=>t.cerrado);
-    h += '<button type="button" class="hsh" data-ver="cortes" aria-expanded="'+ver.cortes+'"><b>'+(ver.cortes?'▾':'▸')+' Cortes</b><span>'+cerr.length+'</span></button>';
-    if(ver.cortes) h += cerr.map(t=>{ const dif = round2(t.contado-t.esperado); return '<div class="eqf"><span>'+esc(t.quien)+' · '+diaTxt(t.abierto)+'<small>'+hhmm(t.abierto)+' a '+hhmm(t.cerrado)+' · debía '+money(t.esperado)+' · contó '+money(t.contado)+(t.tarde ? ' · '+t.tarde+' llegaron después' : '')+'</small></span><b class="'+(dif<0?'mal':'bien')+'">'+(dif===0 ? 'Cuadra' : dif<0 ? 'Faltan '+money(-dif) : 'Sobran '+money(dif))+'</b></div>'; }).join('') || '<p class="empty">Aún no hay cortes.</p>';
-    /* actividad por día */
-    const TM = {merma:'Merma', conteo:'Conteo', llegada:'Llegó'};
-    const L = D.ventas.map(v=>({t:v.hecha, que:v.que, q:v.quien+(v.pago==='tarjeta'?' · tarjeta':'')+(v.anulada ? ' · anulada'+(v.motivo?': '+v.motivo:'') : ''), v:money(v.total), off:!!v.anulada}))
-      .concat(D.movs.map(m=>({t:m.hecha, que:TM[m.tipo]+' · '+m.que, q:m.quien+(m.nota?' · '+m.nota:''), v:fmtQ(m.cant)+(m.unidad==='pza'?' pza':' '+m.unidad)})))
-      .sort((a,b)=>new Date(b.t)-new Date(a.t));
-    h += '<button type="button" class="hsh" data-ver="act" aria-expanded="'+ver.act+'"><b>'+(ver.act?'▾':'▸')+' Actividad del equipo</b><span>'+L.length+'</span></button>';
-    if(ver.act){
-      let dia = '';
-      h += '<div class="eqact">' + (L.slice(0,80).map(x=>{ const f = diaTxt(x.t), c = f!==dia ? '<p class="eqt">'+f+'</p>' : ''; dia = f; return c+'<div class="eqf'+(x.off?' off':'')+'"><span>'+esc(x.que)+'<small>'+hhmm(x.t)+' · '+esc(x.q)+'</small></span><b>'+esc(x.v)+'</b></div>'; }).join('') || '<p class="empty">Sin actividad todavía.</p>') + '</div>';
-    }
+    const C = eqCfg();
+    h += '<button type="button" class="hsh" data-ver="act" aria-expanded="'+ver.act+'"><b>'+(ver.act?'▾':'▸')+' Registro del equipo</b></button>';
+    if(ver.act) h += rdHTML(HE, C);
     return h;
+  }
+  /* ventas, inventario y cortes en un solo registro por día */
+  const TM = {merma:'Merma', conteo:'Conteo', llegada:'Llegó'};
+  function eqCfg(){
+    const base = x => { const t = new Date(x).getTime(); return {t, f:isoD(new Date(t))}; };
+    const items = D.ventas.map(v=>{
+      const mia = rows.some(r=>r.vid===v.id), quitada = !v.anulada && !mia && ((aj.pos.quitar||[]).includes(v.id) || aj.pos.vistos[v.id]!==undefined);
+      return Object.assign(base(v.hecha), {tipo:'ven', quien:v.quien, txt:v.que, sub:[hhmm(v.hecha), v.quien, v.pago==='tarjeta' ? 'tarjeta' : '', v.anulada ? 'anulada'+(v.motivo?': '+v.motivo:'') : '', quitada ? 'quitada de tus cuentas' : ''].filter(Boolean).join(' · '),
+        m:money(v.total), cl:v.anulada || quitada ? '' : 'pos', off:!!v.anulada || quitada, total:+v.total, tar:v.pago==='tarjeta', del:mia ? 'v:'+v.id : ''});
+    }).concat(D.movs.map(m=>{
+      const pre = new Date(m.hecha).getTime().toString(36), nom = String(m.que).toLowerCase();
+      const l = inv.ledger.find(x=>x.id.startsWith(pre) && insu(x.ins) && insu(x.ins).nombre.toLowerCase()===nom);
+      const k = m.tipo==='merma' ? 'merma' : 'conteo', n = nom==='naranja' && m.tipo!=='llegada' && inv.naranja[k].find(x=>x.id.startsWith(pre));
+      return Object.assign(base(m.hecha), {tipo:'inv', quien:m.quien, txt:TM[m.tipo]+' · '+m.que, sub:[hhmm(m.hecha), m.quien, m.nota].filter(Boolean).join(' · '), m:fmtQ(m.cant)+' '+m.unidad, cl:m.tipo==='merma' ? 'neg' : '', del:l ? 'l:'+l.id : n ? (k==='merma' ? 'nm:' : 'nc:')+n.id : ''});
+    })).concat(D.turnos.filter(t=>t.cerrado).map(t=>{ const dif = round2(t.contado-t.esperado);
+      return Object.assign(base(t.cerrado), {tipo:'cor', quien:t.quien, txt:'Corte · '+t.quien, sub:hhmm(t.abierto)+' a '+hhmm(t.cerrado)+' · debía '+money(t.esperado)+' · contó '+money(t.contado)+(t.tarde ? ' · '+t.tarde+' llegaron después' : ''), m:dif===0 ? 'Cuadra' : dif<0 ? 'Faltan '+money(-dif) : 'Sobran '+money(dif), cl:dif<0 ? 'neg' : 'pos'});
+    }));
+    const ventas = L => L.filter(x=>x.tipo==='ven' && !x.off), suma = L => round2(L.reduce((a,x)=>a+x.total,0));
+    return {items, csv:'equipo', filtros:[['todo','Todo'],['ven','Ventas'],['inv','Inventario'],['cor','Cortes']], personas:[...new Set(items.map(x=>x.quien))].sort(),
+      dia:L=>{ const v = ventas(L); return v.length ? '<b class="pos">+'+money(suma(v))+'</b>' : ''; },
+      resumen:L=>{ const v = ventas(L); if(!v.length) return ''; const t = v.filter(x=>x.tar); return v.length+' '+pl(v.length,'venta','ventas')+' · efectivo '+money(suma(v)-suma(t))+(t.length ? ' · tarjeta '+money(suma(t)) : ''); }};
+  }
+  function borraEq(k){
+    const [t,id] = k.split(':');
+    if(t==='v'){
+      const L = rows.filter(r=>r.vid===id); if(!L.length) return;
+      if(!sure('eqv:'+id, 'Borrar esta venta.')) return;
+      rows = rows.filter(r=>r.vid!==id); saveRows(); refresh(); anota(id); toast('Venta borrada');
+    } else borraIns(k);
+    repinta();
   }
   const repinta = () => { pintado = ''; if(document.activeElement && B.contains(document.activeElement)) document.activeElement.blur(); pinta(); };
   async function accion(f, b, ok){
@@ -7767,6 +7840,7 @@ window.editor = {abrir};
   }
   B.addEventListener('input', e=>{ const k = e.target.dataset.k; if(k) U.d[k] = e.target.value; });
   B.addEventListener('click', async ev=>{
+    if(D && rdToque(ev, HE, eqCfg, repinta, borraEq)) return;
     const b = ev.target.closest('button'); if(!b) return; const d = b.dataset;
     if(d.entrar!==undefined){ $('ajBtn').click(); showAjSec('nube'); window.scrollTo(0,0); return; }
     if(d.activar!==undefined) return activa();
@@ -7805,6 +7879,24 @@ window.editor = {abrir};
 #calcM .kbills{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;overflow:visible;padding:0}
 #calcM .kbills .ccchip svg{width:15px;height:15px;flex:none}
 #calcM .kbills .ccchip{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:100%;min-width:0;height:34px;padding:0 4px;border:0;border-radius:10px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.07);font-size:.85rem}
+</style>
+<style>
+.regd{margin-top:8px}
+.regd .seg{margin:0 0 6px}
+.regd .seg button{min-height:34px;padding:0 4px;font-size:.82rem}
+.rdbar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;font-size:.85rem}
+.regd table{width:100%;border-collapse:collapse}
+.regd td{vertical-align:middle;text-align:left}
+.regd td.num{text-align:right;white-space:nowrap}
+.regd tr.dayrow td{padding:10px 4px;border-top:1px solid var(--line);cursor:pointer}
+.regd tr.dayrow:first-child td{border-top:0}
+.regd tr.dsum td{padding:0 4px 6px 20px;border:0}
+.regd tr.det td{padding:8px 4px;border-top:1px dashed var(--line);font-size:.85rem;overflow-wrap:anywhere}
+.regd tr.det td:first-child{padding-left:20px}
+.regd tr.det td.num:last-child{padding:4px 0;width:36px}
+.regd tr.off td{opacity:.55}
+.regd tr.off td.num:not(:last-child){text-decoration:line-through}
+.regd .sub{font-size:.74rem;color:var(--muted)}
 </style>
 </body>
 </html>
