@@ -2657,7 +2657,7 @@
 <div class="toast" id="toast" hidden></div>
 <div class="sbm" id="novM" hidden role="dialog" aria-modal="true" aria-labelledby="novT"><div class="sbc">
   <h3 id="novT">Novedades</h3>
-  <ul class="novl"><li><b>Borrar coincide en las dos apps</b><span>Si borras una venta del equipo, también se quita de su teléfono y de su corte.</span></li></ul>
+  <ul class="novl"><li><b>Editar registros del equipo</b><span>Actívalo tocando 5 veces «Más» en Ajustes → Tus datos.</span></li></ul>
   <div class="novf"><button type="button" class="btn" id="novWiz">Ver Mi negocio</button><button type="button" class="btn primary" id="novOk">Entendido</button></div>
 </div></div>
 <div class="sbm" id="tplM" hidden role="dialog" aria-labelledby="tplT">
@@ -4332,7 +4332,7 @@ function rdHTML(S, cfg){
     if(!ab) return r;
     const s = cfg.resumen ? cfg.resumen(L) : '';
     return r + (s ? '<tr class="dsum"><td colspan="3" class="sub">'+esc(s)+'</td></tr>' : '')
-      + L.map(x=>'<tr class="det'+(x.off?' off':'')+'"><td class="wrap">'+esc(x.txt)+(x.sub ? '<div class="sub">'+esc(x.sub)+'</div>' : '')+'</td><td class="num '+(x.cl||'')+'">'+esc(x.m)+'</td><td class="num">'+(x.del ? '<button type="button" class="x" data-rx="'+esc(x.del)+'" title="Eliminar" aria-label="Eliminar '+esc(x.txt)+'">'+XSVG+'</button>' : '')+'</td></tr>').join('');
+      + L.map(x=>'<tr class="det'+(x.off?' off':'')+'"><td class="wrap">'+esc(x.txt)+(x.sub ? '<div class="sub">'+esc(x.sub)+'</div>' : '')+'</td><td class="num '+(x.cl||'')+'">'+esc(x.m)+'</td><td class="num">'+(x.edit ? '<button type="button" class="x" data-redit="'+esc(x.edit)+'" aria-expanded="'+(S.ed===x.edit)+'" title="Editar" aria-label="Editar '+esc(x.txt)+'"><svg class="xi" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></button>' : '')+(x.del ? '<button type="button" class="x" data-rx="'+esc(x.del)+'" title="Eliminar" aria-label="Eliminar '+esc(x.txt)+'">'+XSVG+'</button>' : '')+'</td></tr>'+(x.edit && S.ed===x.edit ? '<tr class="ed"><td colspan="3">'+cfg.editor(x, S.d)+'</td></tr>' : '')).join('');
   }).join('')+'</tbody></table>';
   if(dias.length>S.n) o += '<button type="button" class="lnk" data-rmas>Ver más días</button>';
   return o+'</div>';
@@ -4344,9 +4344,10 @@ function rdCSV(S, cfg){
 }
 /* devuelve true si el toque era del historial */
 function rdToque(e, S, cfg, pinta, borra){
-  const b = e.target.closest('[data-rf],[data-rp],[data-rd],[data-rx],[data-rcsv],[data-rmas]'); if(!b) return false;
+  const b = e.target.closest('[data-rf],[data-rp],[data-rd],[data-rx],[data-rcsv],[data-rmas],[data-redit]'); if(!b) return false;
   const d = b.dataset;
   if(d.rx!==undefined){ borra(d.rx); return true; }
+  if(d.redit!==undefined){ S.ed = S.ed===d.redit ? '' : d.redit; S.d = {}; pinta(); return true; }
   if(d.rcsv!==undefined){ rdCSV(S, cfg()); return true; }
   if(d.rf!==undefined){ S.f = d.rf; S.ab = null; }
   else if(d.rp!==undefined){ S.q = d.rp; S.ab = null; }
@@ -6866,7 +6867,7 @@ VIEWS.insumos = renderInsumos;
 $('cmpDias').addEventListener('change', pinta);
 ver(V); refresh();
 })();
-const NOV = 'v172';
+const NOV = 'v174';
 function novVer(forzar){
   let visto = ''; try{ visto = localStorage.getItem('mos_emp_novedades')||''; }catch(_){}
   if(!forzar && (visto===NOV || !$('tplM').hidden || $('wizM').classList.contains('open') || wizPend())) return;
@@ -6903,7 +6904,7 @@ function diagDatos(){
   ok('Soporta :has', cs('selector(:has(*))')); ok('Soporta color-mix (ya no se usa)', true, cs('color:color-mix(in srgb,red,blue)') ? 'sí' : 'no');
   ok('Soporta dvh', cs('height:100dvh')); ok('Soporta env(safe-area)', cs('padding-top:env(safe-area-inset-top)'));
   ok('Último respaldo', true, aj.ultResp ? aj.ultResp : 'nunca desde esta versión');
-  ok('Versión', true, 'v172 · '+new Date().toLocaleString('es-MX'));
+  ok('Versión', true, 'v174 · '+new Date().toLocaleString('es-MX'));
   return R;
 }
 function diagAbrir(){
@@ -7626,6 +7627,19 @@ window.editor = {abrir};
 .regd .sub{font-size:.74rem;color:var(--muted)}
 </style>
 <style>
+.regd tr.det td.num:last-child{width:auto}
+.regd tr.det td.num .x+.x{margin-left:4px}
+.regd tr.ed td{padding:0 4px 10px 20px}
+.edf{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end}
+.edf label{flex:1 1 96px;display:flex;flex-direction:column;gap:2px;font-size:.74rem;color:var(--muted);text-align:left}
+.edf input,.edf select{width:100%;min-width:0;height:40px;box-sizing:border-box;font-size:16px}
+.edf .btn{height:40px}
+#devBox{margin-top:12px;text-align:left}
+#devBox .devsw{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+#devBox .devsw input{width:22px;height:22px;accent-color:var(--accent)}
+#devBox .bts{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<style>
 #tplM,#wizM,#diagM,nav#tabs,#v-hoy .mvh .dd,.tabact>.tbtn:not(#temaBtn):not(#empSalir),#ajBtn,#locBtn,#comoVoy,#cierreBox,#hoyAlerta,#welcome,#loginAviso,#novM,#sbM,#eqpHoy,
 #diaPrev,#diaNext,#calAbrir,#diaHoy,#v-hoy .vnav,#jorK,#jorAbrio,#privBtn,#ccFtog,#tilesNota,#hoyFiltro,#v-cal,#sheetGasto,#sheetFiado,#tiles .tcount,#tiles .rb[data-d="-1"],#v-hoy .hoyside{display:none !important}
 #jorPill{pointer-events:none}
@@ -7868,6 +7882,13 @@ body{padding-bottom:env(safe-area-inset-bottom) !important}
       const a = yo, e = await rpc('pos_estado', {p_sesion:yo.s});
       if(yo!==a) return;
       const fuera = new Set(e.anuladas||[]), m = mapa(), ids = Object.keys(m).filter(id=>fuera.has(m[id].v));
+      let cambios = 0;
+      (e.editadas||[]).forEach(x=>{
+        const id = Object.keys(m).find(k=>m[k].v===x.id), r = id && rows.find(y=>y.id===id), p = r && prod(x.producto);
+        if(!p || (r.prod===p.id && r.cant===+x.cant && r.precio===+x.precio && !!r.tar===(x.pago==='tarjeta'))) return;
+        const t0 = r.t; r.prod = p.id; r.cant = +x.cant; r.precio = +x.precio; delete r.tar; if(x.pago==='tarjeta') r.tar = true; recalc(r, p); r.t = t0; m[id].f = firma(r); cambios++;
+      });
+      if(cambios){ guarda(K.mapa, m); _saveRows(); refresh(); toast('El encargado corrigió '+(cambios===1 ? 'una venta' : cambios+' ventas')); }
       if(ids.length){ ids.forEach(id=>delete m[id]); guarda(K.mapa, m); rows = rows.filter(r=>!ids.includes(r.id)); _saveRows(); refresh(); toast('El encargado borró '+(ids.length===1 ? 'una venta' : ids.length+' ventas')); }
     }catch(e){ if(e.msg==='sesion') fuera(); }
     finally{ repasando = false; }
